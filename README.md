@@ -1,36 +1,12 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# neelav-madhusmita-wedding-invitation
 
-## Getting Started
+An interactive Art Nouveau digital wedding invitation built with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion for **Neelav Ranjan Sarmah & Madhusmita Neog**.
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Wedding Details
+- **Groom:** Neelav Ranjan Sarmah *(Son of Prodip Sarmah & Kalyani Sarmah, Jorhat)*
+- **Bride:** Madhusmita Neog *(Daughter of Lt. Jit Ram Neog & Kanaklata Gogoi, North Lakhimpur)*
+- **Mehendi & Sangeet:** February 10, 2027 (10:00 AM & 7:00 PM onwards) — *The Hotel Kalyaniz, Hengrabari Road, Nayanpur, Guwahati, Assam 781006*
+- **Juron:** February 11, 2027 (11:00 AM onwards) — *The Residency Tourist Resort, GS Road, Behind SBI, Dispur, Sarumontoria, Guwahati, Assam 781036*
+- **Biya:** February 12, 2027 (11:00 AM onwards) — *Regal Garden, Guwahati, Assam*
+- **Reception:** February 12, 2027 (3:00 PM onwards) — *Regal Gardenia, Lokhra Road, Opposite Hansha Bahini, Lokhra, Guwahati, Assam*
+- **Contact:** +91 94350 51000

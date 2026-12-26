@@ -1,26 +1,232 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --nv-sage: #8a9177;
+  --nv-sage-dark: #6e7862;
+  --nv-sage-deep: #565f4a;
+  --nv-ivory: #f4efe6;
+  --nv-ivory-warm: #efe8da;
+  --nv-ink: #4a5240;
+  --nv-rose: #dec5ba;
+  --nv-gold: #9a8253;
+  --nv-gold-text: #8a7346;
+  --nv-blue: #9db6c3;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-nv-sage: var(--nv-sage);
+  --color-nv-sage-dark: var(--nv-sage-dark);
+  --color-nv-ivory: var(--nv-ivory);
+  --color-nv-ink: var(--nv-ink);
+  --color-nv-rose: var(--nv-rose);
+  --color-nv-gold: var(--nv-gold);
+  --color-nv-gold-text: var(--nv-gold-text);
+  --color-nv-blue: var(--nv-blue);
+
+  --font-cormorant: var(--font-cormorant), Georgia, serif;
+  --font-cormorant-sc: var(--font-cormorant-sc), Georgia, serif;
+  --font-marcellus: var(--font-marcellus), Georgia, serif;
+  --font-caslon: var(--font-libre-caslon), Georgia, serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #6b7359;
+  color: var(--nv-ink);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container-query driven stationery folio matching the real Art Nouveau invitation */
+.nv-folio {
+  container-type: inline-size;
+  background-color: var(--nv-sage);
+  color: var(--nv-ink);
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.nv-eyebrow {
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-weight: 400;
+  font-size: max(10px, 2.55cqw);
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.nv-title {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(32px, 10.2cqw, 52px);
+  line-height: 1.03;
+  letter-spacing: -0.005em;
+}
+
+.nv-body {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 400;
+  font-size: max(14.5px, 3.65cqw);
+  line-height: 1.55;
+}
+
+/* Signature double-bordered Art Nouveau pill buttons */
+.nv-btn-sage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 4px;
+  background-color: #6e7862;
+  box-shadow: 0 6px 18px -10px rgba(48, 56, 38, 0.55);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+.nv-btn-sage:hover {
+  background-color: #5c6551;
+  transform: translateY(-1px);
+}
+.nv-btn-sage-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 239, 230, 0.65);
+  padding: 9px 22px;
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: max(9.5px, 2.35cqw);
+  letter-spacing: 0.2em;
+  padding-left: calc(22px + 0.2em);
+  text-transform: uppercase;
+  color: #f4efe6;
+  line-height: 1;
+}
+
+.nv-btn-cream {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 4px;
+  background-color: #f4efe6;
+  box-shadow: 0 8px 20px -12px rgba(42, 48, 34, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+.nv-btn-cream:hover {
+  background-color: #fbf8f3;
+  transform: translateY(-1px);
+}
+.nv-btn-cream-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(154, 130, 83, 0.55);
+  padding: 9px 22px;
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: max(9.5px, 2.35cqw);
+  letter-spacing: 0.2em;
+  padding-left: calc(22px + 0.2em);
+  text-transform: uppercase;
+  color: #4a5240;
+  line-height: 1;
+}
+
+/* Soft embossed paper drop shadow matching the reference fan & medallion */
+.nv-paper-shadow {
+  filter: drop-shadow(0 12px 22px rgba(56, 62, 46, 0.28));
+}
+
+/* Subtle warm ivory paper with double vertical antique-gold + sage side lines aligned to plates */
+.nv-cream-side-lines {
+  background-color: #f1ede5;
+  background-image:
+    linear-gradient(to right,
+      transparent 0%,
+      transparent 4.15%,
+      #9a8253 4.15%,
+      #9a8253 4.55%,
+      transparent 4.55%,
+      transparent 5.85%,
+      #8a9177 5.85%,
+      #8a9177 6.3%,
+      transparent 6.3%,
+      transparent 93.7%,
+      #8a9177 93.7%,
+      #8a9177 94.15%,
+      transparent 94.15%,
+      transparent 95.45%,
+      #9a8253 95.45%,
+      #9a8253 95.85%,
+      transparent 95.85%
+    );
+}
+
+/* Dusty-blush FAQ outer border aligned EXACTLY to nv-faq-top/bottom */
+.nv-faq-side-lines {
+  background-color: #f4f0e7;
+  background-image:
+    linear-gradient(to right,
+      transparent 0%,
+      transparent 4.35%,
+      #9a8253 4.35%,
+      #9a8253 4.65%,
+      #e1c9bd 4.65%,
+      #e1c9bd 6.75%,
+      #9a8253 6.75%,
+      #9a8253 7.05%,
+      transparent 7.05%,
+      transparent 92.95%,
+      #9a8253 92.95%,
+      #9a8253 93.25%,
+      #e1c9bd 93.25%,
+      #e1c9bd 95.35%,
+      #9a8253 95.35%,
+      #9a8253 95.65%,
+      transparent 95.65%
+    );
+}
+
+/* Subtle embossed sage wallpaper background for desktop surrounding flanks */
+.nv-desktop-surround {
+  background-color: #6b7359;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(152, 160, 132, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 12% 50%, rgba(62, 68, 48, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 88% 50%, rgba(62, 68, 48, 0.35) 0%, transparent 50%),
+    radial-gradient(rgba(244, 239, 230, 0.08) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+}
+
+.door-perspective {
+  perspective: 1800px;
+}
+.door-panel-left {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+.door-panel-right {
+  transform-origin: right center;
+  transform-style: preserve-3d;
+}
+
+.wax-seal-ring {
+  box-shadow:
+    inset 0 2px 5px rgba(34, 42, 24, 0.5),
+    inset 0 -2px 3px rgba(226, 236, 214, 0.35);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
