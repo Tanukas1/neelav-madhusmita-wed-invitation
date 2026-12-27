@@ -58,12 +58,12 @@ export default function ClosingFooter({
         <p className="font-cormorant text-[max(10.5px,2.6cqw)] tracking-[0.04em] text-[#F4EFE6]/80">
           Design by{" "}
           <a
-            href="https://www.instagram.com/ishqandinvite/"
+            href="https://www.instagram.com/ishqandinvites?dmpr=MXhxcWFkZGNiZ2N5OQ=="
             target="_blank"
             rel="noopener noreferrer"
             className="border-b border-[#F4EFE6]/40 hover:text-white transition-colors"
           >
-            @ishqandinvite
+            @ishqandinvites
           </a>
         </p>
       </div>
