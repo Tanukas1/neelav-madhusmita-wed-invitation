@@ -100,9 +100,8 @@ export function DressStayTravelSection() {
         </div>
 
         <p className="font-cormorant italic text-[max(13px,3.4cqw)] leading-[1.55] text-[#F4EFE6] max-w-[78%] mx-auto pb-[7cqw] pt-[1cqw]">
-          Join us in vibrant festive attire for Mehendi &amp; Sangeet, and
-          traditional Assamese or elegant formal wear for Juron, Biya &amp;
-          Reception.
+          We&apos;d love you to join us in elegant evening attire. Dress
+          beautifully, feel comfortable, and come ready to celebrate.
         </p>
       </section>
 
@@ -130,33 +129,41 @@ export function DressStayTravelSection() {
             backgroundImage: `url(${weddingConfig.artwork.stayTile})`,
           }}
         >
-          <p className="font-cormorant font-normal text-[clamp(18px,5.2cqw,26px)] text-[#4A5240]">
-            {weddingConfig.accommodation.hotelName}
+          <p className="font-cormorant font-normal text-[clamp(17px,4.9cqw,25px)] text-[#4A5240]">
+            All Wedding Venues
           </p>
-          <p className="font-marcellus text-[max(8px,2.1cqw)] uppercase tracking-[0.2em] text-[#8A7346] mt-[1cqw] leading-relaxed">
-            {weddingConfig.accommodation.area.toUpperCase()}
+          <p className="font-marcellus text-[max(8px,2cqw)] uppercase tracking-[0.2em] text-[#8A7346] mt-[1cqw] leading-relaxed">
+            GUWAHATI, ASSAM
           </p>
+
+          <span className="inline-block w-1.5 h-1.5 rotate-45 bg-[#9A8253] my-[3.5cqw]" />
+
+          <div className="space-y-[4.5cqw]">
+            {weddingConfig.venuesList.map((v) => (
+              <div key={v.name}>
+                <p className="nv-eyebrow text-[#8A7346] mb-[1.2cqw]">{v.label}</p>
+                <p className="font-cormorant text-[max(15px,3.9cqw)] font-normal text-[#4A5240]">
+                  {v.name}
+                </p>
+                <p className="nv-body text-[#6E7862] mt-[0.8cqw] mb-[2cqw]">
+                  {v.address}
+                </p>
+                <a
+                  href={v.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block font-cormorant italic text-[max(12.5px,3.2cqw)] text-[#6E7862] border-b border-[#9A8253]/60 pb-0.5 hover:text-[#4A5240]"
+                >
+                  Open in Google Maps
+                </a>
+              </div>
+            ))}
+          </div>
 
           <span className="inline-block w-1.5 h-1.5 rotate-45 bg-[#9A8253] my-[4cqw]" />
 
-          <p className="nv-eyebrow text-[#8A7346] mb-[2cqw]">EVENT VENUES</p>
-          <p className="nv-body text-[#4A5240] mb-[4.5cqw]">
-            <strong>Feb 10 (Mehendi &amp; Sangeet):</strong> The Hotel Kalyaniz,
-            Hengrabari Rd, Nayanpur, Guwahati 781006.
-            <br />
-            <br />
-            <strong>Feb 11 (Juron):</strong> The Residency Tourist Resort, GS Rd,
-            Behind SBI, Dispur, Sarumontoria, Guwahati 781036.
-            <br />
-            <br />
-            <strong>Feb 12 (Biya &amp; Reception):</strong> Regal Garden &amp;
-            Regal Gardenia, Lokhra Rd, Opposite Hansha Bahini, Guwahati.
-          </p>
-
-          <span className="inline-block w-1.5 h-1.5 rotate-45 bg-[#9A8253] mb-[3.5cqw]" />
-
-          <p className="nv-eyebrow text-[#8A7346] mb-[2cqw]">ASSISTANCE</p>
-          <p className="nv-body text-[#4A5240] mb-[3.5cqw]">
+          <p className="nv-eyebrow text-[#8A7346] mb-[1.5cqw]">ASSISTANCE</p>
+          <p className="nv-body text-[#4A5240] mb-[3cqw]">
             {weddingConfig.accommodation.rateNote}
           </p>
 
@@ -167,30 +174,25 @@ export function DressStayTravelSection() {
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5" /> Number copied (
-                {weddingConfig.accommodation.bookingCode})
+                <Check className="h-3.5 w-3.5" /> Number copied ({weddingConfig.accommodation.bookingCode})
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5" /> Copy contact number
+                <Copy className="h-3.5 w-3.5" /> Copy contact: {weddingConfig.accommodation.bookingCode}
               </>
             )}
           </button>
 
-          <p className="nv-eyebrow text-[#8A7346] mb-[2cqw]">WITH WARMTH</p>
-          <p className="nv-body text-[#4A5240] italic mb-[5cqw]">
-            We eagerly await your blessings and presence across all three
-            joyous days in Guwahati.
-          </p>
-
-          <a
-            href={weddingConfig.venue.googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nv-btn-sage"
-          >
-            <span className="nv-btn-sage-inner">VIEW ON MAP</span>
-          </a>
+          <div>
+            <a
+              href={weddingConfig.venue.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nv-btn-sage"
+            >
+              <span className="nv-btn-sage-inner">VIEW ON MAP</span>
+            </a>
+          </div>
         </div>
 
         <img

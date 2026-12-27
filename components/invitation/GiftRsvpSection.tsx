@@ -24,7 +24,7 @@ export default function GiftRsvpSection() {
     email: "",
     attending: "yes",
     guests: "2",
-    events: ["Biya & Reception (Feb 12)"],
+    events: ["Feb 12 · Biya & Reception"],
     dietary: "",
     song: "",
     note: "",
@@ -83,7 +83,7 @@ export default function GiftRsvpSection() {
               {weddingConfig.gifts.lead}
             </p>
             <p className="font-cormorant text-[max(10px,2.4cqw)] leading-[1.35] text-[#6E7862] mt-[1.6cqw]">
-              {weddingConfig.gifts.note}
+              Your love, presence, and good wishes mean everything to our families.
             </p>
           </div>
         </div>
@@ -95,19 +95,19 @@ export default function GiftRsvpSection() {
             aria-haspopup="dialog"
             className="nv-btn-cream"
           >
-            <span className="nv-btn-cream-inner">VIEW FAMILY CONTACT</span>
+            <span className="nv-btn-cream-inner">VIEW BANK DETAILS</span>
           </button>
         </div>
       </section>
 
-      {/* Contact Details Modal — sharp double-gold frame */}
+      {/* Bank details modal — EXACT pixel match to reference screenshot (sharp double-gold frame!) */}
       <AnimatePresence>
         {bankOpen && (
           <motion.div
             key="bank-modal-backdrop"
             role="dialog"
             aria-modal="true"
-            aria-label="Family contact details"
+            aria-label="Bank details"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -123,64 +123,58 @@ export default function GiftRsvpSection() {
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-[380px] bg-[#F4EFE6] p-[5px] shadow-[0_28px_70px_-14px_rgba(16,20,12,0.65)]"
             >
+              {/* Double antique-gold sharp rectangular hairline frame */}
               <div className="relative border border-[#9A8253]/55 px-7 pt-10 pb-8 text-center text-[#4A5240]">
+                {/* Small sharp square X close button in top-right corner */}
                 <button
                   type="button"
                   onClick={() => setBankOpen(false)}
-                  aria-label="Close contact details"
+                  aria-label="Close bank details"
                   className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center border border-[#9A8253]/55 text-[#4A5240] hover:bg-[#9A8253]/12 transition-colors cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5 stroke-[1.6]" />
                 </button>
 
-                <h3 className="font-cormorant font-light text-[36px] leading-none text-[#4A5240] mb-6">
-                  Family Contact
+                <h3 className="font-cormorant font-light text-[38px] leading-none text-[#4A5240] mb-6">
+                  Bank details
                 </h3>
 
                 <div className="space-y-4">
                   <div>
                     <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#8A7346] mb-0.5">
-                      COUPLE
+                      ACCOUNT HOLDER
                     </p>
                     <p className="font-cormorant text-[18px] leading-snug text-[#4A5240]">
-                      Neelav Ranjan Sarmah &amp; Madhusmita Neog
+                      {weddingConfig.couple.bride.firstName} &amp;{" "}
+                      {weddingConfig.couple.groom.firstName}
                     </p>
                   </div>
 
                   <div>
                     <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#8A7346] mb-0.5">
-                      GROOM&apos;S FAMILY
+                      BANK
                     </p>
-                    <p className="font-cormorant text-[17px] leading-snug text-[#4A5240]">
-                      Prodip Sarmah &amp; Kalyani Sarmah
-                      <span className="block text-[14px] text-[#6E7862]">
-                        Nehru Park, Jorhat, Assam
-                      </span>
+                    <p className="font-cormorant text-[18px] leading-snug text-[#4A5240]">
+                      {weddingConfig.gifts.bankDetails.bankName}
                     </p>
                   </div>
 
                   <div>
                     <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#8A7346] mb-0.5">
-                      BRIDE&apos;S FAMILY
+                      IBAN
                     </p>
-                    <p className="font-cormorant text-[17px] leading-snug text-[#4A5240]">
-                      Lt. Jit Ram Neog &amp; Kanaklata Gogoi
-                      <span className="block text-[14px] text-[#6E7862]">
-                        Simoluguri Gaon, North Lakhimpur
-                      </span>
+                    <p className="font-cormorant text-[17.5px] tracking-[0.06em] leading-snug text-[#4A5240]">
+                      {weddingConfig.gifts.bankDetails.iban}
                     </p>
                   </div>
 
                   <div>
                     <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#8A7346] mb-0.5">
-                      PHONE
+                      SWIFT / BIC
                     </p>
-                    <a
-                      href="tel:+919435051000"
-                      className="font-cormorant text-[20px] tracking-[0.06em] text-[#4A5240] hover:underline"
-                    >
-                      +91 94350 51000
-                    </a>
+                    <p className="font-cormorant text-[18px] tracking-[0.08em] leading-snug text-[#4A5240]">
+                      {weddingConfig.gifts.bankDetails.swift}
+                    </p>
                   </div>
                 </div>
 
@@ -191,14 +185,18 @@ export default function GiftRsvpSection() {
                 >
                   {copiedIban ? (
                     <>
-                      <Check className="h-3 w-3" /> Number copied
+                      <Check className="h-3 w-3" /> IBAN copied
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3 w-3" /> Copy phone number
+                      <Copy className="h-3 w-3" /> Copy IBAN
                     </>
                   )}
                 </button>
+
+                <p className="mt-4 font-cormorant italic text-[13.5px] text-[#6E7862]">
+                  Your blessings are our greatest gift.
+                </p>
               </div>
             </motion.div>
           </motion.div>
@@ -401,9 +399,9 @@ export default function GiftRsvpSection() {
                       </p>
                       <div className="space-y-2">
                         {[
-                          "Mehendi & Sangeet (Feb 10 · Hotel Kalyaniz)",
-                          "Juron (Feb 11 · The Residency Resort)",
-                          "Biya & Reception (Feb 12 · Regal Garden & Gardenia)",
+                          "Feb 10 · Mehendi & Sangeet",
+                          "Feb 11 · Juron",
+                          "Feb 12 · Biya & Reception",
                         ].map((ev, i) => (
                           <label
                             key={ev}

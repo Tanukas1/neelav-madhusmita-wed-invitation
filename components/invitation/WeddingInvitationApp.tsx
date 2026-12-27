@@ -109,13 +109,13 @@ export default function WeddingInvitationApp() {
           skipLabel={t.skipOpening}
         />
 
-        {/* Whisper-quiet Floating Top Control (English only — clean Envelope replay pill) */}
+        {/* Whisper-quiet Floating Top Control (English only — NO commercial navbar!) */}
         {doorsOpen && (
           <div className="fixed top-3.5 right-3.5 md:top-5 md:right-6 z-40 flex items-center gap-1.5">
             <button
               type="button"
               onClick={handleReplayDoors}
-              className="inline-flex items-center rounded-full bg-[#F4EFE6]/86 backdrop-blur-sm border border-[#9A8253]/35 px-3.5 py-1.5 font-marcellus text-[9.5px] uppercase tracking-[0.18em] text-[#4A5240] hover:bg-[#6E7862] hover:text-[#F4EFE6] transition-colors shadow-sm cursor-pointer"
+              className="inline-flex items-center rounded-full bg-[#F4EFE6]/88 backdrop-blur-sm border border-[#9A8253]/35 px-3.5 py-1.5 font-marcellus text-[9px] uppercase tracking-[0.16em] text-[#4A5240] hover:bg-[#6E7862] hover:text-[#F4EFE6] transition-colors shadow-sm cursor-pointer"
             >
               {t.envelope}
             </button>

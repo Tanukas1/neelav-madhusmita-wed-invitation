@@ -1,8 +1,7 @@
 /**
  * ============================================================
  * CENTRAL WEDDING INVITATION CONFIGURATION
- * Neelav Ranjan Sarmah & Madhusmita Neog
- * Guwahati, Assam · February 10–12, 2027
+ * Madhusmita Neog & Neelav Ranjan Sarmah
  * ============================================================
  */
 
@@ -12,34 +11,38 @@ export const weddingConfig = {
       firstName: "Madhusmita",
       fullName: "Madhusmita Neog",
       initial: "M",
+      father: "Lt. Jit Ram Neog",
+      mother: "Kanaklata Gogoi",
       parentsLine: "Daughter of Lt. Jit Ram Neog & Kanaklata Gogoi",
-      addressLine: "Vill. Simoluguri Gaon, P.O. Kuhiarbari, North Lakhimpur, Assam",
-      siblingLine: "Sister: Nibedita Neog",
+      address: "Vill. Simoluguri Gaon, P.O. Kuhiarbari, North Lakhimpur, Assam",
+      sister: "Nibedita Neog",
     },
     groom: {
       firstName: "Neelav",
       fullName: "Neelav Ranjan Sarmah",
       initial: "N",
+      father: "Prodip Sarmah",
+      mother: "Kalyani Sarmah",
       parentsLine: "Son of Prodip Sarmah & Kalyani Sarmah",
-      addressLine:
+      address:
         "Behind Govt. Girls School, Tulsi Narayan Path, Nehru Park, Jorhat, Assam",
-      siblingLine: "Sister: Baishali Devi",
-      phone: "+91 94350 51000",
+      phone: "9435051000",
+      sister: "Baishali Devi",
     },
-    displayMonogram: "N & M",
-    sealMonogram: "N&M",
-    hashtag: "#NeelavWedsMadhusmita",
+    displayMonogram: "M & N",
+    sealMonogram: "M&N",
+    hashtag: "#NeelavAndMadhusmita2027",
   },
 
   wedding: {
-    /** ISO date-time used for the live countdown timer (IST) */
+    /** ISO date-time (IST) used for the live countdown timer */
     isoDate: "2027-02-12T11:00:00+05:30",
     displayDate: "February 12, 2027",
     weekendRange: "February 10–12, 2027",
-    rsvpDeadline: "January 25, 2027",
-    seasonNote: "A Wedding Celebration in Guwahati",
+    rsvpDeadline: "January 31, 2027",
+    seasonNote: "With the Blessings of Our Families",
     closingNote:
-      "We warmly await your gracious presence and heartfelt blessings as we begin our journey together.",
+      "We cannot wait to celebrate these cherished moments with our family and dear friends in Guwahati.",
   },
 
   venue: {
@@ -48,14 +51,38 @@ export const weddingConfig = {
     city: "Guwahati",
     country: "India",
     address:
-      "Regal Gardenia, Lokhra Road, Opposite Hansha Bahini, Lokhra, Guwahati, Assam",
+      "Regal Gardenia, Lokhra Rd, Opposite Hansha Bahini, Lokhra, Guwahati, Assam",
     googleMapsUrl:
       "https://maps.google.com/?q=Regal+Gardenia+Lokhra+Road+Guwahati+Assam",
     description:
-      "Our auspicious wedding ceremony (Biya) will take place at Regal Garden, followed by the Reception celebration at Regal Gardenia on Lokhra Road, opposite Hansha Bahini in Guwahati.",
+      "Our Biya and Reception will be celebrated at Regal Garden and Regal Gardenia along Lokhra Road, opposite Hansha Bahini in Guwahati, surrounded by the warmth and blessings of our loved ones.",
     arrivalTip:
-      "Kindly arrive a little early to share in the traditional Assamese rituals, family warmth, and celebrations throughout the day.",
+      "Kindly arrive early to be seated comfortably for the auspicious Biya ceremony beginning at 11:00 AM.",
   },
+
+  venuesList: [
+    {
+      label: "MEHENDI & SANGEET · FEB 10",
+      name: "The Hotel Kalyaniz",
+      address: "Hengrabari Road, Nayanpur, Guwahati, Assam 781006",
+      mapsUrl:
+        "https://maps.google.com/?q=The+Hotel+Kalyaniz+Hengrabari+Road+Nayanpur+Guwahati+Assam+781006",
+    },
+    {
+      label: "JURON · FEB 11",
+      name: "The Residency Tourist Resort",
+      address: "GS Road, Behind SBI, Dispur, Sarumontoria, Guwahati, Assam 781036",
+      mapsUrl:
+        "https://maps.google.com/?q=The+Residency+Tourist+Resort+GS+Road+Dispur+Guwahati+Assam+781036",
+    },
+    {
+      label: "BIYA & RECEPTION · FEB 12",
+      name: "Regal Garden & Regal Gardenia",
+      address: "Lokhra Rd, Opposite Hansha Bahini, Lokhra, Guwahati, Assam",
+      mapsUrl:
+        "https://maps.google.com/?q=Regal+Gardenia+Lokhra+Road+Guwahati+Assam",
+    },
+  ],
 
   music: {
     enabled: true,
@@ -129,113 +156,119 @@ export const weddingConfig = {
   },
 
   story: {
-    eyebrow: "WITH THE BLESSINGS OF BOTH FAMILIES",
-    title: "With Love",
+    eyebrow: "OUR FAMILIES",
+    title: "With Blessings",
     paragraphs: [
-      "Prodip Sarmah & Kalyani Sarmah (Behind Govt. Girls School, Tulsi Narayan Path, Nehru Park, Jorhat) warmly invite you to join in celebrating the wedding of their son, Neelav Ranjan Sarmah.",
-      "With the loving blessings of Lt. Jit Ram Neog & Kanaklata Gogoi (Vill. Simoluguri Gaon, P.O. Kuhiarbari, North Lakhimpur), he will unite in marriage with their beloved daughter, Madhusmita Neog.",
-      "Joined with affection by their sisters — Baishali Devi (Groom's Sister) and Nibedita Neog (Bride's Sister) — both families joyfully welcome you to three days of sacred rituals, music, and celebration in Guwahati.",
+      "Together with the blessings of both families, we joyfully invite you to join us in celebrating the sacred union of Madhusmita Neog and Neelav Ranjan Sarmah.",
+      "Across three auspicious days of colour, music, Assamese tradition, and heartfelt gatherings in Guwahati, your presence and blessings will make our celebration truly complete.",
     ],
     milestones: [
-      { year: "Feb 10", label: "Mehendi & Sangeet", place: "The Hotel Kalyaniz" },
-      { year: "Feb 11", label: "Juron", place: "The Residency Resort" },
-      { year: "Feb 12", label: "Biya", place: "Regal Garden" },
-      { year: "Feb 12", label: "Reception", place: "Regal Gardenia" },
+      { year: "FEB 10", label: "Mehendi & Sangeet", place: "The Hotel Kalyaniz" },
+      { year: "FEB 11", label: "Juron", place: "Residency Tourist Resort" },
+      { year: "FEB 12", label: "Biya", place: "Regal Garden" },
+      { year: "FEB 12", label: "Reception", place: "Regal Gardenia" },
     ],
   },
 
   ceremony: {
-    eyebrow: "THE SACRED VOWS",
+    eyebrow: "THE AUSPICIOUS DAY",
     title: "Biya & Reception",
     date: "Friday, February 12, 2027",
     time: "11:00 AM",
     location: "Regal Garden & Regal Gardenia",
-    venueLine: "Lokhra Road, Opposite Hansha Bahini · Guwahati",
-    note: "Join us from 11:00 AM for the Biya ceremony and from 3:00 PM onwards for the Reception feast.",
+    venueLine: "Lokhra Road, Guwahati, Assam",
+    note: "Please join us with your family to bless the couple during the Biya and stay for the Reception celebration.",
   },
 
   schedule: [
     {
-      day: "DAY 1 · FEB 10, 2027",
+      day: "WEDNESDAY · FEBRUARY 10, 2027",
       event: "Mehendi & Sangeet",
-      time: "10:00 AM & 7:00 PM onwards",
-      place: "The Hotel Kalyaniz, Hengrabari Rd, Nayanpur, Guwahati 781006",
+      time: "10:00 AM & 7:00 PM ONWARDS",
+      place: "The Hotel Kalyaniz, Hengrabari Road, Nayanpur, Guwahati",
       description:
-        "Begin the wedding festivities with intricate henna designs in the morning (10:00 AM onwards), followed by an evening of music, dance, and joy at the Sangeet (7:00 PM onwards).",
-    },
-    {
-      day: "DAY 2 · FEB 11, 2027",
-      event: "Juron",
-      time: "11:00 AM onwards",
-      place: "The Residency Tourist Resort, GS Rd, Dispur, Guwahati 781036",
-      description:
-        "An auspicious Assamese tradition hosted at The Residency Tourist Resort (Behind SBI, Sarumontoria) celebrating blessings, gifts, and family togetherness.",
+        "We begin the wedding festivities with henna artistry, laughter, and music by day, followed by a vibrant evening of song and dance.",
       timeline: [
-        { time: "10:00 AM", title: "Mehendi (Feb 10)", detail: "The Hotel Kalyaniz" },
-        { time: "7:00 PM", title: "Sangeet (Feb 10)", detail: "The Hotel Kalyaniz" },
-        { time: "11:00 AM", title: "Juron (Feb 11)", detail: "The Residency Resort" },
-        { time: "11:00 AM", title: "Biya (Feb 12)", detail: "Regal Garden" },
-        { time: "3:00 PM", title: "Reception (Feb 12)", detail: "Regal Gardenia" },
+        { time: "10:00 AM", title: "Mehendi", detail: "The Hotel Kalyaniz" },
+        { time: "7:00 PM", title: "Sangeet", detail: "The Hotel Kalyaniz" },
       ],
     },
     {
-      day: "DAY 3 · FEB 12, 2027",
-      event: "Biya & Reception",
-      time: "11:00 AM & 3:00 PM onwards",
-      place: "Regal Garden & Regal Gardenia, Lokhra, Guwahati",
+      day: "THURSDAY · FEBRUARY 11, 2027",
+      event: "Juron",
+      time: "11:00 AM ONWARDS",
+      place: "The Residency Tourist Resort, GS Road, Dispur, Guwahati",
       description:
-        "We invite you to bless Neelav & Madhusmita during the Biya ceremony at Regal Garden (11:00 AM onwards) and join us for the Reception at Regal Gardenia, opposite Hansha Bahini (3:00 PM onwards).",
+        "A cherished traditional Assamese ceremony filled with blessings, heirloom gifts, and joyful warmth between both families.",
+      timeline: [
+        {
+          time: "11:00 AM",
+          title: "Juron Ceremony",
+          detail: "The Residency Tourist Resort",
+        },
+      ],
+    },
+    {
+      day: "FRIDAY · FEBRUARY 12, 2027",
+      event: "Biya & Reception",
+      time: "11:00 AM & 3:00 PM ONWARDS",
+      place: "Regal Garden & Regal Gardenia, Lokhra Rd, Guwahati",
+      description:
+        "Join us as Madhusmita and Neelav tie the knot in the sacred Biya ceremony, followed by a joyous Reception feast.",
+      timeline: [
+        { time: "11:00 AM", title: "Biya (Wedding)", detail: "Regal Garden" },
+        { time: "3:00 PM", title: "Reception", detail: "Regal Gardenia" },
+      ],
     },
   ],
 
   dressCode: {
-    eyebrow: "ATTIRE SUGGESTION",
+    eyebrow: "ATTIRE GUIDE",
     title: "Dress Code",
     events: [
       {
-        day: "MEHENDI & SANGEET",
-        attire: "Festive Ethnic",
-        note: "Vibrant floral prints, kurtas, lehengas, and comfortable evening attire.",
+        day: "FEB 10 · MEHENDI & SANGEET",
+        attire: "Festive Traditional",
+        note: "Vibrant ethnic wear, kurtas, lehengas, and comfortable evening celebration attire.",
       },
       {
-        day: "JURON, BIYA & RECEPTION",
-        attire: "Traditional Assamese",
-        note: "Mekhela Chador, silk sarees, dhoti-kurta, sherwani, or classic formal wear.",
+        day: "FEB 11 & 12 · JURON, BIYA & RECEPTION",
+        attire: "Traditional Assamese / Formal",
+        note: "Mekhela Sador, silk sarees, sherwanis, or formal evening attire.",
       },
     ],
     paletteSwatches: [
-      { name: "Olive Sage", color: "#4B512F" },
+      { name: "Sage Olive", color: "#4B512F" },
       { name: "Parchment", color: "#EFE5D7" },
-      { name: "Dusty Blush", color: "#DEC5BA" },
-      { name: "Antique Gold", color: "#9A8253" },
-      { name: "Dusty Blue", color: "#9DB6C3" },
+      { name: "Dusty Pink", color: "#D8BAB8" },
+      { name: "Antique Gold", color: "#A4845C" },
     ],
   },
 
   accommodation: {
-    eyebrow: "VENUE & HOSPITALITY",
-    title: "Venues & Stay",
+    eyebrow: "EVENT VENUES",
+    title: "Venue Guide",
     hotelName: "The Hotel Kalyaniz",
-    area: "Hengrabari Road, Nayanpur · Guwahati 781006",
+    area: "Hengrabari Road · Guwahati",
     rateNote:
-      "For outstation guests travelling from Jorhat, North Lakhimpur, or elsewhere, please reach out to our family on +91 94350 51000 for stay assistance.",
-    bookingCode: "+91 94350 51000",
-    deadline: "January 25, 2027",
+      "For outstation guests and family assistance, please feel free to reach out on the contact number provided below.",
+    bookingCode: "9435051000",
+    deadline: "January 31, 2027",
     nearbyOptions: [
       {
         name: "The Hotel Kalyaniz",
-        distance: "Feb 10 Venue",
-        note: "Hengrabari Road, Nayanpur, Guwahati, Assam 781006 (Mehendi & Sangeet).",
+        distance: "Feb 10 · Mehendi & Sangeet",
+        note: "Hengrabari Road, Nayanpur, Guwahati, Assam 781006.",
       },
       {
         name: "The Residency Tourist Resort",
-        distance: "Feb 11 Venue",
-        note: "GS Road, Behind SBI, Dispur, Sarumontoria, Guwahati 781036 (Juron).",
+        distance: "Feb 11 · Juron",
+        note: "GS Road, Behind SBI, Dispur, Sarumontoria, Guwahati, Assam 781036.",
       },
       {
-        name: "Regal Garden & Gardenia",
-        distance: "Feb 12 Venue",
-        note: "Lokhra Road, Opposite Hansha Bahini, Lokhra, Guwahati (Biya & Reception).",
+        name: "Regal Garden & Regal Gardenia",
+        distance: "Feb 12 · Biya & Reception",
+        note: "Lokhra Rd, Opposite Hansha Bahini, Lokhra, Guwahati, Assam.",
       },
     ],
   },
@@ -249,80 +282,56 @@ export const weddingConfig = {
         code: "GAU",
         heading: "Lokpriya Gopinath Bordoloi Airport",
         detail:
-          "Approximately 35–45 minutes from Dispur, Nayanpur, and Lokhra venues by cab or taxi.",
+          "Well connected across India. About 40–50 minutes from the venues by cab or taxi.",
       },
       {
         mode: "BY TRAIN",
         code: "GHY",
         heading: "Guwahati Railway Station",
         detail:
-          "Well connected across Assam (including Jorhat & North Lakhimpur), about 20–30 minutes from all venues.",
+          "Direct trains connect Guwahati with Jorhat, North Lakhimpur, and major cities across Assam & India.",
       },
       {
-        mode: "CONTACT FAMILY",
-        code: "ASSIST",
-        heading: "Direct Assistance",
-        detail:
-          "For directions or coordination across the three venues, please call +91 94350 51000.",
+        mode: "CONTACT",
+        code: "RSVP",
+        heading: "Family Assistance",
+        detail: "Call Prodip Sarmah at +91 9435051000 for directions or venue help.",
       },
     ],
   },
 
-  gallery: [],
-
-  familyMessages: [
-    {
-      from: "Prodip Sarmah & Kalyani Sarmah",
-      relation: "Parents of the Groom · Jorhat",
-      message:
-        "With joy and gratitude, we welcome you to bless our son Neelav Ranjan Sarmah as he begins a new chapter with Madhusmita Neog.",
-    },
-    {
-      from: "Lt. Jit Ram Neog & Kanaklata Gogoi",
-      relation: "Parents of the Bride · North Lakhimpur",
-      message:
-        "Our warmest blessings and heartfelt welcome to all family and friends gathering to celebrate Madhusmita and Neelav.",
-    },
-    {
-      from: "Baishali Devi & Nibedita Neog",
-      relation: "Sisters of the Groom & Bride",
-      message:
-        "Join us for three joyful days of Mehendi, Sangeet, Juron, Biya, and Reception in Guwahati!",
-    },
-  ],
-
   faqs: [
     {
-      q: "Where are Mehendi & Sangeet held?",
-      a: "Both Mehendi (10:00 AM onwards) and Sangeet (7:00 PM onwards) on February 10, 2027 will be held at The Hotel Kalyaniz, Hengrabari Road, Nayanpur, Guwahati, Assam 781006.",
+      q: "What are the wedding dates and functions?",
+      a: "Mehendi (10 AM) & Sangeet (7 PM) are on Feb 10, 2027; Juron (11 AM) is on Feb 11, 2027; and Biya (11 AM) & Reception (3 PM) are on Feb 12, 2027.",
+    },
+    {
+      q: "Where are Mehendi and Sangeet taking place?",
+      a: "Both Mehendi and Sangeet will be held at The Hotel Kalyaniz, Hengrabari Road, Nayanpur, Guwahati, Assam 781006.",
     },
     {
       q: "Where is the Juron ceremony?",
-      a: "Juron on February 11, 2027 (11:00 AM onwards) will be held at The Residency Tourist Resort, GS Road, Behind SBI, Dispur, Sarumontoria, Guwahati, Assam 781036.",
+      a: "Juron will be celebrated at The Residency Tourist Resort, GS Road, Behind SBI, Dispur, Sarumontoria, Guwahati, Assam 781036.",
     },
     {
-      q: "What are the Biya and Reception venues?",
-      a: "On February 12, 2027, the Biya ceremony begins at 11:00 AM onwards at Regal Garden, followed by the Reception from 3:00 PM onwards at Regal Gardenia, Lokhra Road, opposite Hansha Bahini, Lokhra, Guwahati, Assam.",
+      q: "Where are the Biya and Reception venues?",
+      a: "The Biya (Wedding) is at Regal Garden at 11:00 AM, followed by the Reception at Regal Gardenia, Lokhra Rd, opposite Hansha Bahini, Lokhra, Guwahati, Assam at 3:00 PM.",
     },
     {
-      q: "Who can I contact for assistance or directions?",
-      a: "Please call or message the family directly at +91 94350 51000 for directions, travel help, or venue coordination.",
-    },
-    {
-      q: "When should I confirm my attendance?",
-      a: "Kindly RSVP below by January 25, 2027 and let us know which functions you will be attending.",
+      q: "Whom can we contact for directions or assistance?",
+      a: "You may call +91 9435051000 for any directions, schedule questions, or guest assistance.",
     },
   ],
 
   gifts: {
-    eyebrow: "WITH BLESSINGS & GRATITUDE",
-    title: "Best Wishes",
+    eyebrow: "WITH GRATITUDE",
+    title: "Blessings & Gifts",
     lead: "Your blessings and presence are our greatest gift.",
-    note: "We look forward to celebrating together with our family and loved ones in Guwahati.",
+    note: "We feel truly honoured to celebrate with you. Your love and good wishes mean everything to our families.",
     bankDetails: {
-      accountHolder: "Neelav Ranjan Sarmah & Madhusmita Neog",
-      bankName: "Direct Contact",
-      iban: "+91 94350 51000",
+      accountHolder: "Madhusmita Neog & Neelav Ranjan Sarmah",
+      bankName: "Available on family request",
+      iban: "Contact: +91 9435051000",
       swift: "Guwahati, Assam",
     },
   },
@@ -331,10 +340,10 @@ export const weddingConfig = {
     EN: {
       tapToOpen: "Tap the seal to open",
       skipOpening: "Skip opening",
-      togetherWith: "With the blessings of",
-      theirFamilies: "both families",
-      inviteYou: "cordially invite you to",
-      theirWedding: "celebrate their wedding",
+      togetherWith: "Together with",
+      theirFamilies: "their families",
+      inviteYou: "invite you to celebrate",
+      theirWedding: "their wedding",
       kindlyRsvp: "Kindly RSVP",
       viewSchedule: "View Schedule",
       saveToCalendar: "Add to Calendar",
@@ -343,13 +352,13 @@ export const weddingConfig = {
       nav: {
         story: "Families",
         venue: "Venue",
-        schedule: "Events",
+        schedule: "Functions",
         stay: "Venues",
-        gallery: "Details",
+        gallery: "FAQ",
         rsvp: "RSVP",
       },
       countdown: {
-        eyebrow: "UNTIL THE BIYA",
+        eyebrow: "UNTIL WE SAY I DO",
         title: "Counting the Days",
         days: "Days",
         hours: "Hours",
@@ -363,14 +372,14 @@ export const weddingConfig = {
 export type InvitationLang = keyof typeof weddingConfig.translations;
 
 export function getGoogleCalendarUrl() {
-  // Feb 12, 2027 11:00 AM IST = 05:30 UTC to 10:30 PM IST = 17:00 UTC
+  // Feb 12, 2027 11:00 AM IST = 05:30 UTC; 10:00 PM IST = 16:30 UTC
   const start = "20270212T053000Z";
-  const end = "20270212T170000Z";
+  const end = "20270212T163000Z";
   const text = encodeURIComponent(
-    "Neelav Ranjan Sarmah & Madhusmita Neog Wedding (Biya & Reception)"
+    "Madhusmita Neog & Neelav Ranjan Sarmah — Biya & Reception"
   );
   const details = encodeURIComponent(
-    "Biya (11:00 AM onwards) at Regal Garden & Reception (3:00 PM onwards) at Regal Gardenia, Lokhra Road, opposite Hansha Bahini, Guwahati, Assam. Contact: +91 94350 51000."
+    "Wedding ceremony (Biya) at 11:00 AM at Regal Garden, followed by Reception at 3:00 PM at Regal Gardenia, Lokhra Rd, Guwahati, Assam."
   );
   const location = encodeURIComponent(weddingConfig.venue.address);
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${start}/${end}&details=${details}&location=${location}`;
@@ -380,12 +389,12 @@ export function downloadWeddingIcs() {
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Neelav & Madhusmita Wedding//EN",
+    "PRODID:-//Neelav & Madhusmita Wedding Invitation//EN",
     "BEGIN:VEVENT",
     "DTSTART:20270212T053000Z",
-    "DTEND:20270212T170000Z",
-    "SUMMARY:Neelav Ranjan Sarmah & Madhusmita Neog Wedding",
-    "DESCRIPTION:Biya (11:00 AM onwards) at Regal Garden and Reception (3:00 PM onwards) at Regal Gardenia, Lokhra Road, opposite Hansha Bahini, Guwahati, Assam. Contact: +91 94350 51000.",
+    "DTEND:20270212T163000Z",
+    "SUMMARY:Madhusmita & Neelav — Biya & Reception",
+    "DESCRIPTION:Biya ceremony at 11:00 AM (Regal Garden) followed by Reception at 3:00 PM (Regal Gardenia), Lokhra Rd, Guwahati, Assam.",
     `LOCATION:${weddingConfig.venue.address}`,
     "END:VEVENT",
     "END:VCALENDAR",
@@ -395,7 +404,7 @@ export function downloadWeddingIcs() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "neelav-madhusmita-wedding.ics";
+  a.download = "madhusmita-neelav-wedding.ics";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

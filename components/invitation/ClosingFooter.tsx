@@ -31,16 +31,16 @@ export default function ClosingFooter({
           <span className="font-cormorant italic text-[max(10px,2.7cqw)] text-[#6E7862] mb-[1cqw]">
             With love,
           </span>
-          <span className="font-cormorant font-light text-[clamp(20px,6.2cqw,34px)] leading-[1.02]">
-            {weddingConfig.couple.groom.firstName}
-          </span>
-          <span className="font-cormorant italic text-[max(12px,3.2cqw)] text-[#9A8253] my-[0.4cqw]">
-            &amp;
-          </span>
-          <span className="font-cormorant font-light text-[clamp(18px,5.6cqw,31px)] leading-[1.02]">
+          <span className="font-cormorant font-light text-[clamp(22px,6.8cqw,38px)] leading-[1.02]">
             {weddingConfig.couple.bride.firstName}
           </span>
-          <span className="font-marcellus text-[max(7px,1.85cqw)] uppercase tracking-[0.2em] text-[#6E7862] mt-[2cqw]">
+          <span className="font-cormorant italic text-[max(12px,3.2cqw)] text-[#9A8253] my-[0.5cqw]">
+            &amp;
+          </span>
+          <span className="font-cormorant font-light text-[clamp(22px,6.8cqw,38px)] leading-[1.02]">
+            {weddingConfig.couple.groom.firstName}
+          </span>
+          <span className="font-marcellus text-[max(7.5px,2cqw)] uppercase tracking-[0.22em] text-[#6E7862] mt-[2cqw]">
             {weddingConfig.wedding.displayDate.toUpperCase()}
           </span>
         </div>

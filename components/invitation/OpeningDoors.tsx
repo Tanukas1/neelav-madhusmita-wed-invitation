@@ -99,16 +99,32 @@ export default function OpeningDoors({
                   <br />
                   their families
                 </p>
-                <p className="font-cormorant font-light text-[28px] sm:text-[34px] leading-[1.08]">
-                  Neelav Ranjan
-                  <span className="block">Sarmah</span>
+                <p className="font-cormorant font-light text-[30px] sm:text-[36px] leading-[1.08]">
+                  {weddingConfig.couple.bride.fullName
+                    .split(" ")
+                    .slice(0, 2)
+                    .join(" ")}
+                  <span className="block">
+                    {weddingConfig.couple.bride.fullName
+                      .split(" ")
+                      .slice(2)
+                      .join(" ")}
+                  </span>
                 </p>
                 <p className="font-cormorant italic text-[14px] text-[#6E7862] my-2">
-                  &amp;
+                  and
                 </p>
-                <p className="font-cormorant font-light text-[28px] sm:text-[34px] leading-[1.08]">
-                  Madhusmita
-                  <span className="block">Neog</span>
+                <p className="font-cormorant font-light text-[30px] sm:text-[36px] leading-[1.08]">
+                  {weddingConfig.couple.groom.fullName
+                    .split(" ")
+                    .slice(0, 2)
+                    .join(" ")}
+                  <span className="block">
+                    {weddingConfig.couple.groom.fullName
+                      .split(" ")
+                      .slice(2)
+                      .join(" ")}
+                  </span>
                 </p>
               </motion.div>
               {/* Soft warm shadow cast inside doors before fully open */}
