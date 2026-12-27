@@ -6,84 +6,78 @@ import { weddingConfig } from "@/data/weddingConfig";
 
 export function VenueSection() {
   return (
-    <section id="venue" className="relative w-full bg-[#F4EFE6] leading-none">
-      {/* TOP PLATE: Location arch + dusty-pink floral oval wreath + hand-drawn building */}
+    <section id="venue" className="relative w-full bg-[#EFECE1] leading-none">
+      {/* TOP + BOTTOM plates stacked flush — ZERO flat middle strip, ZERO seam, ZERO line mismatch! */}
       <div className="relative w-full">
         <img
           src={weddingConfig.artwork.locationTop}
           alt={`Drawing of ${weddingConfig.venue.name}`}
           className="w-full h-auto block select-none pointer-events-none"
         />
-        <div className="absolute top-[5%] inset-x-[12%] text-center">
+        <img
+          src={weddingConfig.artwork.locationBottom}
+          alt=""
+          aria-hidden="true"
+          className="w-full h-auto block select-none pointer-events-none"
+        />
+
+        {/* Location heading perched above the oval floral frame */}
+        <div className="absolute top-[4%] inset-x-[12%] text-center pointer-events-none">
           <h2 className="nv-title text-[#4A5240]">Location</h2>
         </div>
-      </div>
 
-      {/* SEAMLESS CREAM MIDDLE: Double vertical gold + sage borders framing Biya & Reception */}
-      <div className="nv-location-side-lines px-[13cqw] pt-[2cqw] pb-[5.5cqw] text-center text-[#4A5240]">
-        <div>
-          <p className="nv-eyebrow text-[#8A7346] mb-[1.8cqw]">
-            BIYA (WEDDING) · 12&nbsp;FEB&nbsp;2027 · 11:00&nbsp;AM
-          </p>
-          <p className="font-cormorant font-normal text-[max(18px,4.8cqw)] leading-snug text-[#4A5240] mb-[1.4cqw]">
-            Regal Garden, Guwahati
-          </p>
+        {/* Biya & Reception overlaid seamlessly on real textured paper between oval wreath & bottom lily garland */}
+        <div className="absolute top-[63.5%] bottom-[12.5%] inset-x-[10%] z-10 flex flex-col items-center justify-start text-center text-[#4A5240]">
+          <div>
+            <p className="font-marcellus text-[max(7px,1.85cqw)] uppercase tracking-[0.18em] text-[#8A7346] mb-[0.7cqw]">
+              BIYA (WEDDING) · 12&nbsp;FEB&nbsp;2027 · 11:00&nbsp;AM
+            </p>
+            <p className="font-cormorant font-normal text-[max(14px,3.8cqw)] leading-tight text-[#4A5240] mb-[0.4cqw]">
+              Regal Garden, Guwahati
+            </p>
+            <a
+              href="https://maps.google.com/?q=Regal+Garden+Guwahati+Assam"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block font-cormorant italic text-[max(10.5px,2.55cqw)] text-[#6E7862] border-b border-[#9A8253]/60 pb-0.5 hover:text-[#4A5240]"
+            >
+              Directions to Regal Garden
+            </a>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="my-[1.8cqw] flex items-center justify-center gap-2 w-full"
+          >
+            <span className="block h-px w-[14%] bg-[#9A8253]/45" />
+            <span className="block h-1 w-1 rotate-45 bg-[#9A8253]/80" />
+            <span className="block h-px w-[14%] bg-[#9A8253]/45" />
+          </div>
+
+          <div>
+            <p className="font-marcellus text-[max(7px,1.85cqw)] uppercase tracking-[0.18em] text-[#8A7346] mb-[0.7cqw]">
+              RECEPTION · 12&nbsp;FEB&nbsp;2027 · 3:00&nbsp;PM
+            </p>
+            <p className="font-cormorant font-normal text-[max(14px,3.8cqw)] leading-tight text-[#4A5240] mb-[0.4cqw]">
+              Regal Gardenia
+            </p>
+            <p className="font-cormorant text-[max(11px,2.7cqw)] leading-[1.3] text-[#4A5240] mb-[2.1cqw]">
+              Lokhra Road, Opp. Hansha Bahini, Lokhra, Guwahati, Assam
+            </p>
+          </div>
+
           <a
-            href="https://maps.google.com/?q=Regal+Garden+Guwahati+Assam"
+            href={weddingConfig.venue.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block font-cormorant italic text-[max(12.5px,3.2cqw)] text-[#6E7862] border-b border-[#9A8253]/60 pb-0.5 hover:text-[#4A5240]"
+            className="nv-btn-sage"
           >
-            Directions to Regal Garden
+            <span className="nv-btn-sage-inner !py-[7px] !px-[18px] !pl-[calc(18px+0.2em)]">
+              DIRECTIONS TO RECEPTION
+            </span>
           </a>
         </div>
-
-        {/* Ornamental Art Nouveau hairline + diamond divider separating Biya & Reception */}
-        <div
-          aria-hidden="true"
-          className="my-[4.5cqw] flex items-center justify-center gap-3"
-        >
-          <span className="block h-px w-[18%] bg-[#9A8253]/45" />
-          <span className="block h-1.5 w-1.5 rotate-45 bg-[#9A8253]/80" />
-          <span className="block h-px w-[18%] bg-[#9A8253]/45" />
-        </div>
-
-        <div>
-          <p className="nv-eyebrow text-[#8A7346] mb-[1.8cqw]">
-            RECEPTION · 12&nbsp;FEB&nbsp;2027 · 3:00&nbsp;PM
-          </p>
-          <p className="font-cormorant font-normal text-[max(18px,4.8cqw)] leading-snug text-[#4A5240] mb-[1.4cqw]">
-            Regal Gardenia
-          </p>
-          <p className="nv-body text-[#4A5240] mb-[4cqw]">
-            Lokhra Road, Opposite Hansha Bahini,
-            <br />
-            Lokhra, Guwahati, Assam
-          </p>
-        </div>
-
-        <p className="nv-body text-[#6E7862] italic mb-[5cqw]">
-          We look forward to celebrating both the auspicious Biya (11:00&nbsp;AM)
-          and Reception (3:00&nbsp;PM) with your family.
-        </p>
-
-        <a
-          href={weddingConfig.venue.googleMapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="nv-btn-sage"
-        >
-          <span className="nv-btn-sage-inner">DIRECTIONS TO RECEPTION</span>
-        </a>
       </div>
-
-      {/* BOTTOM PLATE: Horizontal lily garland */}
-      <img
-        src={weddingConfig.artwork.locationBottom}
-        alt=""
-        aria-hidden="true"
-        className="w-full h-auto block select-none pointer-events-none"
-      />
     </section>
   );
 }
