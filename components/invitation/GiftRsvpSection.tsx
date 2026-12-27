@@ -213,41 +213,41 @@ export default function GiftRsvpSection() {
         )}
       </AnimatePresence>
 
-      {/* 13. RSVP — Semicircular sage lily arch + interactive closed/open envelope */}
-      <section id="rsvp" className="relative w-full bg-[#F4EFE6] leading-none">
-        <div className="relative w-full">
-          <img
-            src={weddingConfig.artwork.rsvpTop}
-            alt="RSVP"
-            className="w-full h-auto block select-none pointer-events-none"
-          />
-          <div className="absolute bottom-[9%] inset-x-[25%] text-center">
-            <h2 className="font-cormorant font-light text-[clamp(28px,9cqw,44px)] tracking-[0.06em] leading-none text-[#4A5240]">
-              RSVP
-            </h2>
-          </div>
-        </div>
+      {/* 13. RSVP — Semicircular sage lily arch + interactive closed/open envelope matching screenshot */}
+      <section id="rsvp" className="relative w-full bg-[#F0EDE3] leading-none">
+        {!envelopeOpen ? (
+          /* CLOSED STATE: Stack top + bottom textured plates flush — ZERO seam, ZERO line offset, ZERO blank gap! */
+          <div className="relative w-full">
+            <img
+              src={weddingConfig.artwork.rsvpTop}
+              alt="RSVP"
+              className="w-full h-auto block select-none pointer-events-none"
+            />
+            <img
+              src={weddingConfig.artwork.rsvpBottom}
+              alt=""
+              aria-hidden="true"
+              className="w-full h-auto block select-none pointer-events-none"
+            />
 
-        <div className="nv-cream-side-lines px-[12cqw] pt-[2cqw] pb-[8cqw] text-center text-[#4A5240]">
-          <p className="nv-body text-[#6E7862] mb-[6cqw]">
-            Kindly reply by {weddingConfig.wedding.rsvpDeadline}.
-            <br />
-            Please let us know which events you&apos;ll be joining.
-          </p>
+            <div className="absolute top-[17.5%] bottom-[17%] inset-x-[10%] z-10 flex flex-col items-center justify-between text-center text-[#4A5240]">
+              <div>
+                <h2 className="font-cormorant font-light text-[clamp(28px,9cqw,46px)] tracking-[0.06em] leading-none text-[#4A5240]">
+                  RSVP
+                </h2>
+                <p className="nv-body text-[#6E7862] mt-[14.5cqw]">
+                  Kindly reply by {weddingConfig.wedding.rsvpDeadline}.
+                  <br />
+                  Please let us know which events you&apos;ll be joining.
+                </p>
+              </div>
 
-          <AnimatePresence mode="wait">
-            {!envelopeOpen ? (
-              <motion.button
-                key="sealed-rsvp"
+              <button
                 type="button"
                 onClick={() => setEnvelopeOpen(true)}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.4 }}
-                className="group w-full mx-auto flex flex-col items-center cursor-pointer focus:outline-none"
+                className="group w-full mx-auto flex flex-col items-center cursor-pointer focus:outline-none mb-[4cqw]"
               >
-                <div className="relative w-[78%] max-w-[340px] -mt-[12%]">
+                <div className="relative w-[78%] max-w-[330px]">
                   <img
                     src={weddingConfig.artwork.rsvpEnvelopeClosed}
                     alt="Sealed RSVP envelope with M&N wax seal"
@@ -272,8 +272,34 @@ export default function GiftRsvpSection() {
                 <span className="font-marcellus text-[max(9px,2.2cqw)] uppercase tracking-[0.26em] text-[#8A7346] mt-[4.5cqw]">
                   TAP TO OPEN
                 </span>
-              </motion.button>
-            ) : submitted ? (
+              </button>
+            </div>
+          </div>
+        ) : (
+          /* OPEN STATE: Expanding stationery form / confirmation card framed cleanly between top & bottom plates */
+          <>
+            <div className="relative w-full">
+              <img
+                src={weddingConfig.artwork.rsvpTop}
+                alt="RSVP"
+                className="w-full h-auto block select-none pointer-events-none"
+              />
+              <div className="absolute top-[36%] inset-x-[25%] text-center pointer-events-none">
+                <h2 className="font-cormorant font-light text-[clamp(28px,9cqw,46px)] tracking-[0.06em] leading-none text-[#4A5240]">
+                  RSVP
+                </h2>
+              </div>
+            </div>
+
+            <div className="nv-cream-side-lines px-[12cqw] pt-[1.5cqw] pb-[4.5cqw] text-center text-[#4A5240]">
+              <p className="nv-body text-[#6E7862] mb-[5cqw]">
+                Kindly reply by {weddingConfig.wedding.rsvpDeadline}.
+                <br />
+                Please let us know which events you&apos;ll be joining.
+              </p>
+
+              <AnimatePresence mode="wait">
+                {submitted ? (
               <motion.div
                 key="rsvp-done"
                 initial={{ opacity: 0, y: 14 }}
@@ -521,17 +547,19 @@ export default function GiftRsvpSection() {
                     Seal envelope
                   </button>
                 </div>
-              </motion.form>
-            )}
-          </AnimatePresence>
-        </div>
+                  </motion.form>
+                )}
+              </AnimatePresence>
+            </div>
 
-        <img
-          src={weddingConfig.artwork.rsvpBottom}
-          alt=""
-          aria-hidden="true"
-          className="w-full h-auto block select-none pointer-events-none"
-        />
+            <img
+              src={weddingConfig.artwork.rsvpBottom}
+              alt=""
+              aria-hidden="true"
+              className="w-full h-auto block select-none pointer-events-none"
+            />
+          </>
+        )}
       </section>
     </>
   );

@@ -144,28 +144,55 @@ body {
   filter: drop-shadow(0 12px 22px rgba(56, 62, 46, 0.28));
 }
 
-/* Subtle warm ivory paper with double vertical antique-gold + sage side lines aligned to plates */
-.nv-cream-side-lines {
-  background-color: #f0ede3;
+/* Location middle panel: outer thin antique-gold + inner thicker olive-sage matching nv-location-top/bottom */
+.nv-location-side-lines {
+  background-color: #efece1;
   background-image:
     linear-gradient(to right,
       transparent 0%,
-      transparent 5.05%,
-      #9a8253 5.05%,
-      #9a8253 5.42%,
-      transparent 5.42%,
-      transparent 6.58%,
-      #788268 6.58%,
-      #788268 7.22%,
-      transparent 7.22%,
-      transparent 92.78%,
-      #788268 92.78%,
-      #788268 93.42%,
-      transparent 93.42%,
-      transparent 94.58%,
-      #9a8253 94.58%,
-      #9a8253 94.95%,
-      transparent 94.95%
+      transparent 4.62%,
+      #9a8253 4.62%,
+      #9a8253 4.96%,
+      transparent 4.96%,
+      transparent 6.18%,
+      #717d63 6.18%,
+      #717d63 6.72%,
+      transparent 6.72%,
+      transparent 93.28%,
+      #717d63 93.28%,
+      #717d63 93.82%,
+      transparent 93.82%,
+      transparent 95.04%,
+      #9a8253 95.04%,
+      #9a8253 95.38%,
+      transparent 95.38%
+    ),
+    radial-gradient(rgba(138, 115, 70, 0.045) 0.7px, transparent 0);
+  background-size: 100% 100%, 10px 10px;
+}
+
+/* RSVP open form middle panel: outer thicker olive-sage + inner thin antique-gold matching nv-rsvp-top/bottom */
+.nv-cream-side-lines {
+  background-color: #efece1;
+  background-image:
+    linear-gradient(to right,
+      transparent 0%,
+      transparent 6.4%,
+      #717d63 6.4%,
+      #717d63 6.92%,
+      transparent 6.92%,
+      transparent 8%,
+      #9a8253 8%,
+      #9a8253 8.32%,
+      transparent 8.32%,
+      transparent 91.68%,
+      #9a8253 91.68%,
+      #9a8253 92%,
+      transparent 92%,
+      transparent 93.08%,
+      #717d63 93.08%,
+      #717d63 93.6%,
+      transparent 93.6%
     ),
     radial-gradient(rgba(138, 115, 70, 0.045) 0.7px, transparent 0);
   background-size: 100% 100%, 10px 10px;

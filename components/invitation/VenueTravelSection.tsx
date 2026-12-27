@@ -19,39 +19,53 @@ export function VenueSection() {
         </div>
       </div>
 
-      {/* SEAMLESS CREAM MIDDLE: Double vertical gold + sage borders */}
-      <div className="nv-cream-side-lines px-[13cqw] pt-[2cqw] pb-[6cqw] text-center text-[#4A5240]">
-        <p className="nv-eyebrow text-[#8A7346] mb-[2cqw]">
-          BIYA (WEDDING) · 12&nbsp;FEB&nbsp;2027 · 11:00&nbsp;AM
-        </p>
-        <p className="font-cormorant text-[max(17px,4.6cqw)] text-[#4A5240] mb-[1cqw]">
-          Regal Garden, Guwahati
-        </p>
-        <a
-          href="https://maps.google.com/?q=Regal+Garden+Guwahati+Assam"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block font-cormorant italic text-[max(12px,3.1cqw)] text-[#6E7862] border-b border-[#9A8253]/60 pb-0.5 mb-[4cqw] hover:text-[#4A5240]"
+      {/* SEAMLESS CREAM MIDDLE: Double vertical gold + sage borders framing Biya & Reception */}
+      <div className="nv-location-side-lines px-[13cqw] pt-[2cqw] pb-[5.5cqw] text-center text-[#4A5240]">
+        <div>
+          <p className="nv-eyebrow text-[#8A7346] mb-[1.8cqw]">
+            BIYA (WEDDING) · 12&nbsp;FEB&nbsp;2027 · 11:00&nbsp;AM
+          </p>
+          <p className="font-cormorant font-normal text-[max(18px,4.8cqw)] leading-snug text-[#4A5240] mb-[1.4cqw]">
+            Regal Garden, Guwahati
+          </p>
+          <a
+            href="https://maps.google.com/?q=Regal+Garden+Guwahati+Assam"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block font-cormorant italic text-[max(12.5px,3.2cqw)] text-[#6E7862] border-b border-[#9A8253]/60 pb-0.5 hover:text-[#4A5240]"
+          >
+            Directions to Regal Garden
+          </a>
+        </div>
+
+        {/* Ornamental Art Nouveau hairline + diamond divider separating Biya & Reception */}
+        <div
+          aria-hidden="true"
+          className="my-[4.5cqw] flex items-center justify-center gap-3"
         >
-          Directions to Regal Garden
-        </a>
+          <span className="block h-px w-[18%] bg-[#9A8253]/45" />
+          <span className="block h-1.5 w-1.5 rotate-45 bg-[#9A8253]/80" />
+          <span className="block h-px w-[18%] bg-[#9A8253]/45" />
+        </div>
 
-        <p className="nv-eyebrow text-[#8A7346] mb-[2cqw]">
-          RECEPTION · 12&nbsp;FEB&nbsp;2027 · 3:00&nbsp;PM
-        </p>
-        <p className="font-cormorant text-[max(17px,4.6cqw)] text-[#4A5240] mb-[1.2cqw]">
-          Regal Gardenia
-        </p>
-        <p className="nv-body text-[#4A5240] mb-[4cqw]">
-          Lokhra Road, Opposite Hansha Bahini,
-          <br />
-          Lokhra, Guwahati, Assam
-        </p>
+        <div>
+          <p className="nv-eyebrow text-[#8A7346] mb-[1.8cqw]">
+            RECEPTION · 12&nbsp;FEB&nbsp;2027 · 3:00&nbsp;PM
+          </p>
+          <p className="font-cormorant font-normal text-[max(18px,4.8cqw)] leading-snug text-[#4A5240] mb-[1.4cqw]">
+            Regal Gardenia
+          </p>
+          <p className="nv-body text-[#4A5240] mb-[4cqw]">
+            Lokhra Road, Opposite Hansha Bahini,
+            <br />
+            Lokhra, Guwahati, Assam
+          </p>
+        </div>
 
-            <p className="nv-body text-[#6E7862] italic mb-[5cqw]">
-              We look forward to celebrating both the auspicious Biya (11:00 AM)
-              and Reception (3:00 PM) with your family.
-            </p>
+        <p className="nv-body text-[#6E7862] italic mb-[5cqw]">
+          We look forward to celebrating both the auspicious Biya (11:00&nbsp;AM)
+          and Reception (3:00&nbsp;PM) with your family.
+        </p>
 
         <a
           href={weddingConfig.venue.googleMapsUrl}
