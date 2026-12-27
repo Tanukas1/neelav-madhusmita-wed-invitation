@@ -238,8 +238,8 @@ export const weddingConfig = {
         note: "Vibrant ethnic wear, kurtas, lehengas, and comfortable evening celebration attire.",
       },
       {
-        day: "FEB 11 & 12 · JURON, BIYA & RECEPTION",
-        attire: "Traditional Assamese / Formal",
+        day: "FEB 11–12 · JURON, BIYA & RECEPTION",
+        attire: "Traditional Assamese",
         note: "Mekhela Sador, silk sarees, sherwanis, or formal evening attire.",
       },
     ],

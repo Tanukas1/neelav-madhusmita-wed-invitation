@@ -343,7 +343,7 @@ export default function OpeningDoors({
           <button
             type="button"
             onClick={onFullyOpened}
-            className="absolute bottom-[max(14px,env(safe-area-inset-bottom))] right-4 md:bottom-6 md:right-8 z-50 rounded-full border border-[#F4EFE6]/35 bg-[#333920]/65 backdrop-blur-xs px-4 py-1.5 font-marcellus text-[9.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/90 hover:bg-[#F4EFE6] hover:text-[#4A5240] transition-colors cursor-pointer"
+            className="absolute bottom-[max(18px,env(safe-area-inset-bottom))] right-4 md:bottom-8 md:right-24 z-50 rounded-full border border-[#F4EFE6]/35 bg-[#333920]/72 backdrop-blur-xs px-4 py-1.5 font-marcellus text-[9.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/92 hover:bg-[#F4EFE6] hover:text-[#4A5240] transition-colors cursor-pointer"
           >
             {skipLabel} →
           </button>

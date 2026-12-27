@@ -39,6 +39,7 @@ export default function WeddingInvitationApp() {
   const handleStartOpen = () => {};
 
   const handleFullyOpened = () => {
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     setDoorsOpen(true);
   };
 
@@ -111,7 +112,7 @@ export default function WeddingInvitationApp() {
 
         {/* Whisper-quiet Floating Top Control (English only — NO commercial navbar!) */}
         {doorsOpen && (
-          <div className="fixed top-3.5 right-3.5 md:top-5 md:right-6 z-40 flex items-center gap-1.5">
+          <div className="fixed top-4 right-4 md:top-6 md:right-24 z-40 flex items-center gap-1.5">
             <button
               type="button"
               onClick={handleReplayDoors}
@@ -129,7 +130,7 @@ export default function WeddingInvitationApp() {
             onClick={handleToggleMusic}
             aria-label={isPlaying ? "Mute music" : "Play music"}
             title={isPlaying ? "Pause music" : "Play music"}
-            className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#9DB6C3] text-[#334048] shadow-[0_8px_22px_-6px_rgba(32,42,48,0.48)] hover:scale-105 transition-transform cursor-pointer"
+            className="fixed bottom-4 right-4 md:bottom-8 md:right-24 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#9DB6C3] text-[#334048] shadow-[0_8px_22px_-6px_rgba(32,42,48,0.48)] hover:scale-105 transition-transform cursor-pointer"
           >
             {isPlaying ? (
               <Volume2 className="h-5 w-5" />

@@ -48,9 +48,10 @@ export function VenueSection() {
           Lokhra, Guwahati, Assam
         </p>
 
-        <p className="nv-body text-[#6E7862] italic mb-[5cqw]">
-          {weddingConfig.venue.arrivalTip}
-        </p>
+            <p className="nv-body text-[#6E7862] italic mb-[5cqw]">
+              We look forward to celebrating both the auspicious Biya (11:00 AM)
+              and Reception (3:00 PM) with your family.
+            </p>
 
         <a
           href={weddingConfig.venue.googleMapsUrl}
@@ -106,11 +107,11 @@ export function DressStayTravelSection() {
             <span className="block w-8 h-px bg-[#9A8253]/50 my-[2.5cqw]" />
 
             {weddingConfig.dressCode.events.map((ev, i) => (
-              <div key={ev.day} className={i > 0 ? "mt-[2.8cqw]" : ""}>
-                <p className="font-marcellus text-[max(7px,1.85cqw)] uppercase tracking-[0.2em] text-[#8A7346]">
+              <div key={ev.day} className={i > 0 ? "mt-[3.2cqw]" : ""}>
+                <p className="font-marcellus text-[max(6.8px,1.65cqw)] uppercase tracking-[0.18em] text-[#8A7346] leading-snug mb-[0.6cqw]">
                   {ev.day}
                 </p>
-                <p className="font-cormorant font-normal text-[clamp(14px,4.2cqw,22px)] leading-tight text-[#4A5240] mt-[0.5cqw]">
+                <p className="font-cormorant font-normal text-[clamp(13.5px,3.8cqw,20px)] leading-[1.15] text-[#4A5240]">
                   {ev.attire}
                 </p>
               </div>
@@ -134,10 +135,10 @@ export function DressStayTravelSection() {
             className="w-full h-auto block select-none pointer-events-none"
           />
           <div className="absolute bottom-[4%] inset-x-[18%] text-center">
-            <h2 className="font-cormorant font-light text-[clamp(28px,9.2cqw,46px)] leading-[1.02] text-[#4A5240]">
-              Where
+            <h2 className="font-cormorant font-light text-[clamp(28px,9cqw,45px)] leading-[1.02] text-[#4A5240]">
+              Wedding
               <br />
-              to Stay
+              Venues
             </h2>
           </div>
         </div>

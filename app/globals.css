@@ -146,24 +146,24 @@ body {
 
 /* Subtle warm ivory paper with double vertical antique-gold + sage side lines aligned to plates */
 .nv-cream-side-lines {
-  background-color: #f1ede5;
+  background-color: #f1ece1;
   background-image:
     linear-gradient(to right,
       transparent 0%,
       transparent 4.15%,
       #9a8253 4.15%,
-      #9a8253 4.55%,
-      transparent 4.55%,
-      transparent 5.85%,
-      #8a9177 5.85%,
-      #8a9177 6.3%,
-      transparent 6.3%,
-      transparent 93.7%,
-      #8a9177 93.7%,
-      #8a9177 94.15%,
-      transparent 94.15%,
-      transparent 95.45%,
-      #9a8253 95.45%,
+      #9a8253 4.5%,
+      transparent 4.5%,
+      transparent 5.75%,
+      #8a9177 5.75%,
+      #8a9177 6.2%,
+      transparent 6.2%,
+      transparent 93.8%,
+      #8a9177 93.8%,
+      #8a9177 94.25%,
+      transparent 94.25%,
+      transparent 95.5%,
+      #9a8253 95.5%,
       #9a8253 95.85%,
       transparent 95.85%
     );
@@ -171,7 +171,7 @@ body {
 
 /* Dusty-blush FAQ outer border aligned EXACTLY to nv-faq-top/bottom */
 .nv-faq-side-lines {
-  background-color: #f4f0e7;
+  background-color: #f2eee4;
   background-image:
     linear-gradient(to right,
       transparent 0%,

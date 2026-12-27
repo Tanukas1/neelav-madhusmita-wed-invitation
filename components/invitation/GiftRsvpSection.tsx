@@ -5,6 +5,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check, Copy, X } from "lucide-react";
 import { weddingConfig } from "@/data/weddingConfig";
 
+const EVENT_OPTIONS = [
+  "Mehendi · 10 Feb, 10:00 AM",
+  "Sangeet · 10 Feb, 7:00 PM",
+  "Juron · 11 Feb, 11:00 AM",
+  "Biya (Wedding) · 12 Feb, 11:00 AM",
+  "Reception · 12 Feb, 3:00 PM",
+];
+
 export default function GiftRsvpSection() {
   const [bankOpen, setBankOpen] = useState(false);
   const [copiedIban, setCopiedIban] = useState(false);
@@ -44,7 +52,7 @@ export default function GiftRsvpSection() {
 
   const handleCopyIban = () => {
     navigator.clipboard
-      ?.writeText(weddingConfig.gifts.bankDetails.iban)
+      ?.writeText(weddingConfig.couple.groom.phone)
       .catch(() => {});
     setCopiedIban(true);
     setTimeout(() => setCopiedIban(false), 2200);
@@ -81,7 +89,7 @@ export default function GiftRsvpSection() {
             alt="Open botanical lined wedding gift envelope"
             className="w-full h-auto block select-none pointer-events-none"
           />
-          <div className="absolute top-[57%] bottom-[13%] inset-x-[27%] flex flex-col items-center justify-center text-center text-[#4A5240]">
+          <div className="absolute top-[52%] bottom-[13%] inset-x-[27%] flex flex-col items-center justify-center text-center text-[#4A5240]">
             <p className="font-cormorant font-normal text-[clamp(14px,4.2cqw,22px)] leading-[1.16]">
               {weddingConfig.gifts.lead}
             </p>
@@ -98,19 +106,19 @@ export default function GiftRsvpSection() {
             aria-haspopup="dialog"
             className="nv-btn-cream"
           >
-            <span className="nv-btn-cream-inner">VIEW BANK DETAILS</span>
+            <span className="nv-btn-cream-inner">VIEW FAMILY DETAILS</span>
           </button>
         </div>
       </section>
 
-      {/* Bank details modal — EXACT pixel match to reference screenshot (sharp double-gold frame!) */}
+      {/* Family & Gift Details Modal — Sharp Double-Gold Stationery Frame */}
       <AnimatePresence>
         {bankOpen && (
           <motion.div
             key="bank-modal-backdrop"
             role="dialog"
             aria-modal="true"
-            aria-label="Bank details"
+            aria-label="Family and gift details"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -128,55 +136,54 @@ export default function GiftRsvpSection() {
             >
               {/* Double antique-gold sharp rectangular hairline frame */}
               <div className="relative border border-[#9A8253]/55 px-7 pt-10 pb-8 text-center text-[#4A5240]">
-                {/* Small sharp square X close button in top-right corner */}
                 <button
                   type="button"
                   onClick={() => setBankOpen(false)}
-                  aria-label="Close bank details"
+                  aria-label="Close family details"
                   className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center border border-[#9A8253]/55 text-[#4A5240] hover:bg-[#9A8253]/12 transition-colors cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5 stroke-[1.6]" />
                 </button>
 
-                <h3 className="font-cormorant font-light text-[38px] leading-none text-[#4A5240] mb-6">
-                  Bank details
+                <h3 className="font-cormorant font-light text-[36px] leading-none text-[#4A5240] mb-6">
+                  Blessings &amp; Gifts
                 </h3>
 
                 <div className="space-y-4">
                   <div>
                     <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#8A7346] mb-0.5">
-                      ACCOUNT HOLDER
+                      COUPLE
                     </p>
                     <p className="font-cormorant text-[18px] leading-snug text-[#4A5240]">
-                      {weddingConfig.couple.bride.firstName} &amp;{" "}
-                      {weddingConfig.couple.groom.firstName}
+                      {weddingConfig.couple.bride.fullName} &amp;{" "}
+                      {weddingConfig.couple.groom.fullName}
                     </p>
                   </div>
 
                   <div>
                     <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#8A7346] mb-0.5">
-                      BANK
+                      BANK / UPI
                     </p>
                     <p className="font-cormorant text-[18px] leading-snug text-[#4A5240]">
-                      {weddingConfig.gifts.bankDetails.bankName}
+                      Available on family request
                     </p>
                   </div>
 
                   <div>
                     <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#8A7346] mb-0.5">
-                      IBAN
+                      FAMILY CONTACT
                     </p>
-                    <p className="font-cormorant text-[17.5px] tracking-[0.06em] leading-snug text-[#4A5240]">
-                      {weddingConfig.gifts.bankDetails.iban}
+                    <p className="font-cormorant text-[18.5px] tracking-[0.06em] leading-snug text-[#4A5240]">
+                      +91 {weddingConfig.couple.groom.phone}
                     </p>
                   </div>
 
                   <div>
                     <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#8A7346] mb-0.5">
-                      SWIFT / BIC
+                      CITY
                     </p>
-                    <p className="font-cormorant text-[18px] tracking-[0.08em] leading-snug text-[#4A5240]">
-                      {weddingConfig.gifts.bankDetails.swift}
+                    <p className="font-cormorant text-[18px] tracking-[0.04em] leading-snug text-[#4A5240]">
+                      Guwahati, Assam
                     </p>
                   </div>
                 </div>
@@ -188,11 +195,11 @@ export default function GiftRsvpSection() {
                 >
                   {copiedIban ? (
                     <>
-                      <Check className="h-3 w-3" /> IBAN copied
+                      <Check className="h-3 w-3" /> Contact copied
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3 w-3" /> Copy IBAN
+                      <Copy className="h-3 w-3" /> Copy contact
                     </>
                   )}
                 </button>
@@ -240,11 +247,28 @@ export default function GiftRsvpSection() {
                 transition={{ duration: 0.4 }}
                 className="group mx-auto flex flex-col items-center cursor-pointer focus:outline-none"
               >
-                <img
-                  src={weddingConfig.artwork.rsvpEnvelopeClosed}
-                  alt="Sealed RSVP envelope with sage wax seal"
-                  className="w-[58%] max-w-[270px] h-auto nv-paper-shadow transition-transform duration-500 group-hover:scale-[1.04]"
-                />
+                <div className="relative w-[72%] max-w-[330px]">
+                  <img
+                    src={weddingConfig.artwork.rsvpEnvelopeClosed}
+                    alt="Sealed RSVP envelope with M&N wax seal"
+                    className="w-full h-auto nv-paper-shadow transition-transform duration-500 group-hover:scale-[1.04] block"
+                  />
+                  {/* Custom M&N sage-green wax seal replacing the baked E&J seal on the envelope */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-[67.5%] -translate-x-1/2 -translate-y-1/2 flex h-[22%] w-[16%] min-h-[34px] min-w-[34px] aspect-square items-center justify-center rounded-full shadow-[0_3px_8px_rgba(38,46,28,0.45),inset_0_1px_3px_rgba(235,245,225,0.42)]"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 35% 28%, #9EB08E 0%, #718363 45%, #516144 100%)",
+                    }}
+                  >
+                    <span className="flex items-center justify-center w-[76%] h-[76%] rounded-full border border-[#3B4730]/55">
+                      <span className="font-cormorant italic font-medium text-[max(9px,2.3cqw)] leading-none tracking-[0.02em] text-[#2F3A26] drop-shadow-[0_0.5px_0_rgba(235,245,225,0.45)]">
+                        {weddingConfig.couple.sealMonogram}
+                      </span>
+                    </span>
+                  </span>
+                </div>
                 <span className="font-marcellus text-[max(9px,2.2cqw)] uppercase tracking-[0.26em] text-[#8A7346] mt-[4.5cqw]">
                   TAP TO OPEN
                 </span>
@@ -267,11 +291,15 @@ export default function GiftRsvpSection() {
                 <h3 className="font-cormorant font-light text-[34px] leading-tight text-[#4A5240] mb-2">
                   Thank you, {form.fullName}!
                 </h3>
-                <p className="nv-body text-[#6E7862] mb-5">
+                <p className="nv-body text-[#6E7862] mb-[5cqw]">
                   {form.attending === "yes"
                     ? `We cannot wait to celebrate with you (${form.guests} ${
                         form.guests === "1" ? "guest" : "guests"
-                      }). Attending: ${form.events.join(", ") || "To be confirmed"}.`
+                      }). Attending: ${
+                        EVENT_OPTIONS.filter((e) =>
+                          form.events.includes(e)
+                        ).join(", ") || "To be confirmed"
+                      }.`
                     : "Thank you for letting us know. You will be warmly missed."}
                 </p>
                 <button
@@ -387,7 +415,7 @@ export default function GiftRsvpSection() {
                         onChange={(e) =>
                           setForm((p) => ({ ...p, guests: e.target.value }))
                         }
-                        className="w-full border border-[#9A8253]/35 bg-[#FAF7F2] px-3.5 py-2.5 text-[15px] text-[#4A5240] outline-none"
+                        className="w-full border border-[#9A8253]/35 bg-[#FAF7F2] px-3.5 pr-8 py-2.5 text-[15px] text-[#4A5240] outline-none"
                       >
                         <option value="1">1 guest</option>
                         <option value="2">2 guests</option>
@@ -398,16 +426,10 @@ export default function GiftRsvpSection() {
 
                     <div className="pt-1">
                       <p className="text-center font-cormorant font-light text-[clamp(19px,5.2cqw,25px)] text-[#4A5240] mb-2">
-                        Weekend attendance
+                        Wedding functions
                       </p>
                       <div className="space-y-2">
-                        {[
-                          "Mehendi · 10 Feb, 10:00 AM",
-                          "Sangeet · 10 Feb, 7:00 PM",
-                          "Juron · 11 Feb, 11:00 AM",
-                          "Biya (Wedding) · 12 Feb, 11:00 AM",
-                          "Reception · 12 Feb, 3:00 PM",
-                        ].map((ev, i) => (
+                        {EVENT_OPTIONS.map((ev, i) => (
                           <label
                             key={ev}
                             htmlFor={`rsvp-event-${i}`}

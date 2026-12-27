@@ -86,8 +86,8 @@ export default function ScratchRevealSection() {
           </h2>
         </div>
 
-        {/* Hidden couple photo + real HTML5 scratch canvas fitted cleanly inside the floral window */}
-        <div className="absolute top-[33%] bottom-[17%] left-[21.5%] right-[21.5%] rounded-t-[999px] overflow-hidden bg-[#7E886F]">
+        {/* Hidden couple photo + real HTML5 scratch canvas fitted cleanly inside the floral arch window */}
+        <div className="absolute top-[39.2%] bottom-[17%] left-[21.5%] right-[21.5%] rounded-t-[999px] overflow-hidden bg-[#7E886F]">
           <img
             src={weddingConfig.artwork.scratchPhoto}
             alt={`${weddingConfig.couple.bride.firstName} and ${weddingConfig.couple.groom.firstName}`}

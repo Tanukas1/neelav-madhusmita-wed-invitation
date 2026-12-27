@@ -22,7 +22,8 @@ export default function DetailsScheduleSection() {
             Functions
           </h2>
           <p className="nv-eyebrow text-[#8A7346] mt-[2.2cqw]">
-            {weddingConfig.wedding.weekendRange.toUpperCase()} · GUWAHATI
+            {weddingConfig.wedding.weekendRange.toUpperCase()}
+            <span className="block mt-0.5">GUWAHATI, ASSAM</span>
           </p>
         </div>
       </div>

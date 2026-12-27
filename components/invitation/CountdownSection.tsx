@@ -90,15 +90,15 @@ export default function CountdownSection({
         />
 
         {/* Upright Countdown Digits sized cleanly inside the floral wreath ring */}
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-[23%] pointer-events-none">
-          <p className="font-marcellus text-[max(7px,1.8cqw)] uppercase tracking-[0.2em] text-[#8A7346] mb-[1cqw]">
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-[25%] pointer-events-none">
+          <p className="font-marcellus text-[max(6.5px,1.65cqw)] uppercase tracking-[0.2em] text-[#8A7346] mb-[0.8cqw]">
             {t.countdown.eyebrow}
           </p>
-          <h2 className="font-cormorant font-light text-[clamp(20px,6.2cqw,32px)] leading-none text-[#4A5240] mb-[3cqw]">
+          <h2 className="font-cormorant font-light text-[clamp(19px,5.8cqw,30px)] leading-none text-[#4A5240] mb-[2.4cqw]">
             {t.countdown.title}
           </h2>
 
-          <div className="grid grid-cols-4 gap-x-[1.4cqw] w-full">
+          <div className="grid grid-cols-4 gap-x-[1cqw] w-full">
             {units.map((u) => (
               <div key={u.label} className="text-center">
                 <motion.span
@@ -106,18 +106,18 @@ export default function CountdownSection({
                   initial={{ opacity: 0.55, y: 2 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25 }}
-                  className="block font-cormorant font-light text-[clamp(14px,4.5cqw,24px)] leading-none text-[#4A5240] tabular-nums"
+                  className="block font-cormorant font-light text-[clamp(14px,4.2cqw,23px)] leading-none text-[#4A5240] tabular-nums"
                 >
                   {u.value}
                 </motion.span>
-                <span className="block font-marcellus text-[max(5.5px,1.35cqw)] uppercase tracking-[0.1em] text-[#6E7862] mt-[1cqw]">
+                <span className="block font-marcellus text-[max(5px,1.25cqw)] uppercase tracking-[0.08em] text-[#6E7862] mt-[0.8cqw]">
                   {u.label}
                 </span>
               </div>
             ))}
           </div>
-          <p className="font-cormorant italic text-[max(9px,2.2cqw)] text-[#6E7862] mt-[2.2cqw]">
-            12 February 2027 · 11:00 AM IST
+          <p className="font-cormorant italic text-[max(8.5px,1.95cqw)] text-[#6E7862] mt-[1.6cqw] whitespace-nowrap">
+            12 Feb 2027 · 11:00 AM IST
           </p>
         </div>
       </div>
