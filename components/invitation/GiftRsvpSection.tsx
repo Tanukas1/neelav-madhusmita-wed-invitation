@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check, ChevronDown, Copy, X } from "lucide-react";
 import { weddingConfig } from "@/data/weddingConfig";
 
+const RSVP_WHATSAPP_NUMBER = `91${weddingConfig.couple.groom.phone}`;
+
 const EVENT_OPTIONS = [
   "Mehendi · 10 Feb, 10:00 AM",
   "Sangeet · 10 Feb, 7:00 PM",
@@ -19,6 +21,7 @@ export default function GiftRsvpSection() {
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -64,8 +67,45 @@ export default function GiftRsvpSection() {
       setFormError("Please enter your name and email address.");
       return;
     }
+
+    const orderedEvents = EVENT_OPTIONS.filter((ev) =>
+      form.events.includes(ev)
+    );
+
+    const lines = [
+      "New Wedding RSVP — Neelav & Madhusmita",
+      "",
+      `Name: ${form.fullName.trim()}`,
+      `Email: ${form.email.trim()}`,
+      `Attending: ${
+        form.attending === "yes" ? "Joyfully accepts" : "Regretfully declines"
+      }`,
+    ];
+
+    if (form.attending === "yes") {
+      lines.push(`Guests: ${form.guests}`);
+      lines.push(
+        `Functions: ${
+          orderedEvents.length ? orderedEvents.join(", ") : "To be confirmed"
+        }`
+      );
+      if (form.dietary.trim()) {
+        lines.push(`Dietary / Allergies: ${form.dietary.trim()}`);
+      }
+    }
+
+    if (form.note.trim()) {
+      lines.push(`Note / Song Request: ${form.note.trim()}`);
+    }
+
+    const url = `https://wa.me/${RSVP_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      lines.join("\n")
+    )}`;
+
     setFormError("");
+    setWhatsappUrl(url);
     setSubmitted(true);
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -155,8 +195,8 @@ export default function GiftRsvpSection() {
                       COUPLE
                     </p>
                     <p className="font-cormorant text-[18px] leading-snug text-[#4A5240]">
-                      {weddingConfig.couple.bride.fullName} &amp;{" "}
-                      {weddingConfig.couple.groom.fullName}
+                      {weddingConfig.couple.groom.fullName} &amp;{" "}
+                      {weddingConfig.couple.bride.fullName}
                     </p>
                   </div>
 
@@ -250,10 +290,10 @@ export default function GiftRsvpSection() {
                 <div className="relative w-[78%] max-w-[330px]">
                   <img
                     src={weddingConfig.artwork.rsvpEnvelopeClosed}
-                    alt="Sealed RSVP envelope with M&N wax seal"
+                    alt="Sealed RSVP envelope with N&M wax seal"
                     className="w-full h-auto nv-paper-shadow transition-transform duration-500 group-hover:scale-[1.03] block"
                   />
-                  {/* Custom circular M&N sage-green wax seal aligned directly over the baked seal */}
+                  {/* Custom circular N&M sage-green wax seal aligned directly over the baked seal */}
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute left-1/2 top-[80.2%] -translate-x-1/2 -translate-y-1/2 flex w-[20%] aspect-square items-center justify-center rounded-full shadow-[0_3px_8px_rgba(38,46,28,0.45),inset_0_1px_3px_rgba(235,245,225,0.42)] transition-transform duration-500 group-hover:scale-[1.03]"
@@ -328,13 +368,27 @@ export default function GiftRsvpSection() {
                       }.`
                     : "Thank you for letting us know. You will be warmly missed."}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="font-marcellus text-[10px] uppercase tracking-[0.2em] text-[#8A7346] border-b border-[#9A8253]/50 pb-0.5 cursor-pointer"
-                >
-                  Edit response
-                </button>
+                <div className="flex flex-col items-center gap-3">
+                  {whatsappUrl && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="nv-btn-sage"
+                    >
+                      <span className="nv-btn-sage-inner">
+                        SEND ON WHATSAPP
+                      </span>
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="font-marcellus text-[10px] uppercase tracking-[0.2em] text-[#8A7346] border-b border-[#9A8253]/50 pb-0.5 cursor-pointer"
+                  >
+                    Edit response
+                  </button>
+                </div>
               </motion.div>
             ) : (
               <motion.form
@@ -532,11 +586,7 @@ export default function GiftRsvpSection() {
                 )}
 
                 <div className="pt-2 flex flex-col items-center gap-3">
-                  <button
-                    type="submit"
-                    onClick={() => handleSubmit()}
-                    className="nv-btn-sage"
-                  >
+                  <button type="submit" className="nv-btn-sage">
                     <span className="nv-btn-sage-inner">SEND RSVP</span>
                   </button>
                   <button

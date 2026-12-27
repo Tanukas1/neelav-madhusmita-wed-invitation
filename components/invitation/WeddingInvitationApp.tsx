@@ -9,7 +9,6 @@ import OpeningDoors from "./OpeningDoors";
 import HeroSection from "./HeroSection";
 import CountdownSection from "./CountdownSection";
 import ScratchRevealSection from "./ScratchRevealSection";
-import StorySection from "./StorySection";
 import { VenueSection, DressStayTravelSection } from "./VenueTravelSection";
 import DetailsScheduleSection from "./DetailsScheduleSection";
 import GalleryMessagesSection from "./GalleryMessagesSection";
@@ -82,8 +81,8 @@ export default function WeddingInvitationApp() {
             className="font-marcellus text-[10px] uppercase tracking-[0.34em]"
             style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
           >
-            {weddingConfig.couple.bride.fullName} &amp;{" "}
-            {weddingConfig.couple.groom.fullName}
+            {weddingConfig.couple.groom.fullName} &amp;{" "}
+            {weddingConfig.couple.bride.fullName}
           </span>
           <CornerFlourish position="bl" className="!text-[#C8AE89]/55" />
         </div>
@@ -147,13 +146,11 @@ export default function WeddingInvitationApp() {
           <CountdownSection lang={lang} />
           {/* 04. SCRATCH-TO-REVEAL ARCHED CARD */}
           <ScratchRevealSection />
-          {/* 05. OUR STORY (3-part sage lily arch) */}
-          <StorySection />
-          {/* 06. LOCATION (oval frame + hand-drawn building) */}
+          {/* 05. LOCATION (oval frame + botanical wedding illustration) */}
           <VenueSection />
           {/* 07. THE WEDDING WEEKEND (blush arch + vertical gold timeline) */}
           <DetailsScheduleSection />
-          {/* 08. DRESS CODE FAN · 09. WHERE TO STAY · 10. TRAVEL */}
+          {/* 07. WHERE TO STAY · 08. TRAVEL */}
           <DressStayTravelSection />
           {/* 11. FAQ (dusty-pink lily arch) */}
           <GalleryMessagesSection />

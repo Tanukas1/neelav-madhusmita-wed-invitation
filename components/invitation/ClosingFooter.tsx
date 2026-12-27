@@ -32,13 +32,13 @@ export default function ClosingFooter({
             With love,
           </span>
           <span className="font-cormorant font-light text-[clamp(22px,6.8cqw,38px)] leading-[1.02]">
-            {weddingConfig.couple.bride.firstName}
+            {weddingConfig.couple.groom.firstName}
           </span>
           <span className="font-cormorant italic text-[max(12px,3.2cqw)] text-[#9A8253] my-[0.5cqw]">
             &amp;
           </span>
           <span className="font-cormorant font-light text-[clamp(22px,6.8cqw,38px)] leading-[1.02]">
-            {weddingConfig.couple.groom.firstName}
+            {weddingConfig.couple.bride.firstName}
           </span>
           <span className="font-marcellus text-[max(7.5px,2cqw)] uppercase tracking-[0.22em] text-[#6E7862] mt-[2cqw]">
             {weddingConfig.wedding.displayDate.toUpperCase()}
@@ -46,8 +46,8 @@ export default function ClosingFooter({
         </div>
       </div>
 
-      {/* Subtle Replay Control below the curved lily wreath */}
-      <div className="bg-[#8A9177] py-[4cqw] text-center">
+      {/* Subtle Replay Control & Design Credit below the curved lily wreath */}
+      <div className="bg-[#8A9177] py-[4cqw] text-center space-y-[2.2cqw]">
         <button
           type="button"
           onClick={onReplayDoors}
@@ -55,6 +55,17 @@ export default function ClosingFooter({
         >
           Open invitation doors again
         </button>
+        <p className="font-cormorant text-[max(10.5px,2.6cqw)] tracking-[0.04em] text-[#F4EFE6]/80">
+          Design by{" "}
+          <a
+            href="https://www.instagram.com/ishqandinvite/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-b border-[#F4EFE6]/40 hover:text-white transition-colors"
+          >
+            @ishqandinvite
+          </a>
+        </p>
       </div>
     </footer>
   );

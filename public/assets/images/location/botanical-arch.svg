@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" width="360" height="460" fill="none">
+  <defs>
+    <radialGradient id="paperBg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#F7F3EB"/>
+      <stop offset="72%" stop-color="#F1EDE3"/>
+      <stop offset="100%" stop-color="#E7E1D3"/>
+    </radialGradient>
+    <linearGradient id="goldStem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B09866"/>
+      <stop offset="50%" stop-color="#9A8253"/>
+      <stop offset="100%" stop-color="#7D683F"/>
+    </linearGradient>
+    <radialGradient id="lilyPetal" cx="45%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#F5EDE6"/>
+      <stop offset="100%" stop-color="#E3C9BD"/>
+    </radialGradient>
+    <linearGradient id="oliveLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#99A587"/>
+      <stop offset="100%" stop-color="#69755A"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2D79A" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#E8C27C" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E8C27C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E9E2D4"/>
+      <stop offset="100%" stop-color="#D8D0C0"/>
+    </linearGradient>
+    <linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6E9DF" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#F4EFE6" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#E8DFD2" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm antique parchment backdrop -->
+  <rect width="360" height="460" fill="url(#paperBg)"/>
+
+  <!-- Subtle distant hill & soft watercolor sky wash -->
+  <ellipse cx="180" cy="245" rx="150" ry="182" fill="url(#skyWash)"/>
+  <path d="M25 322 Q95 288 180 302 Q265 316 335 285 L335 420 L25 420 Z" fill="#DDE1D4" fill-opacity="0.45"/>
+  <path d="M25 338 Q110 315 180 326 Q255 338 335 310 L335 420 L25 420 Z" fill="#CFD5C3" fill-opacity="0.48"/>
+
+  <!-- Delicate stone garden pathway receding beneath the floral arch -->
+  <path d="M126 420 Q158 360 172 332 L188 332 Q202 360 234 420 Z" fill="url(#pathGrad)" stroke="#9A8253" stroke-opacity="0.32" stroke-width="1"/>
+  <path d="M148 394 Q180 388 212 394" stroke="#9A8253" stroke-opacity="0.35" stroke-width="0.9"/>
+  <path d="M158 370 Q180 366 202 370" stroke="#9A8253" stroke-opacity="0.32" stroke-width="0.8"/>
+  <path d="M167 349 Q180 347 193 349" stroke="#9A8253" stroke-opacity="0.28" stroke-width="0.7"/>
+
+  <!-- Fine double Art Nouveau floral garden arch trellis -->
+  <path d="M84 378 L84 198 C84 128 128 84 180 84 C232 84 276 128 276 198 L276 378" stroke="#6E7862" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M94 378 L94 201 C94 137 134 95 180 95 C226 95 266 137 266 201 L266 378" stroke="url(#goldStem)" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M106 378 L106 205 C106 149 140 109 180 109 C220 109 254 149 254 205 L254 378" stroke="#6E7862" stroke-width="0.85" stroke-opacity="0.55" stroke-dasharray="3 3"/>
+
+  <!-- Delicate curved vine lattice connecting the arch ribs -->
+  <g stroke="#9A8253" stroke-width="0.8" stroke-opacity="0.55" fill="none">
+    <path d="M84 330 Q95 316 106 330"/>
+    <path d="M84 282 Q95 268 106 282"/>
+    <path d="M84 234 Q95 220 106 234"/>
+    <path d="M254 330 Q265 316 276 330"/>
+    <path d="M254 282 Q265 268 276 282"/>
+    <path d="M254 234 Q265 220 276 234"/>
+  </g>
+
+  <!-- Flowing organic silk floral garlands hanging lightly inside the arch -->
+  <path d="M114 176 Q147 204 180 176 Q213 204 246 176" stroke="#9A8253" stroke-width="1" stroke-opacity="0.65"/>
+  <path d="M124 184 Q152 214 180 184 Q208 214 236 184" stroke="#DEC5BA" stroke-width="2" stroke-opacity="0.72"/>
+  <!-- Tiny vertical flower drops from swag -->
+  <g stroke="#6E7862" stroke-width="0.85">
+    <path d="M147 195 L147 212"/>
+    <circle cx="147" cy="215" r="2.8" fill="url(#lilyPetal)"/>
+    <path d="M213 195 L213 212"/>
+    <circle cx="213" cy="215" r="2.8" fill="url(#lilyPetal)"/>
+    <path d="M180 186 L180 207"/>
+    <circle cx="180" cy="210" r="3.2" fill="url(#lilyPetal)"/>
+  </g>
+
+  <!-- Olive leaves & botanical foliage wrapping the arch -->
+  <g stroke="#56604A" stroke-width="0.9">
+    <!-- Left climbing foliage -->
+    <path d="M86 355 C62 340 58 318 76 310 C82 325 84 342 86 355 Z" fill="url(#oliveLeaf)" fill-opacity="0.72"/>
+    <path d="M85 304 C58 292 54 268 74 260 C80 275 83 290 85 304 Z" fill="url(#oliveLeaf)" fill-opacity="0.68"/>
+    <path d="M86 250 C60 238 58 214 78 206 C84 222 86 236 86 250 Z" fill="url(#oliveLeaf)" fill-opacity="0.72"/>
+    <path d="M90 198 C66 182 68 158 88 154 C91 170 91 184 90 198 Z" fill="url(#oliveLeaf)" fill-opacity="0.65"/>
+    <path d="M110 144 C94 122 104 102 124 106 C121 121 116 134 110 144 Z" fill="url(#oliveLeaf)" fill-opacity="0.68"/>
+    <!-- Right climbing foliage (mirrored) -->
+    <path d="M274 355 C298 340 302 318 284 310 C278 325 276 342 274 355 Z" fill="url(#oliveLeaf)" fill-opacity="0.72"/>
+    <path d="M275 304 C302 292 306 268 286 260 C280 275 277 290 275 304 Z" fill="url(#oliveLeaf)" fill-opacity="0.68"/>
+    <path d="M274 250 C300 238 302 214 282 206 C276 222 274 236 274 250 Z" fill="url(#oliveLeaf)" fill-opacity="0.72"/>
+    <path d="M270 198 C294 182 292 158 272 154 C269 170 269 184 270 198 Z" fill="url(#oliveLeaf)" fill-opacity="0.65"/>
+    <path d="M250 144 C266 122 256 102 236 106 C239 121 244 134 250 144 Z" fill="url(#oliveLeaf)" fill-opacity="0.68"/>
+    <!-- Inner subtle sage tendrils -->
+    <path d="M98 324 C116 312 120 296 108 288 C102 300 99 312 98 324 Z" fill="url(#oliveLeaf)" fill-opacity="0.58"/>
+    <path d="M262 324 C244 312 240 296 252 288 C258 300 261 312 262 324 Z" fill="url(#oliveLeaf)" fill-opacity="0.58"/>
+    <path d="M100 256 C118 242 119 224 106 218 C101 232 99 244 100 256 Z" fill="url(#oliveLeaf)" fill-opacity="0.55"/>
+    <path d="M260 256 C242 242 241 224 254 218 C259 232 261 244 260 256 Z" fill="url(#oliveLeaf)" fill-opacity="0.55"/>
+  </g>
+
+  <!-- Crown blooming white lilies along the arch top -->
+  <g stroke="#5C6650" stroke-width="0.95" stroke-linejoin="round">
+    <!-- Center grand lily -->
+    <g transform="translate(180, 92)">
+      <path d="M0 -24 C-9 -12 -10 -2 0 6 C10 -2 9 -12 0 -24 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 6 C-12 -1 -22 -11 -22 -2 C-20 8 -9 10 0 6 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 6 C12 -1 22 -11 22 -2 C20 8 9 10 0 6 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 6 C-10 12 -16 22 -7 23 C0 21 2 14 0 6 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 6 C10 12 16 22 7 23 C0 21 -2 14 0 6 Z" fill="url(#lilyPetal)"/>
+      <circle cx="0" cy="4" r="2.6" fill="#C8A96B" stroke="#8A7346" stroke-width="0.7"/>
+      <line x1="0" y1="4" x2="-4" y2="-6" stroke="#8A7346" stroke-width="0.7"/>
+      <line x1="0" y1="4" x2="4" y2="-6" stroke="#8A7346" stroke-width="0.7"/>
+    </g>
+    <!-- Upper-left lily -->
+    <g transform="translate(128, 114) rotate(-32) scale(0.76)">
+      <path d="M0 -22 C-8 -11 -9 -2 0 5 C9 -2 8 -11 0 -22 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C-11 -1 -20 -10 -20 -2 C-18 8 -8 9 0 5 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C11 -1 20 -10 20 -2 C18 8 8 9 0 5 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C-8 12 -14 20 -6 21 C0 19 2 12 0 5 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C8 12 14 20 6 21 C0 19 -2 12 0 5 Z" fill="url(#lilyPetal)"/>
+      <circle cx="0" cy="3" r="2.5" fill="#C8A96B" stroke="#8A7346" stroke-width="0.7"/>
+    </g>
+    <!-- Upper-right lily -->
+    <g transform="translate(232, 114) rotate(32) scale(0.76)">
+      <path d="M0 -22 C-8 -11 -9 -2 0 5 C9 -2 8 -11 0 -22 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C-11 -1 -20 -10 -20 -2 C-18 8 -8 9 0 5 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C11 -1 20 -10 20 -2 C18 8 8 9 0 5 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C-8 12 -14 20 -6 21 C0 19 2 12 0 5 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C8 12 14 20 6 21 C0 19 -2 12 0 5 Z" fill="url(#lilyPetal)"/>
+      <circle cx="0" cy="3" r="2.5" fill="#C8A96B" stroke="#8A7346" stroke-width="0.7"/>
+    </g>
+    <!-- Mid-left lily -->
+    <g transform="translate(92, 174) rotate(-68) scale(0.7)">
+      <path d="M0 -22 C-8 -11 -9 -2 0 5 C9 -2 8 -11 0 -22 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C-11 -1 -20 -10 -20 -2 C-18 8 -8 9 0 5 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C11 -1 20 -10 20 -2 C18 8 8 9 0 5 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C-8 12 -14 20 -6 21 C0 19 2 12 0 5 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C8 12 14 20 6 21 C0 19 -2 12 0 5 Z" fill="url(#lilyPetal)"/>
+      <circle cx="0" cy="3" r="2.4" fill="#C8A96B" stroke="#8A7346" stroke-width="0.7"/>
+    </g>
+    <!-- Mid-right lily -->
+    <g transform="translate(268, 174) rotate(68) scale(0.7)">
+      <path d="M0 -22 C-8 -11 -9 -2 0 5 C9 -2 8 -11 0 -22 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C-11 -1 -20 -10 -20 -2 C-18 8 -8 9 0 5 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C11 -1 20 -10 20 -2 C18 8 8 9 0 5 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C-8 12 -14 20 -6 21 C0 19 2 12 0 5 Z" fill="url(#lilyPetal)"/>
+      <path d="M0 5 C8 12 14 20 6 21 C0 19 -2 12 0 5 Z" fill="url(#lilyPetal)"/>
+      <circle cx="0" cy="3" r="2.4" fill="#C8A96B" stroke="#8A7346" stroke-width="0.7"/>
+    </g>
+  </g>
+
+  <!-- Two delicate doves flying toward each other inside the arch -->
+  <g stroke="#6E7862" stroke-width="1" fill="#FBF8F2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left dove -->
+    <path d="M148 152 C142 142 134 139 128 144 C135 147 139 151 141 155 C135 154 130 156 127 160 C134 161 142 160 148 156 C152 155 155 156 157 153 C154 151 151 151 148 152 Z"/>
+    <!-- Right dove -->
+    <path d="M212 152 C218 142 226 139 232 144 C225 147 221 151 219 155 C225 154 230 156 233 160 C226 161 218 160 212 156 C208 155 205 156 203 153 C206 151 209 151 212 152 Z"/>
+  </g>
+
+  <!-- Centered minimal golden wedding rings emblem floating beneath the doves -->
+  <g transform="translate(180, 272)">
+    <circle cx="-11" cy="0" r="14" stroke="url(#goldStem)" stroke-width="2.1" fill="none"/>
+    <circle cx="11" cy="0" r="14" stroke="url(#goldStem)" stroke-width="2.1" fill="none"/>
+    <circle cx="-11" cy="0" r="11.2" stroke="#D7C397" stroke-width="0.6" stroke-opacity="0.7" fill="none"/>
+    <circle cx="11" cy="0" r="11.2" stroke="#D7C397" stroke-width="0.6" stroke-opacity="0.7" fill="none"/>
+    <!-- Tiny diamond spark atop intersection -->
+    <path d="M0 -18 L2.6 -13.5 L0 -9 L-2.6 -13.5 Z" fill="#FBF8F2" stroke="#9A8253" stroke-width="0.8"/>
+    <line x1="0" y1="-23" x2="0" y2="-20" stroke="#9A8253" stroke-width="0.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Two glowing vintage brass diyas flanking the garden path entrance -->
+  <g>
+    <!-- Left diya glow & flame -->
+    <circle cx="116" cy="364" r="22" fill="url(#lampGlow)"/>
+    <path d="M116 355 C119 361 120 366 116 369 C112 366 113 361 116 355 Z" fill="#E8BE6E" stroke="#9A8253" stroke-width="0.7"/>
+    <path d="M100 370 Q116 382 132 370 Q124 374 116 374 Q108 374 100 370 Z" fill="#B09561" stroke="#7A653D" stroke-width="0.9"/>
+    <ellipse cx="116" cy="378" rx="10" ry="2.6" fill="#9A8253" fill-opacity="0.45"/>
+
+    <!-- Right diya glow & flame -->
+    <circle cx="244" cy="364" r="22" fill="url(#lampGlow)"/>
+    <path d="M244 355 C247 361 248 366 244 369 C240 366 241 361 244 355 Z" fill="#E8BE6E" stroke="#9A8253" stroke-width="0.7"/>
+    <path d="M228 370 Q244 382 260 370 Q252 374 244 374 Q236 374 228 370 Z" fill="#B09561" stroke="#7A653D" stroke-width="0.9"/>
+    <ellipse cx="244" cy="378" rx="10" ry="2.6" fill="#9A8253" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Lower garden ground botanical tufts framing the base -->
+  <g stroke="#5C6650" stroke-width="0.9" fill="url(#oliveLeaf)" fill-opacity="0.65">
+    <path d="M74 382 Q64 362 54 370 Q66 378 74 382 Z"/>
+    <path d="M84 382 Q82 356 72 358 Q76 372 84 382 Z"/>
+    <path d="M96 382 Q104 366 112 372 Q104 378 96 382 Z"/>
+    <path d="M286 382 Q296 362 306 370 Q294 378 286 382 Z"/>
+    <path d="M276 382 Q278 356 288 358 Q284 372 276 382 Z"/>
+    <path d="M264 382 Q256 366 248 372 Q256 378 264 382 Z"/>
+  </g>
+</svg>
+

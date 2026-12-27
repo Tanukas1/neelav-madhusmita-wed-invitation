@@ -20,3 +20,4 @@ Place your **licensed, purchased, or custom-illustrated** wedding invitation art
 | `gifts/` | `gifts` | `/assets/images/gifts/gifts-envelope.webp` |
 | `rsvp/` | `rsvpTop`, `rsvpBottom`, `rsvpEnvelopeClosed`, `rsvpEnvelopeOpen` | `/assets/images/rsvp/rsvp-top.webp`, `rsvp-bottom.webp`, `envelope-closed.webp`, `envelope-open.webp` |
 | `closing/` | `footer` | `/assets/images/closing/closing-medallion.webp` |
+
