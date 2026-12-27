@@ -44,7 +44,7 @@ export default function ScratchRevealSection() {
   const scratchAt = (clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
     if (!canvas || revealed) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
     const rect = canvas.getBoundingClientRect();
     const x = ((clientX - rect.left) / rect.width) * canvas.width;
@@ -91,7 +91,9 @@ export default function ScratchRevealSection() {
           <img
             src={weddingConfig.artwork.scratchPhoto}
             alt={`${weddingConfig.couple.bride.firstName} and ${weddingConfig.couple.groom.firstName}`}
-            className="w-full h-full object-cover"
+            className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+              revealed ? "scale-[1.03]" : "scale-100"
+            }`}
           />
           {!revealed && (
             <canvas

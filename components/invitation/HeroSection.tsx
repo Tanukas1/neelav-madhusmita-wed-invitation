@@ -63,8 +63,6 @@ export default function HeroSection({
           {weddingConfig.wedding.weekendRange}
         </p>
         <p className="font-marcellus text-[max(8px,2.05cqw)] uppercase tracking-[0.18em] text-[#6E7862] mt-[1.4cqw] leading-[1.45]">
-          Regal Garden &amp; Regal Gardenia
-          <br />
           Guwahati, Assam
         </p>
       </motion.div>

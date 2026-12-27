@@ -301,7 +301,7 @@ export const weddingConfig = {
         mode: "CONTACT",
         code: "RSVP",
         heading: "Family Assistance",
-        detail: "Call Prodip Sarmah at +91 9435051000 for directions or venue help.",
+        detail: "Call +91 9435051000 for directions or venue assistance.",
       },
     ],
   },
