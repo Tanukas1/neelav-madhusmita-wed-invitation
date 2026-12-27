@@ -365,7 +365,7 @@ export const weddingConfig = {
       },
       countdown: {
         eyebrow: "UNTIL WE SAY I DO",
-        title: "Counting the Days",
+        title: "Countdown",
         days: "Days",
         hours: "Hours",
         minutes: "Minutes",
