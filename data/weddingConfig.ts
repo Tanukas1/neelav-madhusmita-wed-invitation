@@ -62,23 +62,29 @@ export const weddingConfig = {
 
   venuesList: [
     {
-      label: "MEHENDI & SANGEET · FEB 10",
+      label: "MEHENDI & SANGEET · 10 FEB 2027",
       name: "The Hotel Kalyaniz",
       address: "Hengrabari Road, Nayanpur, Guwahati, Assam 781006",
       mapsUrl:
         "https://maps.google.com/?q=The+Hotel+Kalyaniz+Hengrabari+Road+Nayanpur+Guwahati+Assam+781006",
     },
     {
-      label: "JURON · FEB 11",
+      label: "JURON · 11 FEB 2027",
       name: "The Residency Tourist Resort",
       address: "GS Road, Behind SBI, Dispur, Sarumontoria, Guwahati, Assam 781036",
       mapsUrl:
         "https://maps.google.com/?q=The+Residency+Tourist+Resort+GS+Road+Dispur+Guwahati+Assam+781036",
     },
     {
-      label: "BIYA & RECEPTION · FEB 12",
-      name: "Regal Garden & Regal Gardenia",
-      address: "Lokhra Rd, Opposite Hansha Bahini, Lokhra, Guwahati, Assam",
+      label: "BIYA (WEDDING) · 12 FEB 2027 · 11:00 AM",
+      name: "Regal Garden",
+      address: "Guwahati, Assam",
+      mapsUrl: "https://maps.google.com/?q=Regal+Garden+Guwahati+Assam",
+    },
+    {
+      label: "RECEPTION · 12 FEB 2027 · 3:00 PM",
+      name: "Regal Gardenia",
+      address: "Lokhra Road, Opposite Hansha Bahini, Lokhra, Guwahati, Assam",
       mapsUrl:
         "https://maps.google.com/?q=Regal+Gardenia+Lokhra+Road+Guwahati+Assam",
     },

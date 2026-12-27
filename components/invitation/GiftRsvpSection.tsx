@@ -24,7 +24,10 @@ export default function GiftRsvpSection() {
     email: "",
     attending: "yes",
     guests: "2",
-    events: ["Feb 12 · Biya & Reception"],
+    events: [
+      "Biya (Wedding) · 12 Feb, 11:00 AM",
+      "Reception · 12 Feb, 3:00 PM",
+    ],
     dietary: "",
     song: "",
     note: "",
@@ -268,7 +271,7 @@ export default function GiftRsvpSection() {
                   {form.attending === "yes"
                     ? `We cannot wait to celebrate with you (${form.guests} ${
                         form.guests === "1" ? "guest" : "guests"
-                      }).`
+                      }). Attending: ${form.events.join(", ") || "To be confirmed"}.`
                     : "Thank you for letting us know. You will be warmly missed."}
                 </p>
                 <button
@@ -399,9 +402,11 @@ export default function GiftRsvpSection() {
                       </p>
                       <div className="space-y-2">
                         {[
-                          "Feb 10 · Mehendi & Sangeet",
-                          "Feb 11 · Juron",
-                          "Feb 12 · Biya & Reception",
+                          "Mehendi · 10 Feb, 10:00 AM",
+                          "Sangeet · 10 Feb, 7:00 PM",
+                          "Juron · 11 Feb, 11:00 AM",
+                          "Biya (Wedding) · 12 Feb, 11:00 AM",
+                          "Reception · 12 Feb, 3:00 PM",
                         ].map((ev, i) => (
                           <label
                             key={ev}

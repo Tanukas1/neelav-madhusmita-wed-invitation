@@ -9,44 +9,49 @@ import {
   type InvitationLang,
 } from "@/data/weddingConfig";
 
+function computeRemaining(isoDate: string) {
+  const target = new Date(isoDate).getTime();
+  const diff = Math.max(0, target - Date.now());
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
+}
+
 export default function CountdownSection({
   lang = "EN",
 }: {
   lang?: InvitationLang;
 }) {
   const t = weddingConfig.translations[lang];
-  const [timeLeft, setTimeLeft] = useState({
-    days: 174,
-    hours: 20,
-    minutes: 35,
-    seconds: 31,
-  });
+  const [timeLeft, setTimeLeft] = useState<{
+    days: number;
+    hours: number;
+    minutes: number;
+    seconds: number;
+  } | null>(null);
 
   useEffect(() => {
-    const target = new Date(weddingConfig.wedding.isoDate).getTime();
-    const tick = () => {
-      const diff = Math.max(0, target - Date.now());
-      setTimeLeft({
-        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((diff / (1000 * 60)) % 60),
-        seconds: Math.floor((diff / 1000) % 60),
-      });
-    };
-    tick();
-    const id = setInterval(tick, 1000);
+    const update = () => setTimeLeft(computeRemaining(weddingConfig.wedding.isoDate));
+    update();
+    const id = setInterval(update, 1000);
     return () => clearInterval(id);
   }, []);
 
   const units = [
-    { value: String(timeLeft.days), label: t.countdown.days },
-    { value: String(timeLeft.hours).padStart(2, "0"), label: t.countdown.hours },
+    { value: timeLeft ? String(timeLeft.days) : "--", label: t.countdown.days },
     {
-      value: String(timeLeft.minutes).padStart(2, "0"),
+      value: timeLeft ? String(timeLeft.hours).padStart(2, "0") : "--",
+      label: t.countdown.hours,
+    },
+    {
+      value: timeLeft ? String(timeLeft.minutes).padStart(2, "0") : "--",
       label: t.countdown.minutes,
     },
     {
-      value: String(timeLeft.seconds).padStart(2, "0"),
+      value: timeLeft ? String(timeLeft.seconds).padStart(2, "0") : "--",
       label: t.countdown.seconds,
     },
   ];
@@ -56,7 +61,7 @@ export default function CountdownSection({
       id="countdown"
       className="relative w-full bg-[#8A9177] py-[11cqw] px-[6cqw] text-center overflow-hidden"
     >
-      {/* Subtle embossed sage paper backdrop (no baked-in duplicate ring!) */}
+      {/* Subtle embossed sage paper backdrop */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none opacity-20"
@@ -111,6 +116,9 @@ export default function CountdownSection({
               </div>
             ))}
           </div>
+          <p className="font-cormorant italic text-[max(9px,2.2cqw)] text-[#6E7862] mt-[2.2cqw]">
+            12 February 2027 · 11:00 AM IST
+          </p>
         </div>
       </div>
 

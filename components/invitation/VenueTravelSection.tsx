@@ -21,14 +21,25 @@ export function VenueSection() {
 
       {/* SEAMLESS CREAM MIDDLE: Double vertical gold + sage borders */}
       <div className="nv-cream-side-lines px-[13cqw] pt-[2cqw] pb-[6cqw] text-center text-[#4A5240]">
-        <p className="nv-eyebrow text-[#8A7346] mb-[3.5cqw]">
-          {weddingConfig.venue.name.toUpperCase()} ·{" "}
-          {weddingConfig.venue.city.toUpperCase()}
+        <p className="nv-eyebrow text-[#8A7346] mb-[2cqw]">
+          BIYA (WEDDING) · 12 FEB 2027 · 11:00 AM
+        </p>
+        <p className="font-cormorant text-[max(17px,4.6cqw)] text-[#4A5240] mb-[3.5cqw]">
+          Regal Garden, Guwahati
         </p>
 
-        <p className="nv-body text-[#4A5240] mb-[3.5cqw]">
-          {weddingConfig.venue.description}
+        <p className="nv-eyebrow text-[#8A7346] mb-[2cqw]">
+          RECEPTION · 12 FEB 2027 · 3:00 PM
         </p>
+        <p className="font-cormorant text-[max(17px,4.6cqw)] text-[#4A5240] mb-[1.5cqw]">
+          Regal Gardenia
+        </p>
+        <p className="nv-body text-[#4A5240] mb-[4cqw]">
+          Lokhra Road, Opposite Hansha Bahini,
+          <br />
+          Lokhra, Guwahati, Assam
+        </p>
+
         <p className="nv-body text-[#6E7862] italic mb-[6cqw]">
           {weddingConfig.venue.arrivalTip}
         </p>

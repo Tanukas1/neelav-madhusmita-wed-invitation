@@ -21,9 +21,9 @@ export default function ClosingFooter({
         {/* Text positioned DIRECTLY inside nv-footer's existing baked-in circular cream medallion (ZERO double circle!) */}
         <div className="absolute top-[16%] inset-x-[12%] text-center pointer-events-none">
           <p className="font-cormorant text-[max(14px,4.1cqw)] leading-[1.35] text-[#F4EFE6]">
-            We can&apos;t wait to spend
+            We can&apos;t wait to celebrate
             <br />
-            the weekend with you.
+            these moments with you.
           </p>
         </div>
 
