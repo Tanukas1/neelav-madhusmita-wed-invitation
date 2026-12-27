@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { weddingConfig } from "@/data/weddingConfig";
-import { CornerFlourish } from "./Ornaments";
 
 interface OpeningDoorsProps {
   isOpen: boolean;
@@ -28,7 +27,7 @@ export default function OpeningDoors({
     if (phase !== "closed") return;
     setPhase("pressing");
     onStartOpen();
-    // Brief tactile wax-seal press, then smooth 3D outward swing with seal attached to left door
+    // Brief tactile wax-seal press, then smooth 3D outward swing revealing the live HeroSection underneath
     setTimeout(() => {
       setPhase("swinging");
     }, 180);
@@ -44,99 +43,21 @@ export default function OpeningDoors({
           key="doors-overlay"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden nv-desktop-surround"
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          className="fixed inset-0 z-[100] flex items-start justify-center overflow-hidden bg-transparent pointer-events-none"
         >
-          {/* Subtle Desktop Framing Flourishes & Vertical Couple/Date Labels */}
-          <div className="hidden lg:flex absolute inset-y-8 left-10 flex-col justify-between items-center pointer-events-none z-10 text-[#F4EFE6]/60">
-            <CornerFlourish position="tl" className="!text-[#C8AE89]/55" />
-            <span
-              className="font-marcellus text-[10px] uppercase tracking-[0.34em]"
-              style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-            >
-              {weddingConfig.couple.bride.fullName} &amp;{" "}
-              {weddingConfig.couple.groom.fullName}
-            </span>
-            <CornerFlourish position="bl" className="!text-[#C8AE89]/55" />
-          </div>
-
-          <div className="hidden lg:flex absolute inset-y-8 right-10 flex-col justify-between items-center pointer-events-none z-10 text-[#F4EFE6]/60">
-            <CornerFlourish position="tr" className="!text-[#C8AE89]/55" />
-            <span
-              className="font-marcellus text-[10px] uppercase tracking-[0.34em]"
-              style={{ writingMode: "vertical-rl" }}
-            >
-              {weddingConfig.wedding.displayDate} · {weddingConfig.venue.city}
-            </span>
-            <CornerFlourish position="br" className="!text-[#C8AE89]/55" />
-          </div>
-
-          {/* Center Invitation Folio Frame */}
-          <div
-            className="door-perspective relative w-full h-[100dvh] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] md:pt-0 md:pb-0 md:w-[min(520px,44vw)] md:h-[min(90svh,850px)] overflow-hidden md:shadow-[0_40px_110px_-16px_rgba(20,24,14,0.82)]"
-            style={{ backgroundColor: "#F1EDE5" }}
-          >
-            {/* Glowing Interior Lily Arch Revealed Behind the Swinging Double Doors */}
-            <div className="absolute inset-0 bg-[#8A9177]">
-              <img
-                src={weddingConfig.artwork.heroArch}
-                alt=""
-                aria-hidden="true"
-                className="w-full h-full object-cover"
-              />
-              <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={
-                  phase === "swinging"
-                    ? { opacity: 1, scale: 1 }
-                    : { opacity: 0.4, scale: 0.96 }
-                }
-                transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0 flex flex-col items-center justify-center px-[18%] pt-[12%] pb-[13%] text-center text-[#4A5240]"
-              >
-                <p className="font-cormorant text-[12px] sm:text-[13px] leading-[1.35] text-[#6E7862] mb-4">
-                  Together with
-                  <br />
-                  their families
-                </p>
-                <p className="font-cormorant font-light text-[30px] sm:text-[36px] leading-[1.08]">
-                  {weddingConfig.couple.bride.fullName
-                    .split(" ")
-                    .slice(0, 2)
-                    .join(" ")}
-                  <span className="block">
-                    {weddingConfig.couple.bride.fullName
-                      .split(" ")
-                      .slice(2)
-                      .join(" ")}
-                  </span>
-                </p>
-                <p className="font-cormorant italic text-[14px] text-[#6E7862] my-2">
-                  and
-                </p>
-                <p className="font-cormorant font-light text-[30px] sm:text-[36px] leading-[1.08]">
-                  {weddingConfig.couple.groom.fullName
-                    .split(" ")
-                    .slice(0, 2)
-                    .join(" ")}
-                  <span className="block">
-                    {weddingConfig.couple.groom.fullName
-                      .split(" ")
-                      .slice(2)
-                      .join(" ")}
-                  </span>
-                </p>
-              </motion.div>
-              {/* Soft warm shadow cast inside doors before fully open */}
-              <motion.div
-                aria-hidden="true"
-                animate={
-                  phase === "swinging" ? { opacity: 0 } : { opacity: 0.45 }
-                }
-                transition={{ duration: 1.2 }}
-                className="absolute inset-0 bg-[#3B4230] pointer-events-none"
-              />
-            </div>
+          {/* Center Invitation Folio Frame — exact same width & top alignment as <main> so ZERO blink or shift */}
+          <div className="door-perspective relative w-full h-[100dvh] md:w-[520px] lg:w-[540px] overflow-hidden bg-transparent pointer-events-auto">
+            {/* Soft warm shadow cast on the real HeroSection underneath as doors part */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0.55 }}
+              animate={
+                phase === "swinging" ? { opacity: 0 } : { opacity: 0.55 }
+              }
+              transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0 bg-[#3B4230] pointer-events-none z-10"
+            />
 
             {/* LEFT DOOR PANEL — carries the embossed sage-green wax seal right on its inner edge! */}
             <motion.div
@@ -343,7 +264,7 @@ export default function OpeningDoors({
           <button
             type="button"
             onClick={onFullyOpened}
-            className="absolute bottom-[max(18px,env(safe-area-inset-bottom))] right-4 md:bottom-8 md:right-24 z-50 rounded-full border border-[#F4EFE6]/35 bg-[#333920]/72 backdrop-blur-xs px-4 py-1.5 font-marcellus text-[9.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/92 hover:bg-[#F4EFE6] hover:text-[#4A5240] transition-colors cursor-pointer"
+            className="pointer-events-auto absolute bottom-[max(18px,env(safe-area-inset-bottom))] right-4 md:bottom-8 md:right-24 z-50 rounded-full border border-[#F4EFE6]/35 bg-[#333920]/72 backdrop-blur-xs px-4 py-1.5 font-marcellus text-[9.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/92 hover:bg-[#F4EFE6] hover:text-[#4A5240] transition-colors cursor-pointer"
           >
             {skipLabel} →
           </button>

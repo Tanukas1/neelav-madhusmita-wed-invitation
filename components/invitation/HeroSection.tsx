@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { weddingConfig, type InvitationLang } from "@/data/weddingConfig";
 
 export default function HeroSection({
@@ -22,13 +21,8 @@ export default function HeroSection({
         className="w-full h-auto block select-none pointer-events-none"
       />
 
-      {/* Exact editorial text overlaid inside the cream arch */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0 flex flex-col items-center justify-center px-[19%] pt-[12%] pb-[13%] text-center text-[#4A5240]"
-      >
+      {/* Exact editorial text overlaid inside the cream arch — rendered immediately so door reveal has ZERO blink */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-[19%] pt-[12%] pb-[13%] text-center text-[#4A5240]">
         <p className="font-cormorant font-normal text-[max(10.5px,2.9cqw)] leading-[1.35] text-[#6E7862] mb-[4.5cqw]">
           {t.togetherWith}
           <br />
@@ -65,7 +59,7 @@ export default function HeroSection({
         <p className="font-marcellus text-[max(8px,2.05cqw)] uppercase tracking-[0.18em] text-[#6E7862] mt-[1.4cqw] leading-[1.45]">
           Guwahati, Assam
         </p>
-      </motion.div>
+      </div>
     </section>
   );
 }

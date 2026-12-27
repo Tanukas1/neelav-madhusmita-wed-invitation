@@ -39,7 +39,6 @@ export default function WeddingInvitationApp() {
   const handleStartOpen = () => {};
 
   const handleFullyOpened = () => {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     setDoorsOpen(true);
   };
 
