@@ -54,58 +54,86 @@ export default function CountdownSection({
   return (
     <section
       id="countdown"
-      className="relative w-full bg-[#8A9177] leading-none text-center overflow-hidden"
+      className="relative w-full bg-[#8A9177] text-center overflow-hidden leading-none"
     >
-      {/* Authentic full-bleed Art Nouveau sage plate with continuously clockwise-rotating floral lily wreath */}
-      <div className="relative w-full">
+      {/* Top floral lily border divider overlapping slightly over hero bottom edge like the live reference */}
+      <img
+        src={weddingConfig.artwork.divider}
+        alt=""
+        aria-hidden="true"
+        className="relative z-20 -mt-[4.5cqw] w-full h-auto block select-none pointer-events-none"
+      />
+
+      {/* Embossed sage background plate with corner flourishes + rotating medallion */}
+      <div className="relative w-full -mt-[2.5cqw]">
         <img
           src={weddingConfig.artwork.countdownBg}
-          alt="Art Nouveau floral lily countdown medallion"
+          alt=""
+          aria-hidden="true"
           className="w-full h-auto block select-none pointer-events-none"
         />
 
-        {/* Continuously clockwise-rotating floral lily wreath centered cleanly inside the double-gold medallion */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[49.8%] -translate-x-1/2 -translate-y-1/2 w-[82.8%] aspect-square flex items-center justify-center z-10"
-        >
-          <motion.img
-            src={weddingConfig.artwork.countdownRing}
-            alt=""
-            animate={{ rotate: 360 }}
-            transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-            className="w-full h-full object-contain rounded-full select-none pointer-events-none"
-          />
-          {/* Crisp static double antique-gold inner ring + solid ivory center disc so only the flowers rotate */}
-          <span className="absolute inset-[13.6%] rounded-full bg-[#F2EEE4] border border-[#9A8253]/75 shadow-[inset_0_0_0_3px_#F2EEE4,inset_0_0_0_4px_rgba(154,130,83,0.65)]" />
-        </div>
+        {/* Rotating Circular Lily Wreath Medallion — hugs tightly around the floral ring with NO thick empty donut */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="relative w-[96%] aspect-square flex items-center justify-center">
+            {/* Solid warm ivory backing disc sized tightly to the rotating wreath outer rim */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-[10.8%] rounded-full bg-[#F2EEE5] border border-[#9A8253]/50 nv-paper-shadow"
+            />
 
-        {/* Upright live countdown typography centered cleanly inside the inner medallion circle */}
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-[27%] pb-[1cqw] pointer-events-none">
-          <p className="font-marcellus text-[max(7.5px,1.95cqw)] uppercase tracking-[0.2em] text-[#8A7346] mb-[1.6cqw]">
-            {t.countdown.eyebrow}
-          </p>
-          <h2 className="font-cormorant font-light text-[clamp(26px,8.2cqw,44px)] leading-none text-[#4A5240] mb-[4.4cqw]">
-            {t.countdown.title}
-          </h2>
+            {/* Only the floral wreath rotates smoothly 360°; backing & digits stay still */}
+            <motion.img
+              src={weddingConfig.artwork.countdownRing}
+              alt="Rotating Art Nouveau floral lily wreath"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
+              className="relative z-10 w-full h-full object-contain rounded-full select-none pointer-events-none"
+            />
 
-          <div className="flex items-start justify-center gap-[3.6cqw] w-full">
-            {units.map((u) => (
-              <div key={u.label} className="text-center shrink-0">
-                <motion.span
-                  key={u.value}
-                  initial={{ opacity: 0.65, y: 2 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.25 }}
-                  className="block font-cormorant font-light text-[clamp(18px,6cqw,32px)] leading-none text-[#4A5240] tabular-nums"
-                >
-                  {u.value}
-                </motion.span>
-                <span className="block font-marcellus text-[max(5.5px,1.45cqw)] uppercase tracking-[0.07em] text-[#6E7862] mt-[1.4cqw]">
-                  {u.label}
-                </span>
+            {/* Crisp stationary inner antique-gold circular ring framing the countdown digits */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[23.6%] z-15 rounded-full border border-[#8A7346]/70"
+              style={{
+                backgroundColor: "#F2EEE5",
+                backgroundImage:
+                  "radial-gradient(rgba(138, 115, 70, 0.045) 0.7px, transparent 0)",
+                backgroundSize: "10px 10px",
+              }}
+            />
+
+            {/* Upright Countdown Digits sized cleanly inside the inner gold ring */}
+            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-[25%] pointer-events-none">
+              <p className="font-marcellus text-[max(7px,1.85cqw)] uppercase tracking-[0.22em] text-[#8A7346] mb-[1cqw]">
+                {t.countdown.eyebrow}
+              </p>
+              <h2 className="font-cormorant font-light text-[clamp(24px,7.2cqw,40px)] leading-none text-[#4A5240] mb-[3cqw]">
+                {t.countdown.title}
+              </h2>
+
+              <div className="grid grid-cols-4 gap-x-[1.4cqw] w-full max-w-[92%]">
+                {units.map((u) => (
+                  <div key={u.label} className="text-center">
+                    <motion.span
+                      key={u.value}
+                      initial={{ opacity: 0.55, y: 2 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="block font-cormorant font-light text-[clamp(18px,5.2cqw,30px)] leading-none text-[#4A5240] tabular-nums"
+                    >
+                      {u.value}
+                    </motion.span>
+                    <span className="block font-marcellus text-[max(5.5px,1.35cqw)] uppercase tracking-[0.08em] text-[#6E7862] mt-[1cqw]">
+                      {u.label}
+                    </span>
+                  </div>
+                ))}
               </div>
-            ))}
+              <p className="font-cormorant italic text-[max(8.5px,2cqw)] text-[#6E7862] mt-[2cqw] whitespace-nowrap">
+                12 Feb 2027 · 11:00 AM IST
+              </p>
+            </div>
           </div>
         </div>
       </div>

@@ -15,22 +15,12 @@ export default function ScratchRevealSection() {
     if (!ctx) return;
 
     ctx.globalCompositeOperation = "source-over";
-    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    grad.addColorStop(0, "#7D856C");
-    grad.addColorStop(0.5, "#878F76");
-    grad.addColorStop(1, "#6C745B");
+    const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    grad.addColorStop(0, "#757F67");
+    grad.addColorStop(0.5, "#7E886F");
+    grad.addColorStop(1, "#707A62");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Subtle organic matte foil texture (no text, matching reference)
-    ctx.fillStyle = "rgba(244, 239, 230, 0.08)";
-    for (let i = 0; i < 180; i++) {
-      const rx = (i * 53) % canvas.width;
-      const ry = (i * 97) % canvas.height;
-      ctx.beginPath();
-      ctx.arc(rx, ry, (i % 2) + 0.4, 0, Math.PI * 2);
-      ctx.fill();
-    }
   }, []);
 
   useEffect(() => {
@@ -64,16 +54,16 @@ export default function ScratchRevealSection() {
 
   return (
     <section className="relative w-full bg-[#8A9177] leading-none text-center">
-      {/* Full-bleed authentic scratch plate — photo + canvas sit squarely inside the 4-sided dusty-pink floral border */}
+      {/* Full-bleed authentic scratch plate — NO duplicate baked-in countdown circle! */}
       <div className="relative w-full">
         <img
           src={weddingConfig.artwork.scratchFrame}
           alt="A Little Surprise — Scratch to Reveal"
-          className="relative z-0 w-full h-auto block select-none pointer-events-none"
+          className="w-full h-auto block select-none pointer-events-none"
         />
 
         {/* Eyebrow + Title nestled squarely inside top ivory arch */}
-        <div className="absolute top-[13%] inset-x-[22%] text-center pointer-events-none z-20">
+        <div className="absolute top-[13%] inset-x-[22%] text-center pointer-events-none">
           <p className="font-marcellus text-[max(7.5px,2cqw)] uppercase tracking-[0.22em] text-[#8A7346]">
             A Little Surprise
           </p>
@@ -82,8 +72,8 @@ export default function ScratchRevealSection() {
           </h2>
         </div>
 
-        {/* Hidden couple photo + real HTML5 scratch canvas tucked inside the inner 4-sided pink floral border */}
-        <div className="absolute top-[34.0%] bottom-[24.4%] left-[30.1%] right-[29.9%] rounded-t-[999px] overflow-hidden bg-[#7A8268] z-10 shadow-[inset_0_2px_10px_rgba(38,46,28,0.32)]">
+        {/* Hidden couple photo + real HTML5 scratch canvas fitted cleanly inside the continuous dusty-rose lily arch */}
+        <div className="absolute top-[37.0%] bottom-[24.2%] left-[29.2%] right-[29.2%] rounded-t-[999px] overflow-hidden bg-[#7A846C] shadow-[inset_0_7px_16px_rgba(38,44,30,0.42)]">
           <img
             src={weddingConfig.artwork.scratchPhoto}
             alt={`${weddingConfig.couple.bride.firstName} and ${weddingConfig.couple.groom.firstName}`}
@@ -125,22 +115,27 @@ export default function ScratchRevealSection() {
               className="absolute inset-0 w-full h-full cursor-pointer touch-none"
             />
           )}
+          {/* Inner matte recessed paper shadow on top of foil & photo */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-t-[999px] shadow-[inset_0_6px_14px_rgba(36,42,28,0.36)]"
+          />
         </div>
-      </div>
-
-      <div className="bg-[#8A9177] pb-[7cqw] pt-[1cqw] px-4">
-        <p className="font-cormorant italic text-[max(13px,3.4cqw)] text-[#F4EFE6]">
-          {revealed
-            ? `${weddingConfig.couple.bride.firstName} & ${weddingConfig.couple.groom.firstName} · ${weddingConfig.wedding.displayDate}`
-            : "Gently rub the window to find us"}
-        </p>
-        <button
-          type="button"
-          onClick={() => setRevealed((v) => !v)}
-          className="mt-2 font-marcellus text-[max(8.5px,2.1cqw)] uppercase tracking-[0.2em] text-[#F4EFE6]/85 border-b border-[#F4EFE6]/45 pb-0.5 hover:text-white cursor-pointer"
-        >
-          {revealed ? "Scratch again" : "Tap to reveal"}
-        </button>
+        {/* Subtle caption & toggle placed directly on the textured sage border below the embossed card — ZERO flat seam band */}
+        <div className="absolute bottom-[1.2%] inset-x-0 px-4 text-center z-20">
+          <p className="font-cormorant italic text-[max(12px,3.1cqw)] leading-tight text-[#F4EFE6]">
+            {revealed
+              ? `${weddingConfig.couple.bride.firstName} & ${weddingConfig.couple.groom.firstName} · ${weddingConfig.wedding.displayDate}`
+              : "Gently rub the window to find us"}
+          </p>
+          <button
+            type="button"
+            onClick={() => setRevealed((v) => !v)}
+            className="mt-1 font-marcellus text-[max(8px,1.95cqw)] uppercase tracking-[0.2em] text-[#F4EFE6]/90 border-b border-[#F4EFE6]/45 pb-0.5 hover:text-white cursor-pointer"
+          >
+            {revealed ? "Scratch again" : "Tap to reveal"}
+          </button>
+        </div>
       </div>
     </section>
   );
