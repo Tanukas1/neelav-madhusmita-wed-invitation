@@ -56,7 +56,7 @@ export default function CountdownSection({
       id="countdown"
       className="relative w-full bg-[#8A9177] leading-none text-center overflow-hidden"
     >
-      {/* Authentic full-bleed Art Nouveau sage plate with double-gold circular medallion & corner flourishes */}
+      {/* Authentic full-bleed Art Nouveau sage plate with continuously clockwise-rotating floral lily wreath */}
       <div className="relative w-full">
         <img
           src={weddingConfig.artwork.countdownBg}
@@ -64,8 +64,24 @@ export default function CountdownSection({
           className="w-full h-auto block select-none pointer-events-none"
         />
 
+        {/* Continuously clockwise-rotating floral lily wreath centered cleanly inside the double-gold medallion */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[49.8%] -translate-x-1/2 -translate-y-1/2 w-[82.8%] aspect-square flex items-center justify-center z-10"
+        >
+          <motion.img
+            src={weddingConfig.artwork.countdownRing}
+            alt=""
+            animate={{ rotate: 360 }}
+            transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+            className="w-full h-full object-contain rounded-full select-none pointer-events-none"
+          />
+          {/* Crisp static double antique-gold inner ring + solid ivory center disc so only the flowers rotate */}
+          <span className="absolute inset-[13.6%] rounded-full bg-[#F2EEE4] border border-[#9A8253]/75 shadow-[inset_0_0_0_3px_#F2EEE4,inset_0_0_0_4px_rgba(154,130,83,0.65)]" />
+        </div>
+
         {/* Upright live countdown typography centered cleanly inside the inner medallion circle */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-[27%] pb-[3.5cqw] pointer-events-none">
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-[27%] pb-[1cqw] pointer-events-none">
           <p className="font-marcellus text-[max(7.5px,1.95cqw)] uppercase tracking-[0.2em] text-[#8A7346] mb-[1.6cqw]">
             {t.countdown.eyebrow}
           </p>
