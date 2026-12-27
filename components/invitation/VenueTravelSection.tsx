@@ -22,7 +22,7 @@ export function VenueSection() {
       {/* SEAMLESS CREAM MIDDLE: Double vertical gold + sage borders */}
       <div className="nv-cream-side-lines px-[13cqw] pt-[2cqw] pb-[6cqw] text-center text-[#4A5240]">
         <p className="nv-eyebrow text-[#8A7346] mb-[2cqw]">
-          BIYA (WEDDING) · 12 FEB 2027 · 11:00 AM
+          BIYA (WEDDING) · 12&nbsp;FEB&nbsp;2027 · 11:00&nbsp;AM
         </p>
         <p className="font-cormorant text-[max(17px,4.6cqw)] text-[#4A5240] mb-[1cqw]">
           Regal Garden, Guwahati
@@ -37,7 +37,7 @@ export function VenueSection() {
         </a>
 
         <p className="nv-eyebrow text-[#8A7346] mb-[2cqw]">
-          RECEPTION · 12 FEB 2027 · 3:00 PM
+          RECEPTION · 12&nbsp;FEB&nbsp;2027 · 3:00&nbsp;PM
         </p>
         <p className="font-cormorant text-[max(17px,4.6cqw)] text-[#4A5240] mb-[1.2cqw]">
           Regal Gardenia
@@ -150,7 +150,7 @@ export function DressStayTravelSection() {
           }}
         >
           <p className="font-cormorant font-normal text-[clamp(17px,4.9cqw,25px)] text-[#4A5240]">
-            All Wedding Venues
+            Celebrate With Us
           </p>
           <p className="font-marcellus text-[max(8px,2cqw)] uppercase tracking-[0.2em] text-[#8A7346] mt-[1cqw] leading-relaxed">
             GUWAHATI, ASSAM

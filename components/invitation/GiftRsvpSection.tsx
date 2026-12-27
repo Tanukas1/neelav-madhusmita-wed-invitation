@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Copy, X } from "lucide-react";
+import { Check, ChevronDown, Copy, X } from "lucide-react";
 import { weddingConfig } from "@/data/weddingConfig";
 
 const EVENT_OPTIONS = [
@@ -245,25 +245,25 @@ export default function GiftRsvpSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.4 }}
-                className="group mx-auto flex flex-col items-center cursor-pointer focus:outline-none"
+                className="group w-full mx-auto flex flex-col items-center cursor-pointer focus:outline-none"
               >
-                <div className="relative w-[72%] max-w-[330px]">
+                <div className="relative w-[78%] max-w-[340px] -mt-[12%]">
                   <img
                     src={weddingConfig.artwork.rsvpEnvelopeClosed}
                     alt="Sealed RSVP envelope with M&N wax seal"
-                    className="w-full h-auto nv-paper-shadow transition-transform duration-500 group-hover:scale-[1.04] block"
+                    className="w-full h-auto nv-paper-shadow transition-transform duration-500 group-hover:scale-[1.03] block"
                   />
-                  {/* Custom M&N sage-green wax seal replacing the baked E&J seal on the envelope */}
+                  {/* Custom circular M&N sage-green wax seal aligned directly over the baked seal */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-1/2 top-[67.5%] -translate-x-1/2 -translate-y-1/2 flex h-[22%] w-[16%] min-h-[34px] min-w-[34px] aspect-square items-center justify-center rounded-full shadow-[0_3px_8px_rgba(38,46,28,0.45),inset_0_1px_3px_rgba(235,245,225,0.42)]"
+                    className="pointer-events-none absolute left-1/2 top-[80.2%] -translate-x-1/2 -translate-y-1/2 flex w-[20%] aspect-square items-center justify-center rounded-full shadow-[0_3px_8px_rgba(38,46,28,0.45),inset_0_1px_3px_rgba(235,245,225,0.42)] transition-transform duration-500 group-hover:scale-[1.03]"
                     style={{
                       background:
                         "radial-gradient(circle at 35% 28%, #9EB08E 0%, #718363 45%, #516144 100%)",
                     }}
                   >
                     <span className="flex items-center justify-center w-[76%] h-[76%] rounded-full border border-[#3B4730]/55">
-                      <span className="font-cormorant italic font-medium text-[max(9px,2.3cqw)] leading-none tracking-[0.02em] text-[#2F3A26] drop-shadow-[0_0.5px_0_rgba(235,245,225,0.45)]">
+                      <span className="font-cormorant italic font-medium text-[max(10px,2.5cqw)] leading-none tracking-[0.02em] text-[#2F3A26] drop-shadow-[0_0.5px_0_rgba(235,245,225,0.45)]">
                         {weddingConfig.couple.sealMonogram}
                       </span>
                     </span>
@@ -408,20 +408,26 @@ export default function GiftRsvpSection() {
                       >
                         Number of guests
                       </label>
-                      <select
-                        id="rsvp-guests"
-                        name="guests"
-                        value={form.guests}
-                        onChange={(e) =>
-                          setForm((p) => ({ ...p, guests: e.target.value }))
-                        }
-                        className="w-full border border-[#9A8253]/35 bg-[#FAF7F2] px-3.5 pr-8 py-2.5 text-[15px] text-[#4A5240] outline-none"
-                      >
-                        <option value="1">1 guest</option>
-                        <option value="2">2 guests</option>
-                        <option value="3">3 guests</option>
-                        <option value="4">4 guests</option>
-                      </select>
+                      <div className="relative">
+                        <select
+                          id="rsvp-guests"
+                          name="guests"
+                          value={form.guests}
+                          onChange={(e) =>
+                            setForm((p) => ({ ...p, guests: e.target.value }))
+                          }
+                          className="w-full appearance-none border border-[#9A8253]/35 bg-[#FAF7F2] px-3.5 pr-10 py-2.5 text-[15px] text-[#4A5240] outline-none focus:border-[#6E7862]"
+                        >
+                          <option value="1">1 guest</option>
+                          <option value="2">2 guests</option>
+                          <option value="3">3 guests</option>
+                          <option value="4">4 guests</option>
+                        </select>
+                        <ChevronDown
+                          aria-hidden="true"
+                          className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A7346]"
+                        />
+                      </div>
                     </div>
 
                     <div className="pt-1">
