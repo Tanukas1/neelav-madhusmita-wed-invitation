@@ -113,9 +113,9 @@ export default function GiftRsvpSection() {
       {/* 12. WEDDING GIFT — Authentic Full-Bleed Open Envelope Plate (ZERO phantom circle behind it!) */}
       <section
         id="gifts"
-        className="relative w-full bg-[#8A9177] leading-none text-center pt-[10cqw] pb-[10cqw]"
+        className="relative w-full bg-[#777F64] leading-none text-center pt-[10cqw] pb-[10cqw]"
       >
-        <p className="nv-eyebrow text-[#F4EFE6]/90 mb-[1.8cqw] px-4">
+        <p className="nv-eyebrow text-[#F4EFE6]/92 mb-[1.8cqw] px-4">
           {weddingConfig.gifts.eyebrow}
         </p>
         <h2 className="nv-title text-[#F4EFE6] mb-[3cqw] px-4">
@@ -127,13 +127,17 @@ export default function GiftRsvpSection() {
           <img
             src={weddingConfig.artwork.gifts}
             alt="Open botanical lined wedding gift envelope"
-            className="w-full h-auto block select-none pointer-events-none"
+            width={1080}
+            height={1350}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto block select-none pointer-events-none nv-art-tone"
           />
-          <div className="absolute top-[52%] bottom-[13%] inset-x-[27%] flex flex-col items-center justify-center text-center text-[#4A5240]">
+          <div className="absolute top-[52%] bottom-[13%] inset-x-[27%] flex flex-col items-center justify-center text-center text-[#373E2E]">
             <p className="font-cormorant font-normal text-[clamp(14px,4.2cqw,22px)] leading-[1.16]">
               {weddingConfig.gifts.lead}
             </p>
-            <p className="font-cormorant text-[max(10px,2.4cqw)] leading-[1.35] text-[#6E7862] mt-[1.6cqw]">
+            <p className="font-cormorant text-[max(10px,2.4cqw)] leading-[1.35] text-[#57614C] mt-[1.6cqw]">
               Your love, presence, and good wishes mean everything to our families.
             </p>
           </div>
@@ -175,54 +179,54 @@ export default function GiftRsvpSection() {
               className="relative w-full max-w-[380px] bg-[#F4EFE6] p-[5px] shadow-[0_28px_70px_-14px_rgba(16,20,12,0.65)]"
             >
               {/* Double antique-gold sharp rectangular hairline frame */}
-              <div className="relative border border-[#9A8253]/55 px-7 pt-10 pb-8 text-center text-[#4A5240]">
+              <div className="relative border border-[#806839]/55 px-7 pt-10 pb-8 text-center text-[#373E2E]">
                 <button
                   type="button"
                   onClick={() => setBankOpen(false)}
                   aria-label="Close family details"
-                  className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center border border-[#9A8253]/55 text-[#4A5240] hover:bg-[#9A8253]/12 transition-colors cursor-pointer"
+                  className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center border border-[#806839]/55 text-[#373E2E] hover:bg-[#806839]/12 transition-colors cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5 stroke-[1.6]" />
                 </button>
 
-                <h3 className="font-cormorant font-light text-[36px] leading-none text-[#4A5240] mb-6">
+                <h3 className="font-cormorant font-light text-[36px] leading-none text-[#373E2E] mb-6">
                   Blessings &amp; Gifts
                 </h3>
 
                 <div className="space-y-4">
                   <div>
-                    <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#8A7346] mb-0.5">
+                    <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#6D562C] mb-0.5">
                       COUPLE
                     </p>
-                    <p className="font-cormorant text-[18px] leading-snug text-[#4A5240]">
+                    <p className="font-cormorant text-[18px] leading-snug text-[#373E2E]">
                       {weddingConfig.couple.groom.fullName} &amp;{" "}
                       {weddingConfig.couple.bride.fullName}
                     </p>
                   </div>
 
                   <div>
-                    <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#8A7346] mb-0.5">
+                    <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#6D562C] mb-0.5">
                       BANK / UPI
                     </p>
-                    <p className="font-cormorant text-[18px] leading-snug text-[#4A5240]">
+                    <p className="font-cormorant text-[18px] leading-snug text-[#373E2E]">
                       Available on family request
                     </p>
                   </div>
 
                   <div>
-                    <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#8A7346] mb-0.5">
+                    <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#6D562C] mb-0.5">
                       FAMILY CONTACT
                     </p>
-                    <p className="font-cormorant text-[18.5px] tracking-[0.06em] leading-snug text-[#4A5240]">
+                    <p className="font-cormorant text-[18.5px] tracking-[0.06em] leading-snug text-[#373E2E]">
                       +91 {weddingConfig.couple.groom.phone}
                     </p>
                   </div>
 
                   <div>
-                    <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#8A7346] mb-0.5">
+                    <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#6D562C] mb-0.5">
                       CITY
                     </p>
-                    <p className="font-cormorant text-[18px] tracking-[0.04em] leading-snug text-[#4A5240]">
+                    <p className="font-cormorant text-[18px] tracking-[0.04em] leading-snug text-[#373E2E]">
                       Guwahati, Assam
                     </p>
                   </div>
@@ -231,7 +235,7 @@ export default function GiftRsvpSection() {
                 <button
                   type="button"
                   onClick={handleCopyIban}
-                  className="mt-5 inline-flex items-center gap-1.5 font-marcellus text-[9.5px] uppercase tracking-[0.2em] text-[#6E7862] border-b border-[#9A8253]/50 pb-0.5 hover:text-[#4A5240] cursor-pointer"
+                  className="mt-5 inline-flex items-center gap-1.5 font-marcellus text-[9.5px] uppercase tracking-[0.2em] text-[#57614C] border-b border-[#806839]/50 pb-0.5 hover:text-[#373E2E] cursor-pointer"
                 >
                   {copiedIban ? (
                     <>
@@ -244,7 +248,7 @@ export default function GiftRsvpSection() {
                   )}
                 </button>
 
-                <p className="mt-4 font-cormorant italic text-[13.5px] text-[#6E7862]">
+                <p className="mt-4 font-cormorant italic text-[13.5px] text-[#57614C]">
                   Your blessings are our greatest gift.
                 </p>
               </div>
@@ -254,28 +258,36 @@ export default function GiftRsvpSection() {
       </AnimatePresence>
 
       {/* 13. RSVP — Semicircular sage lily arch + interactive closed/open envelope matching screenshot */}
-      <section id="rsvp" className="relative w-full bg-[#F0EDE3] leading-none">
+      <section id="rsvp" className="relative w-full bg-[#E8E1D2] leading-none">
         {!envelopeOpen ? (
           /* CLOSED STATE: Stack top + bottom textured plates flush — ZERO seam, ZERO line offset, ZERO blank gap! */
           <div className="relative w-full">
             <img
               src={weddingConfig.artwork.rsvpTop}
               alt="RSVP"
-              className="w-full h-auto block select-none pointer-events-none"
+              width={1080}
+              height={1025}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto block select-none pointer-events-none nv-art-tone"
             />
             <img
               src={weddingConfig.artwork.rsvpBottom}
               alt=""
               aria-hidden="true"
-              className="w-full h-auto block select-none pointer-events-none"
+              width={1080}
+              height={895}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto block select-none pointer-events-none nv-art-tone"
             />
 
-            <div className="absolute top-[17.5%] bottom-[17%] inset-x-[10%] z-10 flex flex-col items-center justify-between text-center text-[#4A5240]">
+            <div className="absolute top-[17.5%] bottom-[17%] inset-x-[10%] z-10 flex flex-col items-center justify-between text-center text-[#373E2E]">
               <div>
-                <h2 className="font-cormorant font-light text-[clamp(28px,9cqw,46px)] tracking-[0.06em] leading-none text-[#4A5240]">
+                <h2 className="font-cormorant font-light text-[clamp(28px,9cqw,46px)] tracking-[0.06em] leading-none text-[#373E2E]">
                   RSVP
                 </h2>
-                <p className="nv-body text-[#6E7862] mt-[14.5cqw]">
+                <p className="nv-body text-[#57614C] mt-[14.5cqw]">
                   Kindly reply by {weddingConfig.wedding.rsvpDeadline}.
                   <br />
                   Please let us know which events you&apos;ll be joining.
@@ -291,7 +303,11 @@ export default function GiftRsvpSection() {
                   <img
                     src={weddingConfig.artwork.rsvpEnvelopeClosed}
                     alt="Sealed RSVP envelope with N&M wax seal"
-                    className="w-full h-auto nv-paper-shadow transition-transform duration-500 group-hover:scale-[1.03] block"
+                    width={1160}
+                    height={1330}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto nv-paper-shadow-toned transition-transform duration-500 group-hover:scale-[1.03] block"
                   />
                   {/* Custom circular N&M sage-green wax seal aligned directly over the baked seal */}
                   <span
@@ -309,7 +325,7 @@ export default function GiftRsvpSection() {
                     </span>
                   </span>
                 </div>
-                <span className="font-marcellus text-[max(9px,2.2cqw)] uppercase tracking-[0.26em] text-[#8A7346] mt-[4.5cqw]">
+                <span className="font-marcellus text-[max(9px,2.2cqw)] uppercase tracking-[0.26em] text-[#6D562C] mt-[4.5cqw]">
                   TAP TO OPEN
                 </span>
               </button>
@@ -322,17 +338,21 @@ export default function GiftRsvpSection() {
               <img
                 src={weddingConfig.artwork.rsvpTop}
                 alt="RSVP"
-                className="w-full h-auto block select-none pointer-events-none"
+                width={1080}
+                height={1025}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto block select-none pointer-events-none nv-art-tone"
               />
               <div className="absolute top-[36%] inset-x-[25%] text-center pointer-events-none">
-                <h2 className="font-cormorant font-light text-[clamp(28px,9cqw,46px)] tracking-[0.06em] leading-none text-[#4A5240]">
+                <h2 className="font-cormorant font-light text-[clamp(28px,9cqw,46px)] tracking-[0.06em] leading-none text-[#373E2E]">
                   RSVP
                 </h2>
               </div>
             </div>
 
-            <div className="nv-cream-side-lines px-[12cqw] pt-[1.5cqw] pb-[4.5cqw] text-center text-[#4A5240]">
-              <p className="nv-body text-[#6E7862] mb-[5cqw]">
+            <div className="nv-cream-side-lines px-[12cqw] pt-[1.5cqw] pb-[4.5cqw] text-center text-[#373E2E]">
+              <p className="nv-body text-[#57614C] mb-[5cqw]">
                 Kindly reply by {weddingConfig.wedding.rsvpDeadline}.
                 <br />
                 Please let us know which events you&apos;ll be joining.
@@ -349,15 +369,19 @@ export default function GiftRsvpSection() {
                 <img
                   src={weddingConfig.artwork.rsvpEnvelopeOpen}
                   alt="Opened RSVP envelope"
-                  className="w-[46%] max-w-[200px] mx-auto h-auto mb-4"
+                  width={1160}
+                  height={1330}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-[46%] max-w-[200px] mx-auto h-auto mb-4 nv-art-tone"
                 />
-                <p className="nv-eyebrow text-[#8A7346] mb-2">
+                <p className="nv-eyebrow text-[#6D562C] mb-2">
                   RESPONSE RECEIVED
                 </p>
-                <h3 className="font-cormorant font-light text-[34px] leading-tight text-[#4A5240] mb-2">
+                <h3 className="font-cormorant font-light text-[34px] leading-tight text-[#373E2E] mb-2">
                   Thank you, {form.fullName}!
                 </h3>
-                <p className="nv-body text-[#6E7862] mb-[5cqw]">
+                <p className="nv-body text-[#57614C] mb-[5cqw]">
                   {form.attending === "yes"
                     ? `We cannot wait to celebrate with you (${form.guests} ${
                         form.guests === "1" ? "guest" : "guests"
@@ -384,7 +408,7 @@ export default function GiftRsvpSection() {
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="font-marcellus text-[10px] uppercase tracking-[0.2em] text-[#8A7346] border-b border-[#9A8253]/50 pb-0.5 cursor-pointer"
+                    className="font-marcellus text-[10px] uppercase tracking-[0.2em] text-[#6D562C] border-b border-[#806839]/50 pb-0.5 cursor-pointer"
                   >
                     Edit response
                   </button>
@@ -404,17 +428,21 @@ export default function GiftRsvpSection() {
                 <img
                   src={weddingConfig.artwork.rsvpEnvelopeOpen}
                   alt="Opened dusty-pink lined RSVP envelope"
-                  className="w-[54%] max-w-[230px] mx-auto h-auto mb-4 block"
+                  width={1160}
+                  height={1330}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-[54%] max-w-[230px] mx-auto h-auto mb-4 block nv-art-tone"
                 />
 
-                <p className="text-center font-cormorant font-light text-[clamp(22px,6cqw,30px)] text-[#4A5240] mb-2">
+                <p className="text-center font-cormorant font-light text-[clamp(22px,6cqw,30px)] text-[#373E2E] mb-2">
                   Your details
                 </p>
 
                 <div>
                   <label
                     htmlFor="rsvp-name"
-                    className="block font-cormorant text-[14px] text-[#6E7862] mb-1"
+                    className="block font-cormorant text-[14px] text-[#57614C] mb-1"
                   >
                     Full Name
                   </label>
@@ -430,14 +458,14 @@ export default function GiftRsvpSection() {
                       setForm((p) => ({ ...p, fullName: e.target.value }));
                     }}
                     placeholder="First and last name"
-                    className="w-full border border-[#9A8253]/35 bg-[#FAF7F2] px-3.5 py-2.5 text-[15px] text-[#4A5240] outline-none focus:border-[#6E7862]"
+                    className="w-full border border-[#806839]/35 bg-[#FAF7F2] px-3.5 py-2.5 text-[15px] text-[#373E2E] outline-none focus:border-[#57614C]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="rsvp-email"
-                    className="block font-cormorant text-[14px] text-[#6E7862] mb-1"
+                    className="block font-cormorant text-[14px] text-[#57614C] mb-1"
                   >
                     Email Address
                   </label>
@@ -453,7 +481,7 @@ export default function GiftRsvpSection() {
                       setForm((p) => ({ ...p, email: e.target.value }));
                     }}
                     placeholder="you@example.com"
-                    className="w-full border border-[#9A8253]/35 bg-[#FAF7F2] px-3.5 py-2.5 text-[15px] text-[#4A5240] outline-none focus:border-[#6E7862]"
+                    className="w-full border border-[#806839]/35 bg-[#FAF7F2] px-3.5 py-2.5 text-[15px] text-[#373E2E] outline-none focus:border-[#57614C]"
                   />
                 </div>
 
@@ -470,8 +498,8 @@ export default function GiftRsvpSection() {
                       }
                       className={`border py-2.5 px-2 text-[13px] font-cormorant transition-colors cursor-pointer ${
                         form.attending === opt.value
-                          ? "bg-[#6E7862] border-[#6E7862] text-[#F4EFE6]"
-                          : "bg-[#FAF7F2] border-[#9A8253]/35 text-[#4A5240]"
+                          ? "bg-[#57614C] border-[#57614C] text-[#F4EFE6]"
+                          : "bg-[#FAF7F2] border-[#806839]/35 text-[#373E2E]"
                       }`}
                     >
                       {opt.label}
@@ -484,7 +512,7 @@ export default function GiftRsvpSection() {
                     <div>
                       <label
                         htmlFor="rsvp-guests"
-                        className="block font-cormorant text-[14px] text-[#6E7862] mb-1"
+                        className="block font-cormorant text-[14px] text-[#57614C] mb-1"
                       >
                         Number of guests
                       </label>
@@ -496,7 +524,7 @@ export default function GiftRsvpSection() {
                           onChange={(e) =>
                             setForm((p) => ({ ...p, guests: e.target.value }))
                           }
-                          className="w-full appearance-none border border-[#9A8253]/35 bg-[#FAF7F2] px-3.5 pr-10 py-2.5 text-[15px] text-[#4A5240] outline-none focus:border-[#6E7862]"
+                          className="w-full appearance-none border border-[#806839]/35 bg-[#FAF7F2] px-3.5 pr-10 py-2.5 text-[15px] text-[#373E2E] outline-none focus:border-[#57614C]"
                         >
                           <option value="1">1 guest</option>
                           <option value="2">2 guests</option>
@@ -505,13 +533,13 @@ export default function GiftRsvpSection() {
                         </select>
                         <ChevronDown
                           aria-hidden="true"
-                          className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A7346]"
+                          className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6D562C]"
                         />
                       </div>
                     </div>
 
                     <div className="pt-1">
-                      <p className="text-center font-cormorant font-light text-[clamp(19px,5.2cqw,25px)] text-[#4A5240] mb-2">
+                      <p className="text-center font-cormorant font-light text-[clamp(19px,5.2cqw,25px)] text-[#373E2E] mb-2">
                         Wedding functions
                       </p>
                       <div className="space-y-2">
@@ -519,7 +547,7 @@ export default function GiftRsvpSection() {
                           <label
                             key={ev}
                             htmlFor={`rsvp-event-${i}`}
-                            className="flex items-center gap-2.5 border border-[#9A8253]/28 bg-[#FAF7F2] px-3 py-2 cursor-pointer"
+                            className="flex items-center gap-2.5 border border-[#806839]/28 bg-[#FAF7F2] px-3 py-2 cursor-pointer"
                           >
                             <input
                               id={`rsvp-event-${i}`}
@@ -527,9 +555,9 @@ export default function GiftRsvpSection() {
                               type="checkbox"
                               checked={form.events.includes(ev)}
                               onChange={() => toggleEvent(ev)}
-                              className="h-4 w-4 accent-[#6E7862]"
+                              className="h-4 w-4 accent-[#57614C]"
                             />
-                            <span className="font-cormorant text-[14px] text-[#4A5240]">
+                            <span className="font-cormorant text-[14px] text-[#373E2E]">
                               {ev}
                             </span>
                           </label>
@@ -540,7 +568,7 @@ export default function GiftRsvpSection() {
                     <div>
                       <label
                         htmlFor="rsvp-dietary"
-                        className="block font-cormorant text-[14px] text-[#6E7862] mb-1"
+                        className="block font-cormorant text-[14px] text-[#57614C] mb-1"
                       >
                         Allergies or dietary requests
                       </label>
@@ -553,7 +581,7 @@ export default function GiftRsvpSection() {
                           setForm((p) => ({ ...p, dietary: e.target.value }))
                         }
                         placeholder="Vegetarian, gluten-free, allergies…"
-                        className="w-full border border-[#9A8253]/35 bg-[#FAF7F2] px-3.5 py-2.5 text-[15px] text-[#4A5240] outline-none"
+                        className="w-full border border-[#806839]/35 bg-[#FAF7F2] px-3.5 py-2.5 text-[15px] text-[#373E2E] outline-none"
                       />
                     </div>
                   </>
@@ -562,7 +590,7 @@ export default function GiftRsvpSection() {
                 <div>
                   <label
                     htmlFor="rsvp-note"
-                    className="block font-cormorant text-[14px] text-[#6E7862] mb-1"
+                    className="block font-cormorant text-[14px] text-[#57614C] mb-1"
                   >
                     A note or song request
                   </label>
@@ -575,7 +603,7 @@ export default function GiftRsvpSection() {
                       setForm((p) => ({ ...p, note: e.target.value }))
                     }
                     placeholder="Write a note for the couple…"
-                    className="w-full border border-[#9A8253]/35 bg-[#FAF7F2] px-3.5 py-2.5 text-[15px] text-[#4A5240] outline-none"
+                    className="w-full border border-[#806839]/35 bg-[#FAF7F2] px-3.5 py-2.5 text-[15px] text-[#373E2E] outline-none"
                   />
                 </div>
 
@@ -592,7 +620,7 @@ export default function GiftRsvpSection() {
                   <button
                     type="button"
                     onClick={() => setEnvelopeOpen(false)}
-                    className="font-marcellus text-[9px] uppercase tracking-[0.2em] text-[#8A7346] cursor-pointer"
+                    className="font-marcellus text-[9px] uppercase tracking-[0.2em] text-[#6D562C] cursor-pointer"
                   >
                     Seal envelope
                   </button>
@@ -606,7 +634,11 @@ export default function GiftRsvpSection() {
               src={weddingConfig.artwork.rsvpBottom}
               alt=""
               aria-hidden="true"
-              className="w-full h-auto block select-none pointer-events-none"
+              width={1080}
+              height={895}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto block select-none pointer-events-none nv-art-tone"
             />
           </>
         )}

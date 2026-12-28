@@ -46,7 +46,7 @@ export const weddingConfig = {
   },
 
   venue: {
-    name: "Regal Garden & Regal Gardenia",
+    name: "Regal Gardenia",
     subtitle: "Lokhra Road · Guwahati, Assam",
     city: "Guwahati",
     country: "India",
@@ -55,7 +55,7 @@ export const weddingConfig = {
     googleMapsUrl:
       "https://maps.google.com/?q=Regal+Gardenia+Lokhra+Road+Guwahati+Assam",
     description:
-      "Our Biya and Reception will be celebrated at Regal Garden and Regal Gardenia along Lokhra Road, opposite Hansha Bahini in Guwahati, surrounded by the warmth and blessings of our loved ones.",
+      "Our Biya and Reception will be celebrated at Regal Gardenia along Lokhra Road, opposite Hansha Bahini in Guwahati, surrounded by the warmth and blessings of our loved ones.",
     arrivalTip:
       "Kindly arrive early to be seated comfortably for the auspicious Biya ceremony beginning at 11:00 AM.",
   },
@@ -77,9 +77,10 @@ export const weddingConfig = {
     },
     {
       label: "BIYA (WEDDING) · 12\u00A0FEB\u00A02027 · 11:00\u00A0AM",
-      name: "Regal Garden",
-      address: "Guwahati, Assam",
-      mapsUrl: "https://maps.google.com/?q=Regal+Garden+Guwahati+Assam",
+      name: "Regal Gardenia",
+      address: "Lokhra Road, Opposite Hansha Bahini, Lokhra, Guwahati, Assam",
+      mapsUrl:
+        "https://maps.google.com/?q=Regal+Gardenia+Lokhra+Road+Guwahati+Assam",
     },
     {
       label: "RECEPTION · 12\u00A0FEB\u00A02027 · 3:00\u00A0PM",
@@ -97,68 +98,36 @@ export const weddingConfig = {
   },
 
   artwork: {
-    doorsCover:
-      "https://template-nouveau.thedigitalyes.com/assets/nouveau-puertas-cerradas-DUvEMoxG.webp",
-    heroArch:
-      "https://template-nouveau.thedigitalyes.com/assets/nouveau-portada-abierta-iYj5lXpB.webp",
-    divider:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-divider-Cd_DIgGT.webp",
-    dividerCartouche:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-divider-cartouche-Bva2zqQa.webp",
-    countdownBg:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-countdown-DM2MxWL8.webp",
-    countdownRing:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-countdown-ring-5yqXkti-.webp",
-    scratchFrame:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-scratch-YWlxIHfA.webp",
-    scratchPhoto:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-scratch-photo-BATQA7KK.webp",
-    storyTop:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-story-top-mql0xPQQ.webp",
-    storyTile:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-story-tile-CfuKNVbk.webp",
-    storyBottom:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-story-bottom-AZu7402D.webp",
-    locationTop:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-location-top-BYDFhaXN.webp",
-    locationBottom:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-location-bottom-CsdV-nLh.webp",
-    weekendTop:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-weekend-top-BUCUtP6L.webp",
-    weekendTile:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-weekend-tile-BnWwvf3f.webp",
-    weekendBottom:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-weekend-bottom-B_OwxJXJ.webp",
-    dresscode:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-dresscode-C148uiK7.webp",
-    stayTop:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-stay-top-MNWdHtGl.webp",
-    stayTile:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-stay-tile-A42rVkY_.webp",
-    stayBottom:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-stay-bottom-854fYb13.webp",
-    travelTop:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-travel-top-Dt8dqhDc.webp",
-    travelTile:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-travel-tile-DZBatZ4r.webp",
-    travelBottom:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-travel-bottom-BT44C7uG.webp",
-    faqTop:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-faq-top-CUNqoJO4.webp",
-    faqBottom:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-faq-bottom-CsFPnqbm.webp",
-    gifts:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-gifts-D_w9eZ2D.webp",
-    rsvpEnvelopeClosed:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-rsvp-envelope-closed-gZB6JrkB.webp",
-    rsvpEnvelopeOpen:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-rsvp-envelope-open-BrevwYKT.webp",
-    rsvpTop:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-rsvp-top-BRJY0tgo.webp",
-    rsvpBottom:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-rsvp-bottom-CmDT26eB.webp",
-    footer:
-      "https://template-nouveau.thedigitalyes.com/assets/nv-footer-Du7EnKBo.webp",
+    doorsCover: "/assets/images/invitation-doors.webp",
+    heroArch: "/assets/images/invitation-cover.webp",
+    divider: "/assets/images/lily-divider.webp",
+    dividerCartouche: "/assets/images/cartouche-divider.webp",
+    countdownBg: "/assets/images/countdown-bg.webp",
+    countdownRing: "/assets/images/countdown-wreath.webp",
+    scratchFrame: "/assets/images/scratch-frame.webp",
+    scratchPhoto: "/assets/images/scratch-couple.webp",
+    storyTop: "/assets/images/family-top.webp",
+    storyTile: "/assets/images/family-tile.webp",
+    storyBottom: "/assets/images/family-bottom.webp",
+    locationTop: "/assets/images/location-top.webp",
+    locationBottom: "/assets/images/location-bottom.webp",
+    weekendTop: "/assets/images/schedule-top.webp",
+    weekendTile: "/assets/images/schedule-tile.webp",
+    weekendBottom: "/assets/images/schedule-bottom.webp",
+    stayTop: "/assets/images/venues-top.webp",
+    stayTile: "/assets/images/venues-tile.webp",
+    stayBottom: "/assets/images/venues-bottom.webp",
+    travelTop: "/assets/images/travel-top.webp",
+    travelTile: "/assets/images/travel-tile.webp",
+    travelBottom: "/assets/images/travel-bottom.webp",
+    faqTop: "/assets/images/faq-top.webp",
+    faqBottom: "/assets/images/faq-bottom.webp",
+    gifts: "/assets/images/gifts-envelope.webp",
+    rsvpEnvelopeClosed: "/assets/images/rsvp-envelope-closed.webp",
+    rsvpEnvelopeOpen: "/assets/images/rsvp-envelope-open.webp",
+    rsvpTop: "/assets/images/rsvp-top.webp",
+    rsvpBottom: "/assets/images/rsvp-bottom.webp",
+    footer: "/assets/images/closing-medallion.webp",
   },
 
   story: {
@@ -171,7 +140,7 @@ export const weddingConfig = {
     milestones: [
       { year: "FEB 10", label: "Mehendi & Sangeet", place: "The Hotel Kalyaniz" },
       { year: "FEB 11", label: "Juron", place: "Residency Tourist Resort" },
-      { year: "FEB 12", label: "Biya", place: "Regal Garden" },
+      { year: "FEB 12", label: "Biya", place: "Regal Gardenia" },
       { year: "FEB 12", label: "Reception", place: "Regal Gardenia" },
     ],
   },
@@ -181,7 +150,7 @@ export const weddingConfig = {
     title: "Biya & Reception",
     date: "Friday, February 12, 2027",
     time: "11:00 AM",
-    location: "Regal Garden & Regal Gardenia",
+    location: "Regal Gardenia",
     venueLine: "Lokhra Road, Guwahati, Assam",
     note: "Please join us with your family to bless the couple during the Biya and stay for the Reception celebration.",
   },
@@ -218,11 +187,11 @@ export const weddingConfig = {
       day: "FRIDAY · FEBRUARY 12, 2027",
       event: "Biya & Reception",
       time: "11:00 AM & 3:00 PM ONWARDS",
-      place: "Regal Garden & Regal Gardenia, Lokhra Rd, Guwahati",
+      place: "Regal Gardenia, Lokhra Rd, Guwahati",
       description:
         "Join us as Neelav and Madhusmita tie the knot in the sacred Biya ceremony, followed by a joyous Reception feast.",
       timeline: [
-        { time: "11:00 AM", title: "Biya (Wedding)", detail: "Regal Garden" },
+        { time: "11:00 AM", title: "Biya (Wedding)", detail: "Regal Gardenia" },
         { time: "3:00 PM", title: "Reception", detail: "Regal Gardenia" },
       ],
     },
@@ -272,7 +241,7 @@ export const weddingConfig = {
         note: "GS Road, Behind SBI, Dispur, Sarumontoria, Guwahati, Assam 781036.",
       },
       {
-        name: "Regal Garden & Regal Gardenia",
+        name: "Regal Gardenia",
         distance: "Feb 12 · Biya & Reception",
         note: "Lokhra Rd, Opposite Hansha Bahini, Lokhra, Guwahati, Assam.",
       },
@@ -321,7 +290,7 @@ export const weddingConfig = {
     },
     {
       q: "Where are the Biya and Reception venues?",
-      a: "The Biya (Wedding) is at Regal Garden at 11:00 AM, followed by the Reception at Regal Gardenia, Lokhra Rd, opposite Hansha Bahini, Lokhra, Guwahati, Assam at 3:00 PM.",
+      a: "The Biya (Wedding) is at Regal Gardenia at 11:00 AM, followed by the Reception at 3:00 PM at Regal Gardenia, Lokhra Rd, opposite Hansha Bahini, Lokhra, Guwahati, Assam.",
     },
     {
       q: "Whom can we contact for directions or assistance?",
@@ -385,7 +354,7 @@ export function getGoogleCalendarUrl() {
     "Neelav Ranjan Sarmah & Madhusmita Neog — Biya & Reception"
   );
   const details = encodeURIComponent(
-    "Wedding ceremony (Biya) at 11:00 AM at Regal Garden, followed by Reception at 3:00 PM at Regal Gardenia, Lokhra Rd, Guwahati, Assam."
+    "Wedding ceremony (Biya) at 11:00 AM, followed by Reception at 3:00 PM at Regal Gardenia, Lokhra Rd, Guwahati, Assam."
   );
   const location = encodeURIComponent(weddingConfig.venue.address);
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${start}/${end}&details=${details}&location=${location}`;
@@ -400,7 +369,7 @@ export function downloadWeddingIcs() {
     "DTSTART:20270212T053000Z",
     "DTEND:20270212T163000Z",
     "SUMMARY:Neelav & Madhusmita — Biya & Reception",
-    "DESCRIPTION:Biya ceremony at 11:00 AM (Regal Garden) followed by Reception at 3:00 PM (Regal Gardenia), Lokhra Rd, Guwahati, Assam.",
+    "DESCRIPTION:Biya ceremony at 11:00 AM followed by Reception at 3:00 PM at Regal Gardenia, Lokhra Rd, Guwahati, Assam.",
     `LOCATION:${weddingConfig.venue.address}`,
     "END:VEVENT",
     "END:VCALENDAR",

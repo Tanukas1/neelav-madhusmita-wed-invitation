@@ -54,14 +54,18 @@ export default function CountdownSection({
   return (
     <section
       id="countdown"
-      className="relative w-full bg-[#8A9177] text-center overflow-hidden leading-none"
+      className="relative w-full bg-[#777F64] text-center overflow-hidden leading-none"
     >
       {/* Top floral lily border divider overlapping slightly over hero bottom edge like the live reference */}
       <img
         src={weddingConfig.artwork.divider}
         alt=""
         aria-hidden="true"
-        className="relative z-20 -mt-[4.5cqw] w-full h-auto block select-none pointer-events-none"
+        width={1080}
+        height={169}
+        loading="eager"
+        decoding="async"
+        className="relative z-20 -mt-[4.5cqw] w-full h-auto block select-none pointer-events-none nv-art-tone"
       />
 
       {/* Embossed sage background plate with corner flourishes + rotating medallion */}
@@ -70,7 +74,11 @@ export default function CountdownSection({
           src={weddingConfig.artwork.countdownBg}
           alt=""
           aria-hidden="true"
-          className="w-full h-auto block select-none pointer-events-none"
+          width={1080}
+          height={1080}
+          loading="eager"
+          decoding="async"
+          className="w-full h-auto block select-none pointer-events-none nv-art-tone"
         />
 
         {/* Rotating Circular Lily Wreath Medallion — hugs tightly around the floral ring with NO thick empty donut */}
@@ -79,36 +87,40 @@ export default function CountdownSection({
             {/* Solid warm ivory backing disc sized tightly to the rotating wreath outer rim */}
             <div
               aria-hidden="true"
-              className="absolute inset-[10.8%] rounded-full bg-[#F2EEE5] border border-[#9A8253]/50 nv-paper-shadow"
+              className="absolute inset-[10.8%] rounded-full bg-[#E8E1D2] border border-[#806839]/65 nv-paper-shadow"
             />
 
             {/* Only the floral wreath rotates smoothly 360°; backing & digits stay still */}
             <motion.img
               src={weddingConfig.artwork.countdownRing}
               alt="Rotating Art Nouveau floral lily wreath"
+              width={1080}
+              height={1080}
+              loading="eager"
+              decoding="async"
               animate={{ rotate: 360 }}
               transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
-              className="relative z-10 w-full h-full object-contain rounded-full select-none pointer-events-none"
+              className="relative z-10 w-full h-full object-contain rounded-full select-none pointer-events-none nv-art-tone will-change-transform"
             />
 
             {/* Crisp stationary inner antique-gold circular ring framing the countdown digits */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-[23.6%] z-15 rounded-full border border-[#8A7346]/70"
+              className="pointer-events-none absolute inset-[23.6%] z-15 rounded-full border border-[#6D562C]/80"
               style={{
-                backgroundColor: "#F2EEE5",
+                backgroundColor: "#E8E1D2",
                 backgroundImage:
-                  "radial-gradient(rgba(138, 115, 70, 0.045) 0.7px, transparent 0)",
+                  "radial-gradient(rgba(109, 86, 44, 0.06) 0.7px, transparent 0)",
                 backgroundSize: "10px 10px",
               }}
             />
 
             {/* Upright Countdown Digits sized cleanly inside the inner gold ring */}
             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-[25%] pointer-events-none">
-              <p className="font-marcellus text-[max(7px,1.85cqw)] uppercase tracking-[0.22em] text-[#8A7346] mb-[1cqw]">
+              <p className="font-marcellus text-[max(7px,1.85cqw)] uppercase tracking-[0.22em] text-[#6D562C] mb-[1cqw]">
                 {t.countdown.eyebrow}
               </p>
-              <h2 className="font-cormorant font-light text-[clamp(24px,7.2cqw,40px)] leading-none text-[#4A5240] mb-[3cqw]">
+              <h2 className="font-cormorant font-light text-[clamp(24px,7.2cqw,40px)] leading-none text-[#373E2E] mb-[3cqw]">
                 {t.countdown.title}
               </h2>
 
@@ -120,17 +132,17 @@ export default function CountdownSection({
                       initial={{ opacity: 0.55, y: 2 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.25 }}
-                      className="block font-cormorant font-light text-[clamp(18px,5.2cqw,30px)] leading-none text-[#4A5240] tabular-nums"
+                      className="block font-cormorant font-light text-[clamp(18px,5.2cqw,30px)] leading-none text-[#373E2E] tabular-nums"
                     >
                       {u.value}
                     </motion.span>
-                    <span className="block font-marcellus text-[max(5.5px,1.35cqw)] uppercase tracking-[0.08em] text-[#6E7862] mt-[1cqw]">
+                    <span className="block font-marcellus text-[max(5.5px,1.35cqw)] uppercase tracking-[0.08em] text-[#57614C] mt-[1cqw]">
                       {u.label}
                     </span>
                   </div>
                 ))}
               </div>
-              <p className="font-cormorant italic text-[max(8.5px,2cqw)] text-[#6E7862] mt-[2cqw] whitespace-nowrap">
+              <p className="font-cormorant italic text-[max(8.5px,2cqw)] text-[#57614C] mt-[2cqw] whitespace-nowrap">
                 12 Feb 2027 · 11:00 AM IST
               </p>
             </div>

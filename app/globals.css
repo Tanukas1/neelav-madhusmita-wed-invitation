@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --nv-sage: #8a9177;
-  --nv-sage-dark: #6e7862;
-  --nv-sage-deep: #565f4a;
+  --nv-sage: #777f64;
+  --nv-sage-dark: #57614c;
+  --nv-sage-deep: #444c3a;
   --nv-ivory: #f4efe6;
-  --nv-ivory-warm: #efe8da;
-  --nv-ink: #4a5240;
-  --nv-rose: #dec5ba;
-  --nv-gold: #9a8253;
-  --nv-gold-text: #8a7346;
-  --nv-blue: #9db6c3;
+  --nv-ivory-warm: #e8dfc9;
+  --nv-ink: #373e2e;
+  --nv-rose: #d1b1a2;
+  --nv-gold: #806839;
+  --nv-gold-text: #6d562c;
+  --nv-blue: #829fae;
 }
 
 @theme inline {
@@ -32,7 +32,7 @@
 
 html,
 body {
-  background-color: #6b7359;
+  background-color: #575f46;
   color: var(--nv-ink);
   font-family: var(--font-cormorant), Georgia, serif;
   font-variant-numeric: lining-nums;
@@ -81,13 +81,13 @@ body {
   justify-content: center;
   border-radius: 999px;
   padding: 4px;
-  background-color: #6e7862;
-  box-shadow: 0 6px 18px -10px rgba(48, 56, 38, 0.55);
+  background-color: #57614c;
+  box-shadow: 0 6px 18px -10px rgba(34, 40, 26, 0.65);
   transition: transform 0.2s ease, background-color 0.2s ease;
   cursor: pointer;
 }
 .nv-btn-sage:hover {
-  background-color: #5c6551;
+  background-color: #49523f;
   transform: translateY(-1px);
 }
 .nv-btn-sage-inner {
@@ -96,7 +96,7 @@ body {
   justify-content: center;
   gap: 6px;
   border-radius: 999px;
-  border: 1px solid rgba(244, 239, 230, 0.65);
+  border: 1px solid rgba(244, 239, 230, 0.72);
   padding: 9px 22px;
   font-family: var(--font-marcellus), Georgia, serif;
   font-size: max(9.5px, 2.35cqw);
@@ -114,7 +114,7 @@ body {
   border-radius: 999px;
   padding: 4px;
   background-color: #f4efe6;
-  box-shadow: 0 8px 20px -12px rgba(42, 48, 34, 0.45);
+  box-shadow: 0 8px 20px -12px rgba(30, 36, 24, 0.55);
   transition: transform 0.2s ease, background-color 0.2s ease;
   cursor: pointer;
 }
@@ -128,111 +128,122 @@ body {
   justify-content: center;
   gap: 6px;
   border-radius: 999px;
-  border: 1px solid rgba(154, 130, 83, 0.55);
+  border: 1px solid rgba(128, 104, 57, 0.7);
   padding: 9px 22px;
   font-family: var(--font-marcellus), Georgia, serif;
   font-size: max(9.5px, 2.35cqw);
   letter-spacing: 0.2em;
   padding-left: calc(22px + 0.2em);
   text-transform: uppercase;
-  color: #4a5240;
+  color: #373e2e;
   line-height: 1;
+}
+
+/* Subtle richer tonal depth for Art Nouveau artwork plates (keeps exact images intact) */
+.nv-art-tone {
+  filter: brightness(0.93) contrast(1.07) saturate(1.14);
 }
 
 /* Soft embossed paper drop shadow matching the reference fan & medallion */
 .nv-paper-shadow {
-  filter: drop-shadow(0 12px 22px rgba(56, 62, 46, 0.28));
+  filter: drop-shadow(0 12px 22px rgba(42, 48, 34, 0.34));
+}
+
+/* Toned paper drop shadow for standalone envelope artwork */
+.nv-paper-shadow-toned {
+  filter: brightness(0.93) contrast(1.07) saturate(1.14)
+    drop-shadow(0 12px 22px rgba(42, 48, 34, 0.34));
 }
 
 /* Location middle panel: outer thin antique-gold + inner thicker olive-sage matching nv-location-top/bottom */
 .nv-location-side-lines {
-  background-color: #efece1;
+  background-color: #e8e1d2;
   background-image:
     linear-gradient(to right,
       transparent 0%,
       transparent 4.62%,
-      #9a8253 4.62%,
-      #9a8253 4.96%,
+      #806839 4.62%,
+      #806839 4.96%,
       transparent 4.96%,
       transparent 6.18%,
-      #717d63 6.18%,
-      #717d63 6.72%,
+      #5a664d 6.18%,
+      #5a664d 6.72%,
       transparent 6.72%,
       transparent 93.28%,
-      #717d63 93.28%,
-      #717d63 93.82%,
+      #5a664d 93.28%,
+      #5a664d 93.82%,
       transparent 93.82%,
       transparent 95.04%,
-      #9a8253 95.04%,
-      #9a8253 95.38%,
+      #806839 95.04%,
+      #806839 95.38%,
       transparent 95.38%
     ),
-    radial-gradient(rgba(138, 115, 70, 0.045) 0.7px, transparent 0);
+    radial-gradient(rgba(109, 86, 44, 0.06) 0.7px, transparent 0);
   background-size: 100% 100%, 10px 10px;
 }
 
 /* RSVP open form middle panel: outer thicker olive-sage + inner thin antique-gold matching nv-rsvp-top/bottom */
 .nv-cream-side-lines {
-  background-color: #efece1;
+  background-color: #e8e1d2;
   background-image:
     linear-gradient(to right,
       transparent 0%,
       transparent 6.4%,
-      #717d63 6.4%,
-      #717d63 6.92%,
+      #5a664d 6.4%,
+      #5a664d 6.92%,
       transparent 6.92%,
       transparent 8%,
-      #9a8253 8%,
-      #9a8253 8.32%,
+      #806839 8%,
+      #806839 8.32%,
       transparent 8.32%,
       transparent 91.68%,
-      #9a8253 91.68%,
-      #9a8253 92%,
+      #806839 91.68%,
+      #806839 92%,
       transparent 92%,
       transparent 93.08%,
-      #717d63 93.08%,
-      #717d63 93.6%,
+      #5a664d 93.08%,
+      #5a664d 93.6%,
       transparent 93.6%
     ),
-    radial-gradient(rgba(138, 115, 70, 0.045) 0.7px, transparent 0);
+    radial-gradient(rgba(109, 86, 44, 0.06) 0.7px, transparent 0);
   background-size: 100% 100%, 10px 10px;
 }
 
 /* Dusty-blush FAQ outer border aligned EXACTLY to nv-faq-top/bottom */
 .nv-faq-side-lines {
-  background-color: #f0ede4;
+  background-color: #e9e2d4;
   background-image:
     linear-gradient(to right,
       transparent 0%,
       transparent 4.9%,
-      #9a8253 4.9%,
-      #9a8253 5.2%,
-      #dfc7bb 5.2%,
-      #dfc7bb 7.15%,
-      #9a8253 7.15%,
-      #9a8253 7.45%,
+      #806839 4.9%,
+      #806839 5.2%,
+      #cfaf9f 5.2%,
+      #cfaf9f 7.15%,
+      #806839 7.15%,
+      #806839 7.45%,
       transparent 7.45%,
       transparent 92.55%,
-      #9a8253 92.55%,
-      #9a8253 92.85%,
-      #dfc7bb 92.85%,
-      #dfc7bb 94.8%,
-      #9a8253 94.8%,
-      #9a8253 95.1%,
+      #806839 92.55%,
+      #806839 92.85%,
+      #cfaf9f 92.85%,
+      #cfaf9f 94.8%,
+      #806839 94.8%,
+      #806839 95.1%,
       transparent 95.1%
     ),
-    radial-gradient(rgba(138, 115, 70, 0.04) 0.7px, transparent 0);
+    radial-gradient(rgba(109, 86, 44, 0.055) 0.7px, transparent 0);
   background-size: 100% 100%, 10px 10px;
 }
 
 /* Subtle embossed sage wallpaper background for desktop surrounding flanks */
 .nv-desktop-surround {
-  background-color: #6b7359;
+  background-color: #575f46;
   background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(152, 160, 132, 0.35) 0%, transparent 55%),
-    radial-gradient(ellipse at 12% 50%, rgba(62, 68, 48, 0.35) 0%, transparent 50%),
-    radial-gradient(ellipse at 88% 50%, rgba(62, 68, 48, 0.35) 0%, transparent 50%),
-    radial-gradient(rgba(244, 239, 230, 0.08) 1px, transparent 0);
+    radial-gradient(ellipse at 50% 0%, rgba(128, 138, 108, 0.34) 0%, transparent 55%),
+    radial-gradient(ellipse at 12% 50%, rgba(44, 50, 34, 0.42) 0%, transparent 50%),
+    radial-gradient(ellipse at 88% 50%, rgba(44, 50, 34, 0.42) 0%, transparent 50%),
+    radial-gradient(rgba(244, 239, 230, 0.09) 1px, transparent 0);
   background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
 }
 

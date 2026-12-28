@@ -75,8 +75,8 @@ export default function WeddingInvitationApp() {
         )}
 
         {/* Fixed Desktop Flanking Botanical Ornaments & Vertical Editorial Labels */}
-        <div className="hidden lg:flex fixed inset-y-8 left-8 xl:left-12 flex-col justify-between items-center pointer-events-none z-10 text-[#F4EFE6]/55">
-          <CornerFlourish position="tl" className="!text-[#C8AE89]/55" />
+        <div className="hidden lg:flex fixed inset-y-8 left-8 xl:left-12 flex-col justify-between items-center pointer-events-none z-10 text-[#F4EFE6]/72">
+          <CornerFlourish position="tl" className="!text-[#C8AE89]/75" />
           <span
             className="font-marcellus text-[10px] uppercase tracking-[0.34em]"
             style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
@@ -84,18 +84,18 @@ export default function WeddingInvitationApp() {
             {weddingConfig.couple.groom.fullName} &amp;{" "}
             {weddingConfig.couple.bride.fullName}
           </span>
-          <CornerFlourish position="bl" className="!text-[#C8AE89]/55" />
+          <CornerFlourish position="bl" className="!text-[#C8AE89]/75" />
         </div>
 
-        <div className="hidden lg:flex fixed inset-y-8 right-8 xl:right-12 flex-col justify-between items-center pointer-events-none z-10 text-[#F4EFE6]/55">
-          <CornerFlourish position="tr" className="!text-[#C8AE89]/55" />
+        <div className="hidden lg:flex fixed inset-y-8 right-8 xl:right-12 flex-col justify-between items-center pointer-events-none z-10 text-[#F4EFE6]/72">
+          <CornerFlourish position="tr" className="!text-[#C8AE89]/75" />
           <span
             className="font-marcellus text-[10px] uppercase tracking-[0.34em]"
             style={{ writingMode: "vertical-rl" }}
           >
             {weddingConfig.wedding.displayDate} · {weddingConfig.venue.city}
           </span>
-          <CornerFlourish position="br" className="!text-[#C8AE89]/55" />
+          <CornerFlourish position="br" className="!text-[#C8AE89]/75" />
         </div>
 
         {/* 01. CLOSED INVITATION COVER + 3D OPENING DOORS */}
@@ -114,7 +114,7 @@ export default function WeddingInvitationApp() {
             <button
               type="button"
               onClick={handleReplayDoors}
-              className="inline-flex items-center rounded-full bg-[#F4EFE6]/88 backdrop-blur-sm border border-[#9A8253]/35 px-3.5 py-1.5 font-marcellus text-[9px] uppercase tracking-[0.16em] text-[#4A5240] hover:bg-[#6E7862] hover:text-[#F4EFE6] transition-colors shadow-sm cursor-pointer"
+              className="inline-flex items-center rounded-full bg-[#F4EFE6]/92 backdrop-blur-sm border border-[#806839]/55 px-3.5 py-1.5 font-marcellus text-[9px] uppercase tracking-[0.16em] text-[#373E2E] hover:bg-[#57614C] hover:text-[#F4EFE6] transition-colors shadow-sm cursor-pointer"
             >
               {t.envelope}
             </button>
@@ -128,7 +128,7 @@ export default function WeddingInvitationApp() {
             onClick={handleToggleMusic}
             aria-label={isPlaying ? "Mute music" : "Play music"}
             title={isPlaying ? "Pause music" : "Play music"}
-            className="fixed bottom-4 right-4 md:bottom-8 md:right-24 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#9DB6C3] text-[#334048] shadow-[0_8px_22px_-6px_rgba(32,42,48,0.48)] hover:scale-105 transition-transform cursor-pointer"
+            className="fixed bottom-4 right-4 md:bottom-8 md:right-24 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#829FAE] text-[#223038] shadow-[0_8px_22px_-6px_rgba(24,34,40,0.55)] hover:scale-105 transition-transform cursor-pointer"
           >
             {isPlaying ? (
               <Volume2 className="h-5 w-5" />

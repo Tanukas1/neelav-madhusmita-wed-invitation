@@ -9,13 +9,17 @@ export default function ClosingFooter({
   onReplayDoors: () => void;
 }) {
   return (
-    <footer className="relative w-full bg-[#8A9177] leading-none overflow-hidden">
+    <footer className="relative w-full bg-[#777F64] leading-none overflow-hidden">
       <div className="relative w-full">
         <img
           src={weddingConfig.artwork.footer}
           alt=""
           aria-hidden="true"
-          className="w-full h-auto block select-none pointer-events-none"
+          width={1080}
+          height={1620}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-auto block select-none pointer-events-none nv-art-tone"
         />
 
         {/* Text positioned DIRECTLY inside nv-footer's existing baked-in circular cream medallion (ZERO double circle!) */}
@@ -27,27 +31,27 @@ export default function ClosingFooter({
           </p>
         </div>
 
-        <div className="absolute top-[33%] bottom-[29%] inset-x-[27%] flex flex-col items-center justify-center text-center text-[#4A5240] pointer-events-none">
-          <span className="font-cormorant italic text-[max(10px,2.7cqw)] text-[#6E7862] mb-[1cqw]">
+        <div className="absolute top-[33%] bottom-[29%] inset-x-[27%] flex flex-col items-center justify-center text-center text-[#373E2E] pointer-events-none">
+          <span className="font-cormorant italic text-[max(10px,2.7cqw)] text-[#57614C] mb-[1cqw]">
             With love,
           </span>
           <span className="font-cormorant font-light text-[clamp(22px,6.8cqw,38px)] leading-[1.02]">
             {weddingConfig.couple.groom.firstName}
           </span>
-          <span className="font-cormorant italic text-[max(12px,3.2cqw)] text-[#9A8253] my-[0.5cqw]">
+          <span className="font-cormorant italic text-[max(12px,3.2cqw)] text-[#806839] my-[0.5cqw]">
             &amp;
           </span>
           <span className="font-cormorant font-light text-[clamp(22px,6.8cqw,38px)] leading-[1.02]">
             {weddingConfig.couple.bride.firstName}
           </span>
-          <span className="font-marcellus text-[max(7.5px,2cqw)] uppercase tracking-[0.22em] text-[#6E7862] mt-[2cqw]">
+          <span className="font-marcellus text-[max(7.5px,2cqw)] uppercase tracking-[0.22em] text-[#57614C] mt-[2cqw]">
             {weddingConfig.wedding.displayDate.toUpperCase()}
           </span>
         </div>
       </div>
 
       {/* Subtle Replay Control & Design Credit below the curved lily wreath */}
-      <div className="bg-[#8A9177] py-[4cqw] text-center space-y-[2.2cqw]">
+      <div className="bg-[#777F64] py-[4cqw] text-center space-y-[2.2cqw]">
         <button
           type="button"
           onClick={onReplayDoors}

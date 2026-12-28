@@ -47,11 +47,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${cormorantSC.variable} ${marcellus.variable} ${libreCaslon.variable} scroll-smooth antialiased`}
+      className={`${cormorant.variable} ${cormorantSC.variable} ${marcellus.variable} ${libreCaslon.variable} overflow-x-clip antialiased`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-screen nv-desktop-surround text-[#4A5240] overflow-x-clip selection:bg-[#8A9177]/30 selection:text-[#4A5240]"
+        className="min-h-screen nv-desktop-surround text-[#373E2E] overflow-x-clip selection:bg-[#777F64]/35 selection:text-[#373E2E]"
       >
         {children}
       </body>

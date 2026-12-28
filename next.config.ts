@@ -8,16 +8,28 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     unoptimized: true,
-    remotePatterns: [
+  },
+  async headers() {
+    return [
       {
-        protocol: "https",
-        hostname: "www.thedigitalyes.com",
+        source: "/assets/images/:file([^/]+\\.webp)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
+          },
+        ],
       },
       {
-        protocol: "https",
-        hostname: "template-nouveau.thedigitalyes.com",
+        source: "/assets/images/location/botanical-arch.svg",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
       },
-    ],
+    ];
   },
   turbopack: {
     rules: {

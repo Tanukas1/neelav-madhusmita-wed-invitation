@@ -76,44 +76,51 @@ export default function OpeningDoors({
               }}
             >
               {/* Clipped artwork half */}
-              <div className="absolute inset-0 overflow-hidden bg-[#EFECE4]">
-                <img
-                  src={weddingConfig.artwork.doorsCover}
-                  alt=""
-                  aria-hidden="true"
-                  className="absolute top-0 left-0 w-[200%] max-w-none h-full object-cover pointer-events-none select-none"
-                />
-                {/* Seamless feathered parchment mask covering original baked monogram */}
-                <div
-                  aria-hidden="true"
-                  className="absolute top-[28%] right-0 w-[56%] h-[11%] pointer-events-none"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 96% 80% at 100% 50%, #EFECE4 62%, rgba(239,236,228,0.6) 80%, transparent 100%)",
-                  }}
-                />
-                {/* Seamless mask covering original wax seal edge */}
-                <div
-                  aria-hidden="true"
-                  className="absolute top-[39.5%] right-0 w-[44%] h-[20%] pointer-events-none"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 95% 78% at 100% 50%, #EFECE4 62%, rgba(239,236,228,0.6) 80%, transparent 100%)",
-                  }}
-                />
+              <div className="absolute inset-0 overflow-hidden bg-[#E8E1D2]">
+                <div className="absolute inset-0 nv-art-tone">
+                  <img
+                    src={weddingConfig.artwork.doorsCover}
+                    alt=""
+                    aria-hidden="true"
+                    width={1260}
+                    height={2240}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
+                    className="absolute top-0 left-0 w-[200%] max-w-none h-full object-cover pointer-events-none select-none"
+                  />
+                  {/* Seamless feathered parchment mask covering original baked monogram */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-[28%] right-0 w-[56%] h-[11%] pointer-events-none"
+                    style={{
+                      background:
+                        "radial-gradient(ellipse 96% 80% at 100% 50%, #EFECE4 62%, rgba(239,236,228,0.6) 80%, transparent 100%)",
+                    }}
+                  />
+                  {/* Seamless mask covering original wax seal edge */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-[39.5%] right-0 w-[44%] h-[20%] pointer-events-none"
+                    style={{
+                      background:
+                        "radial-gradient(ellipse 95% 78% at 100% 50%, #EFECE4 62%, rgba(239,236,228,0.6) 80%, transparent 100%)",
+                    }}
+                  />
+                </div>
                 {/* Full-span E & M centered across closed door seam (clipped by left door) */}
                 <div
                   aria-hidden="true"
                   className="absolute top-[29.2%] left-0 w-[200%] flex justify-center pointer-events-none"
                 >
-                  <span className="font-cormorant italic font-light text-[38px] sm:text-[46px] leading-none tracking-[0.14em] text-[#9A8253]">
+                  <span className="font-cormorant italic font-light text-[38px] sm:text-[46px] leading-none tracking-[0.14em] text-[#806839]">
                     {weddingConfig.couple.displayMonogram}
                   </span>
                 </div>
                 {/* Delicate antique gold center door seam */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-y-0 right-0 w-[1.5px] bg-gradient-to-b from-[#9A8253]/25 via-[#9A8253]/65 to-[#9A8253]/25"
+                  className="absolute inset-y-0 right-0 w-[1.5px] bg-gradient-to-b from-[#806839]/35 via-[#806839]/78 to-[#806839]/35"
                 />
                 {/* Subtle shading as the door swings outward */}
                 <motion.div
@@ -175,7 +182,7 @@ export default function OpeningDoors({
 
             {/* RIGHT DOOR PANEL */}
             <motion.div
-              className="door-panel-right absolute inset-y-0 right-0 w-1/2 z-20 overflow-hidden bg-[#EFECE4]"
+              className="door-panel-right absolute inset-y-0 right-0 w-1/2 z-20 overflow-hidden bg-[#E8E1D2]"
               initial={{ rotateY: 0 }}
               animate={
                 phase === "swinging"
@@ -189,40 +196,46 @@ export default function OpeningDoors({
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              <img
-                src={weddingConfig.artwork.doorsCover}
-                alt=""
-                aria-hidden="true"
-                className="absolute top-0 right-0 w-[200%] max-w-none h-full object-cover pointer-events-none select-none"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute top-[28%] left-0 w-[56%] h-[11%] pointer-events-none"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 96% 80% at 0% 50%, #EFECE4 62%, rgba(239,236,228,0.6) 80%, transparent 100%)",
-                }}
-              />
-              <div
-                aria-hidden="true"
-                className="absolute top-[39.5%] left-0 w-[44%] h-[20%] pointer-events-none"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 95% 78% at 0% 50%, #EFECE4 62%, rgba(239,236,228,0.6) 80%, transparent 100%)",
-                }}
-              />
+              <div className="absolute inset-0 nv-art-tone">
+                <img
+                  src={weddingConfig.artwork.doorsCover}
+                  alt=""
+                  aria-hidden="true"
+                  width={1260}
+                  height={2240}
+                  loading="eager"
+                  decoding="sync"
+                  className="absolute top-0 right-0 w-[200%] max-w-none h-full object-cover pointer-events-none select-none"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute top-[28%] left-0 w-[56%] h-[11%] pointer-events-none"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 96% 80% at 0% 50%, #EFECE4 62%, rgba(239,236,228,0.6) 80%, transparent 100%)",
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute top-[39.5%] left-0 w-[44%] h-[20%] pointer-events-none"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 95% 78% at 0% 50%, #EFECE4 62%, rgba(239,236,228,0.6) 80%, transparent 100%)",
+                  }}
+                />
+              </div>
               {/* Full-span E & M centered across closed door seam (clipped by right door) */}
               <div
                 aria-hidden="true"
                 className="absolute top-[29.2%] right-0 w-[200%] flex justify-center pointer-events-none"
               >
-                <span className="font-cormorant italic font-light text-[38px] sm:text-[46px] leading-none tracking-[0.14em] text-[#9A8253]">
+                <span className="font-cormorant italic font-light text-[38px] sm:text-[46px] leading-none tracking-[0.14em] text-[#806839]">
                   {weddingConfig.couple.displayMonogram}
                 </span>
               </div>
               <div
                 aria-hidden="true"
-                className="absolute inset-y-0 left-0 w-[1px] bg-gradient-to-b from-[#4A5240]/12 via-[#4A5240]/20 to-[#4A5240]/12"
+                className="absolute inset-y-0 left-0 w-[1px] bg-gradient-to-b from-[#373E2E]/18 via-[#373E2E]/28 to-[#373E2E]/18"
               />
               <motion.div
                 aria-hidden="true"
@@ -252,7 +265,7 @@ export default function OpeningDoors({
                   }}
                   className="absolute bottom-[25%] inset-x-0 flex justify-center pointer-events-none"
                 >
-                  <span className="font-marcellus text-[10px] sm:text-[11px] uppercase tracking-[0.34em] text-[#6E7862]">
+                  <span className="font-marcellus text-[10px] sm:text-[11px] uppercase tracking-[0.34em] text-[#57614C]">
                     {tapLabel}
                   </span>
                 </motion.span>

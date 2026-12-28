@@ -16,9 +16,9 @@ export default function ScratchRevealSection() {
 
     ctx.globalCompositeOperation = "source-over";
     const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    grad.addColorStop(0, "#757F67");
-    grad.addColorStop(0.5, "#7E886F");
-    grad.addColorStop(1, "#707A62");
+    grad.addColorStop(0, "#656F57");
+    grad.addColorStop(0.5, "#6E785F");
+    grad.addColorStop(1, "#606A52");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }, []);
@@ -53,30 +53,38 @@ export default function ScratchRevealSection() {
   };
 
   return (
-    <section className="relative w-full bg-[#8A9177] leading-none text-center">
+    <section className="relative w-full bg-[#777F64] leading-none text-center">
       {/* Full-bleed authentic scratch plate — NO duplicate baked-in countdown circle! */}
       <div className="relative w-full">
         <img
           src={weddingConfig.artwork.scratchFrame}
           alt="A Little Surprise — Scratch to Reveal"
-          className="w-full h-auto block select-none pointer-events-none"
+          width={1080}
+          height={1440}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-auto block select-none pointer-events-none nv-art-tone"
         />
 
         {/* Eyebrow + Title nestled squarely inside top ivory arch */}
         <div className="absolute top-[13%] inset-x-[22%] text-center pointer-events-none">
-          <p className="font-marcellus text-[max(7.5px,2cqw)] uppercase tracking-[0.22em] text-[#8A7346]">
+          <p className="font-marcellus text-[max(7.5px,2cqw)] uppercase tracking-[0.22em] text-[#6D562C]">
             A Little Surprise
           </p>
-          <h2 className="font-cormorant font-light text-[clamp(20px,6.2cqw,32px)] leading-[1.08] text-[#4A5240] mt-[1cqw]">
+          <h2 className="font-cormorant font-light text-[clamp(20px,6.2cqw,32px)] leading-[1.08] text-[#373E2E] mt-[1cqw]">
             Scratch to Reveal
           </h2>
         </div>
 
         {/* Hidden couple photo + real HTML5 scratch canvas fitted cleanly inside the continuous dusty-rose lily arch */}
-        <div className="absolute top-[37.0%] bottom-[24.2%] left-[29.2%] right-[29.2%] rounded-t-[999px] overflow-hidden bg-[#7A846C] shadow-[inset_0_7px_16px_rgba(38,44,30,0.42)]">
+        <div className="absolute top-[37.0%] bottom-[24.2%] left-[29.2%] right-[29.2%] rounded-t-[999px] overflow-hidden bg-[#69735B] shadow-[inset_0_7px_16px_rgba(32,38,24,0.48)]">
           <img
             src={weddingConfig.artwork.scratchPhoto}
             alt={`${weddingConfig.couple.groom.firstName} and ${weddingConfig.couple.bride.firstName}`}
+            width={660}
+            height={880}
+            loading="lazy"
+            decoding="async"
             className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
               revealed ? "scale-[1.03]" : "scale-100"
             }`}
@@ -112,7 +120,7 @@ export default function ScratchRevealSection() {
               onTouchEnd={() => {
                 scratchingRef.current = false;
               }}
-              className="absolute inset-0 w-full h-full cursor-pointer touch-none"
+              className="absolute inset-0 w-full h-full cursor-pointer touch-pan-y"
             />
           )}
           {/* Inner matte recessed paper shadow on top of foil & photo */}
