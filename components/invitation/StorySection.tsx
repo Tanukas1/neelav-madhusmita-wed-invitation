@@ -76,9 +76,11 @@ export default function StorySection() {
             <p className="font-cormorant italic text-[max(12.5px,3.15cqw)] text-[#F4EFE6]/85 mt-1">
               Sister: {weddingConfig.couple.groom.sister}
             </p>
-            <p className="font-marcellus text-[max(9px,2.2cqw)] tracking-[0.16em] text-[#F4EFE6]/90 mt-1.5">
-              Ph: {weddingConfig.couple.groom.phone}
-            </p>
+            {weddingConfig.couple.groom.phone && (
+              <p className="font-marcellus text-[max(9px,2.2cqw)] tracking-[0.16em] text-[#F4EFE6]/90 mt-1.5">
+                Ph: {weddingConfig.couple.groom.phone}
+              </p>
+            )}
           </div>
         </motion.div>
       </div>

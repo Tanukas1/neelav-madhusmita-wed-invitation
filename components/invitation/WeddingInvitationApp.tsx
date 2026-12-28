@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { MotionConfig } from "framer-motion";
-import { Volume2, VolumeX } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { weddingConfig, type InvitationLang } from "@/data/weddingConfig";
 import { CornerFlourish } from "./Ornaments";
 import OpeningDoors from "./OpeningDoors";
@@ -15,14 +15,232 @@ import GalleryMessagesSection from "./GalleryMessagesSection";
 import GiftRsvpSection from "./GiftRsvpSection";
 import ClosingFooter from "./ClosingFooter";
 
+const AUTO_SCROLL_SPEED_PX_PER_SEC = 58;
+const NEXT_RESUME_DELAY_MS = 850;
+
 export default function WeddingInvitationApp() {
   const [doorsOpen, setDoorsOpen] = useState(false);
   const [doorSession, setDoorSession] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [autoSlide, setAutoSlide] = useState(false);
   const lang: InvitationLang = "EN";
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const mainRef = useRef<HTMLElement | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const lastFrameTimeRef = useRef<number | null>(null);
+  const virtualYRef = useRef(0);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isResumingAfterNavRef = useRef(false);
 
   const t = weddingConfig.translations[lang];
+
+  const getSlides = useCallback((): HTMLElement[] => {
+    if (!mainRef.current) return [];
+    return Array.from(
+      mainRef.current.querySelectorAll<HTMLElement>(":scope > section, :scope > footer")
+    );
+  }, []);
+
+  const getCurrentSlideIndex = useCallback(() => {
+    const slides = getSlides();
+    if (!slides.length) return 0;
+    const probeY = window.scrollY + window.innerHeight * 0.25;
+    let best = 0;
+    for (let i = 0; i < slides.length; i++) {
+      const top = slides[i].getBoundingClientRect().top + window.scrollY;
+      if (top <= probeY) best = i;
+      else break;
+    }
+    return best;
+  }, [getSlides]);
+
+  const stopAutoScrollLoop = useCallback(() => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    if (resumeTimerRef.current !== null) {
+      clearTimeout(resumeTimerRef.current);
+      resumeTimerRef.current = null;
+    }
+    lastFrameTimeRef.current = null;
+    isResumingAfterNavRef.current = false;
+  }, []);
+
+  const scrollToSlide = useCallback(
+    (index: number) => {
+      const slides = getSlides();
+      if (!slides.length) return;
+      const clamped = Math.max(0, Math.min(slides.length - 1, index));
+      const top = slides[clamped].getBoundingClientRect().top + window.scrollY;
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      virtualYRef.current = top;
+      window.scrollTo({
+        top,
+        behavior: prefersReduced ? "auto" : "smooth",
+      });
+    },
+    [getSlides]
+  );
+
+  // Continuous, frame-rate-independent auto-scroll with floating-point accumulator
+  // Starts moving IMMEDIATELY when Play is clicked and stops cleanly at the footer bottom
+  useEffect(() => {
+    if (!doorsOpen || !autoSlide) {
+      stopAutoScrollLoop();
+      return;
+    }
+
+    const startLoop = () => {
+      virtualYRef.current = window.scrollY;
+      lastFrameTimeRef.current = null;
+
+      const tick = (now: number) => {
+        if (lastFrameTimeRef.current === null) {
+          lastFrameTimeRef.current = now;
+        }
+        const dt = Math.min((now - lastFrameTimeRef.current) / 1000, 0.1);
+        lastFrameTimeRef.current = now;
+
+        const maxScroll = Math.max(
+          0,
+          document.documentElement.scrollHeight - window.innerHeight
+        );
+        if (virtualYRef.current >= maxScroll - 1) {
+          window.scrollTo(0, maxScroll);
+          setAutoSlide(false);
+          return;
+        }
+
+        virtualYRef.current = Math.min(
+          maxScroll,
+          virtualYRef.current + AUTO_SCROLL_SPEED_PX_PER_SEC * dt
+        );
+        window.scrollTo(0, virtualYRef.current);
+        rafRef.current = requestAnimationFrame(tick);
+      };
+
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    if (isResumingAfterNavRef.current) {
+      resumeTimerRef.current = setTimeout(() => {
+        isResumingAfterNavRef.current = false;
+        startLoop();
+      }, NEXT_RESUME_DELAY_MS);
+    } else {
+      startLoop();
+    }
+
+    return stopAutoScrollLoop;
+  }, [doorsOpen, autoSlide, stopAutoScrollLoop]);
+
+  // Pause auto-scroll if the visitor manually scrolls or interacts with content/forms
+  useEffect(() => {
+    if (!autoSlide) return;
+    let touchStartY: number | null = null;
+
+    const pauseOnWheel = () => {
+      setAutoSlide(false);
+    };
+    const onTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0]?.clientY ?? null;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (touchStartY === null) {
+        setAutoSlide(false);
+        return;
+      }
+      const curY = e.touches[0]?.clientY ?? touchStartY;
+      if (Math.abs(curY - touchStartY) > 6) {
+        setAutoSlide(false);
+      }
+    };
+    const pauseOnFormFocus = (e: FocusEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest("input, textarea, select, [role='dialog']")) {
+        setAutoSlide(false);
+      }
+    };
+    const pauseOnMainClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("main button, main a, main canvas")) {
+        setAutoSlide(false);
+      }
+    };
+    const pauseOnKey = (e: KeyboardEvent) => {
+      if (
+        e.key === "ArrowDown" ||
+        e.key === "ArrowUp" ||
+        e.key === "PageDown" ||
+        e.key === "PageUp" ||
+        e.key === "Home" ||
+        e.key === "End" ||
+        e.key === " "
+      ) {
+        const tag = (e.target as HTMLElement | null)?.tagName;
+        if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+          setAutoSlide(false);
+        }
+      }
+    };
+
+    window.addEventListener("wheel", pauseOnWheel, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("keydown", pauseOnKey);
+    document.addEventListener("focusin", pauseOnFormFocus);
+    document.addEventListener("click", pauseOnMainClick);
+    return () => {
+      window.removeEventListener("wheel", pauseOnWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", pauseOnKey);
+      document.removeEventListener("focusin", pauseOnFormFocus);
+      document.removeEventListener("click", pauseOnMainClick);
+    };
+  }, [autoSlide]);
+
+  const handlePrevSlide = () => {
+    stopAutoScrollLoop();
+    setAutoSlide(false);
+    scrollToSlide(getCurrentSlideIndex() - 1);
+  };
+
+  const handleNextSlide = () => {
+    const slides = getSlides();
+    const next = getCurrentSlideIndex() + 1;
+    stopAutoScrollLoop();
+    if (next < slides.length) {
+      scrollToSlide(next);
+      const isLast = next >= slides.length - 1;
+      isResumingAfterNavRef.current = !isLast;
+      setAutoSlide(!isLast);
+    } else {
+      setAutoSlide(false);
+    }
+  };
+
+  const handleToggleAutoSlide = () => {
+    if (autoSlide) {
+      stopAutoScrollLoop();
+      setAutoSlide(false);
+      return;
+    }
+    const maxScroll = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+    if (window.scrollY >= maxScroll - 4) {
+      window.scrollTo(0, 0);
+      virtualYRef.current = 0;
+    }
+    isResumingAfterNavRef.current = false;
+    setAutoSlide(true);
+  };
 
   useEffect(() => {
     if (!doorsOpen) {
@@ -42,6 +260,7 @@ export default function WeddingInvitationApp() {
   };
 
   const handleReplayDoors = () => {
+    setAutoSlide(false);
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     setDoorSession((s) => s + 1);
     setDoorsOpen(false);
@@ -81,8 +300,8 @@ export default function WeddingInvitationApp() {
             className="font-marcellus text-[10px] uppercase tracking-[0.34em]"
             style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
           >
-            {weddingConfig.couple.groom.fullName} &amp;{" "}
-            {weddingConfig.couple.bride.fullName}
+            {weddingConfig.couple.bride.fullName} &amp;{" "}
+            {weddingConfig.couple.groom.fullName}
           </span>
           <CornerFlourish position="bl" className="!text-[#C8AE89]/75" />
         </div>
@@ -121,6 +340,55 @@ export default function WeddingInvitationApp() {
           </div>
         )}
 
+        {/* Compact Slide Navigation Control (Play/Pause Auto-Advance + Manual Prev/Next) */}
+        {doorsOpen && (
+          <nav
+            aria-label="Invitation slide navigation"
+            className="fixed bottom-4 left-4 md:bottom-8 md:left-24 z-40 inline-flex items-center gap-0.5 rounded-full bg-[#F4EFE6]/92 backdrop-blur-sm border border-[#806839]/55 p-1 shadow-[0_8px_22px_-6px_rgba(24,34,40,0.45)] text-[#373E2E]"
+          >
+            <button
+              type="button"
+              onClick={handlePrevSlide}
+              aria-label="Previous section"
+              title="Previous section"
+              className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-[#57614C] hover:text-[#F4EFE6] transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={handleToggleAutoSlide}
+              aria-label={autoSlide ? "Pause automatic tour" : "Start automatic tour"}
+              aria-pressed={autoSlide}
+              title={autoSlide ? "Pause auto-slide" : "Play auto-slide"}
+              className={`inline-flex items-center gap-1 rounded-full px-3 h-8 font-marcellus text-[9px] uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                autoSlide
+                  ? "bg-[#57614C] text-[#F4EFE6]"
+                  : "hover:bg-[#57614C]/12 text-[#373E2E]"
+              }`}
+            >
+              {autoSlide ? (
+                <>
+                  <Pause className="h-3 w-3" /> Pause
+                </>
+              ) : (
+                <>
+                  <Play className="h-3 w-3" /> Play
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Next section"
+              title="Next section"
+              className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-[#57614C] hover:text-[#F4EFE6] transition-colors cursor-pointer"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </nav>
+        )}
+
         {/* Signature Dusty-Blue Floating Audio Button (matches reference #9DB6C3, manual play/pause only!) */}
         {doorsOpen && weddingConfig.music.enabled && (
           <button
@@ -139,7 +407,10 @@ export default function WeddingInvitationApp() {
         )}
 
         {/* ONE Continuous Seamless Illustrated Art Nouveau Wedding Invitation Folio */}
-        <main className="nv-folio relative z-20 w-full md:w-[520px] lg:w-[540px] min-h-screen md:shadow-[0_40px_110px_-16px_rgba(24,28,18,0.72)] overflow-x-clip">
+        <main
+          ref={mainRef}
+          className="nv-folio relative z-20 w-full md:w-[520px] lg:w-[540px] min-h-screen md:shadow-[0_40px_110px_-16px_rgba(24,28,18,0.72)] overflow-x-clip"
+        >
           {/* 02. FLORAL HERO WITH COUPLE NAMES */}
           <HeroSection lang={lang} />
           {/* 03. COUNTDOWN MEDALLION */}

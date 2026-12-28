@@ -80,7 +80,7 @@ export default function ScratchRevealSection() {
         <div className="absolute top-[37.0%] bottom-[24.2%] left-[29.2%] right-[29.2%] rounded-t-[999px] overflow-hidden bg-[#69735B] shadow-[inset_0_7px_16px_rgba(32,38,24,0.48)]">
           <img
             src={weddingConfig.artwork.scratchPhoto}
-            alt={`${weddingConfig.couple.groom.firstName} and ${weddingConfig.couple.bride.firstName}`}
+            alt={`${weddingConfig.couple.bride.firstName} and ${weddingConfig.couple.groom.firstName}`}
             width={660}
             height={880}
             loading="lazy"
@@ -133,7 +133,7 @@ export default function ScratchRevealSection() {
         <div className="absolute bottom-[1.2%] inset-x-0 px-4 text-center z-20">
           <p className="font-cormorant italic text-[max(12px,3.1cqw)] leading-tight text-[#F4EFE6]">
             {revealed
-              ? `${weddingConfig.couple.groom.firstName} & ${weddingConfig.couple.bride.firstName} · ${weddingConfig.wedding.displayDate}`
+              ? `${weddingConfig.couple.bride.firstName} & ${weddingConfig.couple.groom.firstName} · ${weddingConfig.wedding.displayDate}`
               : "Gently rub the window to find us"}
           </p>
           <button

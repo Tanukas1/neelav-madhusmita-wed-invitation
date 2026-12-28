@@ -5,7 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check, ChevronDown, Copy, X } from "lucide-react";
 import { weddingConfig } from "@/data/weddingConfig";
 
-const RSVP_WHATSAPP_NUMBER = `91${weddingConfig.couple.groom.phone}`;
+const RSVP_WHATSAPP_NUMBER = weddingConfig.couple.groom.phone
+  ? `91${weddingConfig.couple.groom.phone}`
+  : "";
 
 const EVENT_OPTIONS = [
   "Mehendi · 10 Feb, 10:00 AM",
@@ -73,7 +75,7 @@ export default function GiftRsvpSection() {
     );
 
     const lines = [
-      "New Wedding RSVP — Neelav & Madhusmita",
+      "New Wedding RSVP — Madhusmita & Neelav",
       "",
       `Name: ${form.fullName.trim()}`,
       `Email: ${form.email.trim()}`,
@@ -98,14 +100,17 @@ export default function GiftRsvpSection() {
       lines.push(`Note / Song Request: ${form.note.trim()}`);
     }
 
-    const url = `https://wa.me/${RSVP_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      lines.join("\n")
-    )}`;
-
     setFormError("");
-    setWhatsappUrl(url);
     setSubmitted(true);
-    window.open(url, "_blank", "noopener,noreferrer");
+    if (RSVP_WHATSAPP_NUMBER) {
+      const url = `https://wa.me/${RSVP_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+        lines.join("\n")
+      )}`;
+      setWhatsappUrl(url);
+      window.open(url, "_blank", "noopener,noreferrer");
+    } else {
+      setWhatsappUrl("");
+    }
   };
 
   return (
@@ -199,8 +204,8 @@ export default function GiftRsvpSection() {
                       COUPLE
                     </p>
                     <p className="font-cormorant text-[18px] leading-snug text-[#373E2E]">
-                      {weddingConfig.couple.groom.fullName} &amp;{" "}
-                      {weddingConfig.couple.bride.fullName}
+                      {weddingConfig.couple.bride.fullName} &amp;{" "}
+                      {weddingConfig.couple.groom.fullName}
                     </p>
                   </div>
 
@@ -213,14 +218,16 @@ export default function GiftRsvpSection() {
                     </p>
                   </div>
 
-                  <div>
-                    <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#6D562C] mb-0.5">
-                      FAMILY CONTACT
-                    </p>
-                    <p className="font-cormorant text-[18.5px] tracking-[0.06em] leading-snug text-[#373E2E]">
-                      +91 {weddingConfig.couple.groom.phone}
-                    </p>
-                  </div>
+                  {weddingConfig.couple.groom.phone && (
+                    <div>
+                      <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#6D562C] mb-0.5">
+                        FAMILY CONTACT
+                      </p>
+                      <p className="font-cormorant text-[18.5px] tracking-[0.06em] leading-snug text-[#373E2E]">
+                        +91 {weddingConfig.couple.groom.phone}
+                      </p>
+                    </div>
+                  )}
 
                   <div>
                     <p className="font-marcellus text-[9.5px] uppercase tracking-[0.22em] text-[#6D562C] mb-0.5">
@@ -232,21 +239,23 @@ export default function GiftRsvpSection() {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleCopyIban}
-                  className="mt-5 inline-flex items-center gap-1.5 font-marcellus text-[9.5px] uppercase tracking-[0.2em] text-[#57614C] border-b border-[#806839]/50 pb-0.5 hover:text-[#373E2E] cursor-pointer"
-                >
-                  {copiedIban ? (
-                    <>
-                      <Check className="h-3 w-3" /> Contact copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3 w-3" /> Copy contact
-                    </>
-                  )}
-                </button>
+                {weddingConfig.couple.groom.phone && (
+                  <button
+                    type="button"
+                    onClick={handleCopyIban}
+                    className="mt-5 inline-flex items-center gap-1.5 font-marcellus text-[9.5px] uppercase tracking-[0.2em] text-[#57614C] border-b border-[#806839]/50 pb-0.5 hover:text-[#373E2E] cursor-pointer"
+                  >
+                    {copiedIban ? (
+                      <>
+                        <Check className="h-3 w-3" /> Contact copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" /> Copy contact
+                      </>
+                    )}
+                  </button>
+                )}
 
                 <p className="mt-4 font-cormorant italic text-[13.5px] text-[#57614C]">
                   Your blessings are our greatest gift.
@@ -302,14 +311,14 @@ export default function GiftRsvpSection() {
                 <div className="relative w-[78%] max-w-[330px]">
                   <img
                     src={weddingConfig.artwork.rsvpEnvelopeClosed}
-                    alt="Sealed RSVP envelope with N&M wax seal"
+                    alt="Sealed RSVP envelope with M&N wax seal"
                     width={1160}
                     height={1330}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-auto nv-paper-shadow-toned transition-transform duration-500 group-hover:scale-[1.03] block"
                   />
-                  {/* Custom circular N&M sage-green wax seal aligned directly over the baked seal */}
+                  {/* Custom circular M&N sage-green wax seal aligned directly over the baked seal */}
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute left-1/2 top-[80.2%] -translate-x-1/2 -translate-y-1/2 flex w-[20%] aspect-square items-center justify-center rounded-full shadow-[0_3px_8px_rgba(38,46,28,0.45),inset_0_1px_3px_rgba(235,245,225,0.42)] transition-transform duration-500 group-hover:scale-[1.03]"

@@ -26,12 +26,12 @@ export const weddingConfig = {
       parentsLine: "Son of Prodip Sarmah & Kalyani Sarmah",
       address:
         "Behind Govt. Girls School, Tulsi Narayan Path, Nehru Park, Jorhat, Assam",
-      phone: "9435051000",
+      phone: "",
       sister: "Baishali Devi",
     },
-    displayMonogram: "N & M",
-    sealMonogram: "N&M",
-    hashtag: "#NeelavAndMadhusmita2027",
+    displayMonogram: "M & N",
+    sealMonogram: "M&N",
+    hashtag: "#MadhusmitaAndNeelav2027",
   },
 
   wedding: {
@@ -105,7 +105,7 @@ export const weddingConfig = {
     countdownBg: "/assets/images/countdown-bg.webp",
     countdownRing: "/assets/images/countdown-wreath.webp",
     scratchFrame: "/assets/images/scratch-frame.webp",
-    scratchPhoto: "/assets/images/scratch-couple.webp",
+    scratchPhoto: "/assets/images/scratch-couple-v2.webp",
     storyTop: "/assets/images/family-top.webp",
     storyTile: "/assets/images/family-tile.webp",
     storyBottom: "/assets/images/family-bottom.webp",
@@ -134,7 +134,7 @@ export const weddingConfig = {
     eyebrow: "OUR FAMILIES",
     title: "With Blessings",
     paragraphs: [
-      "Together with the blessings of both families, we joyfully invite you to join us in celebrating the sacred union of Neelav Ranjan Sarmah and Madhusmita Neog.",
+      "Together with the blessings of both families, we joyfully invite you to join us in celebrating the sacred union of Madhusmita Neog and Neelav Ranjan Sarmah.",
       "Across three auspicious days of colour, music, Assamese tradition, and heartfelt gatherings in Guwahati, your presence and blessings will make our celebration truly complete.",
     ],
     milestones: [
@@ -189,7 +189,7 @@ export const weddingConfig = {
       time: "11:00 AM & 3:00 PM ONWARDS",
       place: "Regal Gardenia, Lokhra Rd, Guwahati",
       description:
-        "Join us as Neelav and Madhusmita tie the knot in the sacred Biya ceremony, followed by a joyous Reception feast.",
+        "Join us as Madhusmita and Neelav tie the knot in the sacred Biya ceremony, followed by a joyous Reception feast.",
       timeline: [
         { time: "11:00 AM", title: "Biya (Wedding)", detail: "Regal Gardenia" },
         { time: "3:00 PM", title: "Reception", detail: "Regal Gardenia" },
@@ -227,7 +227,7 @@ export const weddingConfig = {
     area: "Hengrabari Road · Guwahati",
     rateNote:
       "For outstation guests and family assistance, please feel free to reach out on the contact number provided below.",
-    bookingCode: "9435051000",
+    bookingCode: "",
     deadline: "January 31, 2027",
     nearbyOptions: [
       {
@@ -270,7 +270,8 @@ export const weddingConfig = {
         mode: "CONTACT",
         code: "RSVP",
         heading: "Family Assistance",
-        detail: "Call +91 9435051000 for directions or venue assistance.",
+        detail:
+          "Please reach out to our families for directions or venue assistance.",
       },
     ],
   },
@@ -294,7 +295,7 @@ export const weddingConfig = {
     },
     {
       q: "Whom can we contact for directions or assistance?",
-      a: "You may call +91 9435051000 for any directions, schedule questions, or guest assistance.",
+      a: "Please reach out to our families directly for any directions, schedule questions, or guest assistance.",
     },
   ],
 
@@ -304,9 +305,9 @@ export const weddingConfig = {
     lead: "Your blessings and presence are our greatest gift.",
     note: "We feel truly honoured to celebrate with you. Your love and good wishes mean everything to our families.",
     bankDetails: {
-      accountHolder: "Neelav Ranjan Sarmah & Madhusmita Neog",
+      accountHolder: "Madhusmita Neog & Neelav Ranjan Sarmah",
       bankName: "Available on family request",
-      iban: "Contact: +91 9435051000",
+      iban: "Available on family request",
       swift: "Guwahati, Assam",
     },
   },
@@ -351,7 +352,7 @@ export function getGoogleCalendarUrl() {
   const start = "20270212T053000Z";
   const end = "20270212T163000Z";
   const text = encodeURIComponent(
-    "Neelav Ranjan Sarmah & Madhusmita Neog — Biya & Reception"
+    "Madhusmita Neog & Neelav Ranjan Sarmah — Biya & Reception"
   );
   const details = encodeURIComponent(
     "Wedding ceremony (Biya) at 11:00 AM, followed by Reception at 3:00 PM at Regal Gardenia, Lokhra Rd, Guwahati, Assam."
@@ -364,11 +365,11 @@ export function downloadWeddingIcs() {
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Neelav & Madhusmita Wedding Invitation//EN",
+    "PRODID:-//Madhusmita & Neelav Wedding Invitation//EN",
     "BEGIN:VEVENT",
     "DTSTART:20270212T053000Z",
     "DTEND:20270212T163000Z",
-    "SUMMARY:Neelav & Madhusmita — Biya & Reception",
+    "SUMMARY:Madhusmita & Neelav — Biya & Reception",
     "DESCRIPTION:Biya ceremony at 11:00 AM followed by Reception at 3:00 PM at Regal Gardenia, Lokhra Rd, Guwahati, Assam.",
     `LOCATION:${weddingConfig.venue.address}`,
     "END:VEVENT",
@@ -379,7 +380,7 @@ export function downloadWeddingIcs() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "neelav-madhusmita-wedding.ics";
+  a.download = "madhusmita-neelav-wedding.ics";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

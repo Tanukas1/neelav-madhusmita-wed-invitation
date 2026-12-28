@@ -39,15 +39,15 @@ const libreCaslon = Libre_Caslon_Text({
 });
 
 export const metadata: Metadata = {
-  title: `${weddingConfig.couple.groom.firstName} & ${weddingConfig.couple.bride.firstName} — Wedding Invitation`,
-  description: `You are invited to celebrate the wedding of ${weddingConfig.couple.groom.fullName} and ${weddingConfig.couple.bride.fullName}. ${weddingConfig.wedding.displayDate} · ${weddingConfig.venue.name}, ${weddingConfig.venue.city}.`,
+  title: `${weddingConfig.couple.bride.firstName} & ${weddingConfig.couple.groom.firstName} — Wedding Invitation`,
+  description: `You are invited to celebrate the wedding of ${weddingConfig.couple.bride.fullName} and ${weddingConfig.couple.groom.fullName}. ${weddingConfig.wedding.displayDate} · ${weddingConfig.venue.name}, ${weddingConfig.venue.city}.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${cormorantSC.variable} ${marcellus.variable} ${libreCaslon.variable} overflow-x-clip antialiased`}
+      className={`${cormorant.variable} ${cormorantSC.variable} ${marcellus.variable} ${libreCaslon.variable} antialiased`}
     >
       <body
         suppressHydrationWarning

@@ -36,13 +36,13 @@ export default function ClosingFooter({
             With love,
           </span>
           <span className="font-cormorant font-light text-[clamp(22px,6.8cqw,38px)] leading-[1.02]">
-            {weddingConfig.couple.groom.firstName}
+            {weddingConfig.couple.bride.firstName}
           </span>
           <span className="font-cormorant italic text-[max(12px,3.2cqw)] text-[#806839] my-[0.5cqw]">
             &amp;
           </span>
           <span className="font-cormorant font-light text-[clamp(22px,6.8cqw,38px)] leading-[1.02]">
-            {weddingConfig.couple.bride.firstName}
+            {weddingConfig.couple.groom.firstName}
           </span>
           <span className="font-marcellus text-[max(7.5px,2cqw)] uppercase tracking-[0.22em] text-[#57614C] mt-[2cqw]">
             {weddingConfig.wedding.displayDate.toUpperCase()}

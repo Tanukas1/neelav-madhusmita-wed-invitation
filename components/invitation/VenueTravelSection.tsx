@@ -186,21 +186,23 @@ export function DressStayTravelSection() {
               {weddingConfig.accommodation.rateNote}
             </p>
 
-            <button
-              type="button"
-              onClick={handleCopyCode}
-              className="inline-flex items-center gap-1.5 font-cormorant italic text-[max(13px,3.4cqw)] text-[#57614C] border-b border-[#806839]/70 pb-0.5 hover:text-[#373E2E] mb-[4.5cqw] cursor-pointer"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5" /> Number copied ({weddingConfig.accommodation.bookingCode})
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" /> Copy contact: {weddingConfig.accommodation.bookingCode}
-                </>
-              )}
-            </button>
+            {weddingConfig.accommodation.bookingCode && (
+              <button
+                type="button"
+                onClick={handleCopyCode}
+                className="inline-flex items-center gap-1.5 font-cormorant italic text-[max(13px,3.4cqw)] text-[#57614C] border-b border-[#806839]/70 pb-0.5 hover:text-[#373E2E] mb-[4.5cqw] cursor-pointer"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5" /> Number copied ({weddingConfig.accommodation.bookingCode})
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" /> Copy contact: {weddingConfig.accommodation.bookingCode}
+                  </>
+                )}
+              </button>
+            )}
 
             <div>
               <a
@@ -265,37 +267,6 @@ export function DressStayTravelSection() {
           <div className="relative z-10 space-y-[4.5cqw]">
             <div>
               <p className="nv-eyebrow text-[#F4EFE6]/80 mb-[1.2cqw]">
-                Groom&apos;s Family
-              </p>
-              <p className="font-cormorant font-normal text-[max(15.5px,4cqw)] leading-snug text-[#F4EFE6]">
-                {weddingConfig.couple.groom.fullName}
-              </p>
-              <p className="font-cormorant italic text-[max(13px,3.3cqw)] leading-snug text-[#F4EFE6]/90 mt-0.5">
-                S/o {weddingConfig.couple.groom.father} &amp;{" "}
-                {weddingConfig.couple.groom.mother}
-              </p>
-              <p className="font-cormorant text-[max(12px,3.05cqw)] leading-snug text-[#F4EFE6]/85 mt-0.5">
-                {weddingConfig.couple.groom.address}
-              </p>
-              <p className="font-cormorant italic text-[max(12.5px,3.15cqw)] text-[#F4EFE6]/85 mt-0.5">
-                Sister: {weddingConfig.couple.groom.sister}
-              </p>
-              <p className="font-marcellus text-[max(9px,2.2cqw)] tracking-[0.16em] text-[#F4EFE6]/92 mt-1.5">
-                Ph: {weddingConfig.couple.groom.phone}
-              </p>
-            </div>
-
-            <div
-              aria-hidden="true"
-              className="flex items-center justify-center gap-2.5"
-            >
-              <span className="block h-px w-[18%] bg-[#F4EFE6]/35" />
-              <span className="block h-1.5 w-1.5 rotate-45 bg-[#F4EFE6]/75" />
-              <span className="block h-px w-[18%] bg-[#F4EFE6]/35" />
-            </div>
-
-            <div>
-              <p className="nv-eyebrow text-[#F4EFE6]/80 mb-[1.2cqw]">
                 Bride&apos;s Family
               </p>
               <p className="font-cormorant font-normal text-[max(15.5px,4cqw)] leading-snug text-[#F4EFE6]">
@@ -311,6 +282,39 @@ export function DressStayTravelSection() {
               <p className="font-cormorant italic text-[max(12.5px,3.15cqw)] text-[#F4EFE6]/85 mt-0.5">
                 Sister: {weddingConfig.couple.bride.sister}
               </p>
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="flex items-center justify-center gap-2.5"
+            >
+              <span className="block h-px w-[18%] bg-[#F4EFE6]/35" />
+              <span className="block h-1.5 w-1.5 rotate-45 bg-[#F4EFE6]/75" />
+              <span className="block h-px w-[18%] bg-[#F4EFE6]/35" />
+            </div>
+
+            <div>
+              <p className="nv-eyebrow text-[#F4EFE6]/80 mb-[1.2cqw]">
+                Groom&apos;s Family
+              </p>
+              <p className="font-cormorant font-normal text-[max(15.5px,4cqw)] leading-snug text-[#F4EFE6]">
+                {weddingConfig.couple.groom.fullName}
+              </p>
+              <p className="font-cormorant italic text-[max(13px,3.3cqw)] leading-snug text-[#F4EFE6]/90 mt-0.5">
+                S/o {weddingConfig.couple.groom.father} &amp;{" "}
+                {weddingConfig.couple.groom.mother}
+              </p>
+              <p className="font-cormorant text-[max(12px,3.05cqw)] leading-snug text-[#F4EFE6]/85 mt-0.5">
+                {weddingConfig.couple.groom.address}
+              </p>
+              <p className="font-cormorant italic text-[max(12.5px,3.15cqw)] text-[#F4EFE6]/85 mt-0.5">
+                Sister: {weddingConfig.couple.groom.sister}
+              </p>
+              {weddingConfig.couple.groom.phone && (
+                <p className="font-marcellus text-[max(9px,2.2cqw)] tracking-[0.16em] text-[#F4EFE6]/92 mt-1.5">
+                  Ph: {weddingConfig.couple.groom.phone}
+                </p>
+              )}
             </div>
           </div>
         </div>

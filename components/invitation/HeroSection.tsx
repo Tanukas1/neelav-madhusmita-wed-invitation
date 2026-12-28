@@ -34,9 +34,9 @@ export default function HeroSection({
         </p>
 
         <h1 className="font-cormorant font-light text-[clamp(24px,7.2cqw,40px)] leading-[1.06] text-[#373E2E]">
-          {weddingConfig.couple.groom.firstName}
+          {weddingConfig.couple.bride.firstName}
           <span className="block text-[clamp(18px,5.2cqw,28px)] text-[#57614C] mt-0.5">
-            Ranjan Sarmah
+            Neog
           </span>
         </h1>
 
@@ -45,9 +45,9 @@ export default function HeroSection({
         </p>
 
         <p className="font-cormorant font-light text-[clamp(24px,7.2cqw,40px)] leading-[1.06] text-[#373E2E]">
-          {weddingConfig.couple.bride.firstName}
+          {weddingConfig.couple.groom.firstName}
           <span className="block text-[clamp(18px,5.2cqw,28px)] text-[#57614C] mt-0.5">
-            Neog
+            Ranjan Sarmah
           </span>
         </p>
 
